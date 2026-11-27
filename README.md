@@ -88,10 +88,17 @@ The app ships with ten cards learned while the two sample films were made, for e
 
 ## Install
 
-Everything installs from Kiro Crew's Discover page. You do not run an installer script.
+You do not run an installer script.
 
-1. Open **Discover**, search for **Video Builder team**, and click **Install**.
-2. Enable the app. Kiro Crew asks you to approve one permission: the app may set the sessions it opens to auto-approve. Without it every agent step waits for a click and runs stall. Your other sessions are not changed.
+1. Open **Discover**, search for **Video Builder team**, and click **Install**. Until it is in the catalog, install it from this repository:
+
+   ```bash
+   kirocrew app install https://github.com/JiaDe-Wu/video-builder-team
+   ```
+
+2. Enable the app on its page in the dashboard (`/apps/detail/video-builder-team`); `kirocrew app enable` alone does not turn it on. Kiro Crew asks two things:
+   - **Trust.** The app has a Python backend and its steps run node, ffmpeg and Chrome, so Kiro Crew asks before it runs it. A Kiro Crew with `agent.apps_allow_third_party` off refuses an untrusted app with `app_execution_denied`; trust it with `agent.apps_trusted: ["video-builder-team"]` or in the trust dialog.
+   - **Session approval.** The sessions the app opens run file edits and shell commands without asking each time. Without it every agent step waits for a click and runs stall. Your other sessions are not changed.
 3. Open **Apps → Video Builder team** and run **Setup**. It checks your machine and creates the workspace, the team members and the knowledge source. It is safe to run again.
 
 You need a Mac or Linux machine with:

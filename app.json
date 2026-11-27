@@ -37,6 +37,12 @@
     "Decide at the four gates; each shows what to check. Expect to send the film back with specific notes one to three times, as both sample films were"
   ],
   "iconPath": "assets/icon.png",
+  "heroImage": "assets/hero.png",
+  "screenshots": [
+    "assets/screenshots/board.jpg",
+    "assets/screenshots/gate.jpg",
+    "assets/screenshots/sample-films.jpg"
+  ],
   "backend": {
     "hooks": {
       "routes": "backend.routes:register_routes",
