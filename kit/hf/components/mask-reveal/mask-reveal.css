@@ -1,0 +1,3 @@
+/* mask-reveal: the outer layer clips, with vertical margins so ascenders and descenders are not cut (padding / margin of claude-motion Mask) */
+.hf-mask { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.06em 0.06em 0.16em; margin: -0.06em -0.06em -0.16em; }
+.hf-mask-in { display: inline-block; }

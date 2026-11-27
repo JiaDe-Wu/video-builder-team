@@ -1,0 +1,11 @@
+{
+  "_说明": "Assumptions behind the board's 'Cost' card. All three numbers are assumptions that have not been checked; change them to your own actual figures. Edit, then refresh the board and it takes effect, no reinstall. Cost = credits x credit price; traditional production cost = film length (minutes) x quote per minute; saving = traditional - this run. Before the film is made the length is estimated from the duration limit; afterwards the actual length is used.",
+  "currency": "USD",
+  "currency_symbol": "$",
+  "credit_price": 0.04,
+  "credit_price_note": "The public overage price of a Kiro credit is about 0.04 USD. Written from memory and not verified; if you are on a monthly plan or have a discount, change it here.",
+  "traditional_per_minute": 1100,
+  "traditional_note": "The usual order of magnitude of an outsourced quote for a 2D motion-graphics explainer video (script, voiceover, animation, edit), about 1,100 USD per finished minute, written from experience as an assumption and not verified; the most accurate value is a quote you have actually bought at.",
+  "traditional_workdays": 10,
+  "workdays_note": "Working days of the traditional process from brief to delivery (script approval, storyboard, production, revisions); an assumption."
+}

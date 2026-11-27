@@ -1,0 +1,14 @@
+{
+  "title": "VDLC_TITLE",
+  "world": "cinematic-story",
+  "kit": "VDLC_KIT",
+  "assets": "VDLC_ASSETS",
+  "duration_cap_s": 120,
+  "loudness_lufs": -15,
+  "fps": 30,
+  "size": [
+    1920,
+    1080
+  ],
+  "lang": "en"
+}

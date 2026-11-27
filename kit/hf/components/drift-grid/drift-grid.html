@@ -1,0 +1,8 @@
+<!-- drift-grid · background layer. Put it at the very bottom of the root composition (index.html), one per film; sub-compositions have transparent backgrounds. -->
+<div id="bg" class="clip" data-start="0" data-duration="26" data-track-index="0" style="position:absolute; inset:0; z-index:0;"></div>
+<script>
+  var sc = HF.scene(tl, DUR);
+  var bg = HF.driftGrid(sc, document.getElementById("bg"), { glow: 0.1 });
+  bg.glow(tl, 0.6, 20.5, 1.2);   // the glow lights up at the reveal: it follows the state, not the time
+  sc.done();
+</script>

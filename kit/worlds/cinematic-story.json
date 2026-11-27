@@ -1,0 +1,77 @@
+{
+  "name": "Cinematic Story",
+  "source": "Measured from the Series 1 sincere-narrative film (series1-story-v2)",
+  "colors": {
+    "bg": "#0B1218",
+    "bg2": "#121C27",
+    "night": "#0F1E2C",
+    "surface": "#F3EBDD",
+    "ink": "#1C2B3A",
+    "ink2": "#3A4A5C",
+    "sub": "#6E7480",
+    "faint": "#9AA3AE",
+    "cream": "#F7F3E8",
+    "paper": "#F3EBDD",
+    "accent": "#D97A1C",
+    "accent2": "#F2B66B",
+    "bulb": "#FFE2B0",
+    "dawn0": "#F4D3B4",
+    "dawn1": "#F7E9DA",
+    "line": "rgba(247,243,232,0.18)"
+  },
+  "fonts": {
+    "sans": "Noto Sans SC",
+    "serif": "Noto Serif SC",
+    "hand": "Noto Serif SC"
+  },
+  "weights": {
+    "sans": [
+      400,
+      500,
+      700,
+      900
+    ],
+    "serif": [
+      500,
+      700,
+      900
+    ]
+  },
+  "type": {
+    "subtitle": 48,
+    "caption": 30,
+    "body": 40,
+    "title": 96,
+    "hero": 150
+  },
+  "subtitle": {
+    "size": 48,
+    "weight": 500,
+    "color": "#F7F3E8",
+    "shadow": "rgba(0,0,0,0.75)",
+    "y": 990
+  },
+  "radius": 26,
+  "shadow": "rgba(0,0,0,0.35)",
+  "motion": {
+    "enter": 0.6,
+    "exit": 0.45,
+    "ease_in": "eOC",
+    "ease_out": "eIOC",
+    "hold_min": 1.0,
+    "camera_push": 0.06
+  },
+  "music": {
+    "bpm": 72,
+    "palette": [
+      "piano",
+      "strings",
+      "heartbeat",
+      "rain"
+    ]
+  },
+  "voice": {
+    "rate_cps": 10
+  },
+  "id": "cinematic-story"
+}

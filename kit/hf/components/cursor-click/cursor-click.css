@@ -1,0 +1,5 @@
+/* cursor-click: the cursor and the ripple both live in one screen-space layer, scaled around the arrow tip */
+.hf-cursor-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.hf-cursor { position: absolute; left: 0; top: 0; transform-origin: 7.5% 5.4%; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
+.hf-cursor-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.hf-ripple { position: absolute; left: 0; top: 0; border-radius: 50%; border: 3px solid var(--hf-accent); box-sizing: border-box; }

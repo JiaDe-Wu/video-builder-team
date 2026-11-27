@@ -1,0 +1,19 @@
+<!-- ui-camera · the interface sits in world at 1:1; the camera pushes in on the input box, follows the typing, pulls back to the full view. -->
+<div class="hf-cam-view"><div id="world" style="width: 1600px; height: 900px;">
+  <div class="console">...example interface...</div>
+</div></div>
+<script>
+  var sc = HF.scene(tl, DUR);
+  var typing = HF.typeOn(sc, document.getElementById("q"), { at: 1.0, cps: 25, x0: 300, x1: 900 });
+  var cam = HF.camera(sc, document.getElementById("world"), {
+    keys: [
+      [0.0, 420, 260, 1.9],        // close to the input box
+      [2.6, 420, 260, 1.9],
+      [3.6, 900, 300, 1.5],        // slide to the button
+      [5.2, 900, 300, 1.5],
+      [6.2, 800, 450, 1.0],        // pull back to the full view
+    ],
+    follow: [{ from: 1.0, to: typing.end, fx: typing.caretX }],   // follow the caret while typing
+  });
+  sc.done();
+</script>

@@ -1,0 +1,77 @@
+{
+  "name": "Launch Keynote",
+  "source": "video-shotcraft Look.tsx graphite and midnight (Apache-2.0)",
+  "colors": {
+    "bg": "#0E0F11",
+    "bg0": "#17181B",
+    "bg2": "#08080A",
+    "surface": "#16171A",
+    "surface2": "#1E2024",
+    "ink": "#F4F4F2",
+    "ink2": "#A3A5AB",
+    "sub": "#A3A5AB",
+    "faint": "#5C5F66",
+    "accent": "#FFFFFF",
+    "accent2": "#E4C58A",
+    "light": "#C8CCD6",
+    "line": "rgba(255,255,255,0.09)",
+    "cream": "#F4F4F2",
+    "alt_midnight": {
+      "bg": "#090D1A",
+      "accent": "#5B8CFF",
+      "accent2": "#3EE6D0",
+      "light": "#3D63FF"
+    }
+  },
+  "fonts": {
+    "sans": "Noto Sans SC",
+    "serif": "Noto Serif SC",
+    "hand": "Noto Serif SC"
+  },
+  "weights": {
+    "sans": [
+      400,
+      500,
+      700,
+      900
+    ],
+    "serif": [
+      700,
+      900
+    ]
+  },
+  "type": {
+    "subtitle": 48,
+    "caption": 28,
+    "body": 40,
+    "title": 110,
+    "hero": 180
+  },
+  "subtitle": {
+    "size": 48,
+    "weight": 500,
+    "color": "#F4F4F2",
+    "shadow": "rgba(0,0,0,0.8)",
+    "y": 990
+  },
+  "radius": 24,
+  "shadow": "rgba(0,0,0,0.6)",
+  "motion": {
+    "enter": 0.7,
+    "exit": 0.4,
+    "ease_in": "eOQ",
+    "ease_out": "eIOC",
+    "hold_min": 1.0,
+    "glint_per_shot": 1
+  },
+  "music": {
+    "bpm": 124,
+    "palette": [
+      "licensed:tech-house"
+    ]
+  },
+  "voice": {
+    "rate_cps": 12
+  },
+  "id": "launch-keynote"
+}

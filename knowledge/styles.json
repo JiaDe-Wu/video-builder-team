@@ -1,0 +1,202 @@
+{
+  "_说明": "Style cards: when a person starts a new run they pick one; the prep tool writes it into project.json and docs/style.md, and the Director, Scene Maker and Sound Designer roles work to it. `sample` is the id of a film in the sample library (the card's image and video). Only styles that code can produce are listed; live-action footage and realistic drama cannot be made, so they are not here. The voices are English Amazon Polly neural voices by default (Matthew, Joanna, Ruth, Stephen); Mandarin voices (Zhiyu, Volcano Doubao) are optional and for Mandarin narration only. Set a style's `voice.speaker` to match.",
+  "styles": [
+    {
+      "id": "heartfelt",
+      "name": "Heartfelt story",
+      "sample": "vdlc-style-heartfelt",
+      "world": "cinematic-story",
+      "feel": "Late at night, one person, one screen. Slow, lots of space, warm color, sparse piano, a soft and steady narration.",
+      "pace": "About 4 seconds per shot, only slow push-ins and slow fades, no bounce; about 1 second of silence before and after the single most important line",
+      "look": "Dark background, amber warm light, large serif type (main text 84px or larger)",
+      "sound": "Sparse piano over office room tone; the music drops to almost nothing before the key line; strings carry the ending",
+      "voice": {
+        "speaker": "Ruth",
+        "rate": -3
+      }
+    },
+    {
+      "id": "upbeat",
+      "name": "Bright and upbeat",
+      "sample": "vdlc-style-upbeat",
+      "world": "brand-beat",
+      "feel": "Fast, bright, a smile in it. Springy motion, cuts on the beat, flat and bright.",
+      "pace": "About 3-4 seconds per shot, springy motion (back.out, elastic), every line lands on a beat",
+      "look": "Cream background, orange-blue-green palette, rounded pills, flat shapes such as a small robot and stars",
+      "sound": "A light loop of marimba, shaker and kick; sound effects are small 'ding' and 'pop' sounds",
+      "voice": {
+        "speaker": "Joanna",
+        "rate": 0
+      }
+    },
+    {
+      "id": "screen-night",
+      "name": "Late-night screen story",
+      "sample": "vdlc-story-b-0217",
+      "world": "cinematic-story",
+      "feel": "One person, the middle of the night, something happening inside a screen. Cool color, suspense, entering at one specific moment.",
+      "pace": "Medium speed, about 80 seconds; the camera pushes and pulls around the interface on the screen",
+      "look": "Dark background, the cold light of a screen, the interface and chat bubbles as the main characters",
+      "sound": "Keyboard and room tone, alert sounds at key points; a low, steady music track under the explanation that drops out only at the turn",
+      "voice": {
+        "speaker": "Matthew",
+        "rate": 0
+      }
+    },
+    {
+      "id": "explainer",
+      "name": "Explainer infographic",
+      "sample": "vdlc-hf-flat",
+      "world": "flat-infographic",
+      "feel": "Clear and orderly: charts and comparisons explain one thing, no tear-jerking.",
+      "pace": "Medium speed, one point per screen; the numbers and comparisons appear first, the narration follows",
+      "look": "Light background, flat charts, comparison cards, rolling numbers",
+      "sound": "Light music underneath, a soft cue when a number appears",
+      "voice": {
+        "speaker": "Joanna",
+        "rate": 0
+      }
+    },
+    {
+      "id": "keynote",
+      "name": "Keynote brand film",
+      "sample": "vdlc-hf-keynote",
+      "world": "launch-keynote",
+      "feel": "Big type, strong rhythm, a sense of unveiling; suited to announcing one thing.",
+      "pace": "Clear rhythm, one big line of text per sentence, stresses land on the drum hits",
+      "look": "Dark background, big type, light effects for the reveal",
+      "sound": "Low-frequency bed, drum hits, impact sounds on the stressed words",
+      "voice": {
+        "speaker": "Stephen",
+        "rate": 0
+      }
+    }
+  ],
+  "voices": [
+    {
+      "speaker": "Matthew",
+      "name": "Matthew (US male, neural)",
+      "for": "explainers, product and method, calm authority"
+    },
+    {
+      "speaker": "Joanna",
+      "name": "Joanna (US female, neural)",
+      "for": "explainers, warm and clear"
+    },
+    {
+      "speaker": "Gregory",
+      "name": "Gregory (US male, long-form narration)",
+      "for": "explainers and longer narration, calm"
+    },
+    {
+      "speaker": "Danielle",
+      "name": "Danielle (US female, generative / long-form)",
+      "for": "explainers, warm and clear"
+    },
+    {
+      "speaker": "Ruth",
+      "name": "Ruth (US female, neural)",
+      "for": "storytelling, a softer reading"
+    },
+    {
+      "speaker": "Stephen",
+      "name": "Stephen (US male, neural)",
+      "for": "launches, a brighter pace"
+    },
+    {
+      "speaker": "Amy",
+      "name": "Amy (UK female, neural)",
+      "for": "explainers, British English"
+    },
+    {
+      "speaker": "Brian",
+      "name": "Brian (UK male, neural)",
+      "for": "explainers, British English"
+    },
+    {
+      "speaker": "Zhiyu",
+      "name": "Zhiyu (Mandarin female, neural; optional, for Mandarin narration only)",
+      "for": "Mandarin narration"
+    }
+  ],
+  "providers": [
+    {
+      "id": "polly",
+      "name": "Amazon Polly (AWS, default)",
+      "default_speaker": "Matthew",
+      "egress": "The narration text is sent to Amazon Polly in your own AWS account (the Region comes from your AWS configuration, default us-east-1). Whether that is allowed depends on your data classification and account policy.",
+      "needs": "AWS credentials on this machine with the polly:SynthesizeSpeech permission; no separate key to apply for",
+      "voices": [
+        {
+          "speaker": "Matthew",
+          "name": "Matthew (US male, neural)",
+          "for": "explainers, product and method, calm authority"
+        },
+        {
+          "speaker": "Joanna",
+          "name": "Joanna (US female, neural)",
+          "for": "explainers, warm and clear"
+        },
+        {
+          "speaker": "Gregory",
+          "name": "Gregory (US male, long-form narration)",
+          "for": "explainers and longer narration, calm"
+        },
+        {
+          "speaker": "Danielle",
+          "name": "Danielle (US female, generative / long-form)",
+          "for": "explainers, warm and clear"
+        },
+        {
+          "speaker": "Ruth",
+          "name": "Ruth (US female, neural)",
+          "for": "storytelling, a softer reading"
+        },
+        {
+          "speaker": "Stephen",
+          "name": "Stephen (US male, neural)",
+          "for": "launches, a brighter pace"
+        },
+        {
+          "speaker": "Amy",
+          "name": "Amy (UK female, neural)",
+          "for": "explainers, British English"
+        },
+        {
+          "speaker": "Brian",
+          "name": "Brian (UK male, neural)",
+          "for": "explainers, British English"
+        },
+        {
+          "speaker": "Zhiyu",
+          "name": "Zhiyu (Mandarin female, neural; optional, for Mandarin narration only)",
+          "for": "Mandarin narration"
+        }
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "edge-tts (Microsoft online service)",
+      "default_speaker": "en-US-AndrewNeural",
+      "egress": "The narration text is sent to Microsoft's online service. It is not synthesized locally, so the text leaves your machine as well.",
+      "needs": "No key needed; the Python package edge-tts must be installed",
+      "voices": [
+        {
+          "speaker": "en-US-AndrewNeural",
+          "name": "Andrew (US male)",
+          "for": "explainers"
+        },
+        {
+          "speaker": "en-US-AriaNeural",
+          "name": "Aria (US female)",
+          "for": "storytelling"
+        },
+        {
+          "speaker": "en-GB-SoniaNeural",
+          "name": "Sonia (UK female)",
+          "for": "explainers"
+        }
+      ]
+    }
+  ]
+}

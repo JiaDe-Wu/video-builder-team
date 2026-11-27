@@ -1,0 +1,5 @@
+/* highlight-sweep: the box is the first child, absolutely positioned; the text after it is set to relative and, in DOM order, is drawn above the box (no negative z-index) */
+.hf-hl { position: relative; display: inline-block; }
+.hf-hl > * { position: relative; }
+.hf-hl > .hf-hl-box { position: absolute; left: -0.12em; right: -0.12em; top: 0.08em; bottom: 0.02em; border-radius: 0.12em; }
+.hf-hl > .hf-hl-box.hf-hl-marker { top: 58%; bottom: 0.04em; }

@@ -1,0 +1,16 @@
+# Large files stay out of git: the app keeps them in this run's shared directory, and each role's working directory symlinks to them (shared_paths in the team file)
+build
+renders
+assets/mix.wav
+assets/mix_raw.wav
+node_modules/
+.venv/
+__pycache__/
+.hyperframes/
+# Font subsets are extracted by tools/fetch_fonts.py from the characters each working directory uses: every working directory generates its own, not in git, not an out-of-scope change
+assets/fonts
+# Mix stems and waveform images (tools/make_sound.py --stems, checks/wave.mjs): generated files, not in git
+assets/mix_raw*
+assets/*_wave*.png
+# Snapshots a role looks at while it works (npm run snapshot -o .snap/...): a real folder, because images under the build/ link cannot be read
+.snap/

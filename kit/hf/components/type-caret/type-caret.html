@@ -1,0 +1,8 @@
+<!-- type-caret · the full text is written in the HTML (fetch_fonts builds the font subset from it); the component reads it at startup and then clears it. -->
+<div class="input"><span id="q">Returns policy Q&amp;A, 50 items (example)</span><span class="hf-caret" id="caret"></span></div>
+<script>
+  var sc = HF.scene(tl, DUR);
+  var ty = HF.typeOn(sc, document.getElementById("q"), { at: 1.0, cps: 25, caret: document.getElementById("caret") });
+  // ty.end is when typing finishes; hold for >= 0.5 s after typing before showing the result (explainer-default "pauses of 0.5 s after each result")
+  sc.done();
+</script>

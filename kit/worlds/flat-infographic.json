@@ -1,0 +1,76 @@
+{
+  "name": "Flat Infographic",
+  "source": "Colors measured from the training-rollout film Habitual hands-on at 1.5x",
+  "colors": {
+    "bg": "#E7EDEF",
+    "bg2": "#DAE0E4",
+    "surface": "#F5F7FA",
+    "ink": "#37424B",
+    "ink2": "#4A5560",
+    "sub": "#87929E",
+    "faint": "#B8C1CA",
+    "accent": "#FC5835",
+    "accent2": "#F19F8D",
+    "blue": "#3778C7",
+    "ok": "#2E9E6B",
+    "line": "rgba(55,66,75,0.12)",
+    "cream": "#F5F7FA"
+  },
+  "fonts": {
+    "sans": "Noto Sans SC",
+    "serif": "Noto Serif SC",
+    "hand": "Noto Sans SC"
+  },
+  "weights": {
+    "sans": [
+      400,
+      500,
+      700,
+      900
+    ],
+    "serif": []
+  },
+  "type": {
+    "subtitle": 46,
+    "caption": 28,
+    "body": 38,
+    "title": 64,
+    "hero": 220
+  },
+  "subtitle": {
+    "size": 46,
+    "weight": 500,
+    "color": "#37424B",
+    "card": "rgba(245,247,250,0.92)",
+    "y": 990
+  },
+  "radius": 22,
+  "shadow": "rgba(55,66,75,0.14)",
+  "motion": {
+    "enter": 0.45,
+    "exit": 0.3,
+    "ease_in": "eOB",
+    "ease_out": "eIQ",
+    "hold_min": 0.8,
+    "stagger": 0.35
+  },
+  "chrome": {
+    "progress_bar": true,
+    "breadcrumb": true,
+    "topic_tag": true,
+    "dot_grid": true
+  },
+  "music": {
+    "bpm": 110,
+    "palette": [
+      "marimba",
+      "shaker",
+      "bass",
+      "pad"
+    ]
+  },
+  "voice": {
+    "rate_cps": 15
+  },
+  "id": "flat-infographic"
+}

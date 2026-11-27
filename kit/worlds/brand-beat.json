@@ -1,0 +1,68 @@
+{
+  "name": "Brand Beat",
+  "source": "sample-agent-30s, Series 1 opening 60-second version, colors taken from the Series 1 deck",
+  "colors": {
+    "bg": "#F7F3E8",
+    "bg2": "#EFE9DC",
+    "surface": "#FFFFFF",
+    "ink": "#1C2B3A",
+    "ink2": "#3A4A5C",
+    "sub": "#6E7480",
+    "faint": "#9AA3AE",
+    "accent": "#D97A1C",
+    "accent2": "#FF9900",
+    "navy": "#1C2B3A",
+    "line": "#DCD5C9",
+    "cream": "#F7F3E8"
+  },
+  "fonts": {
+    "sans": "Noto Sans SC",
+    "serif": "Noto Serif SC",
+    "hand": "Noto Sans SC"
+  },
+  "weights": {
+    "sans": [
+      400,
+      500,
+      700,
+      900
+    ],
+    "serif": []
+  },
+  "type": {
+    "subtitle": 44,
+    "caption": 28,
+    "body": 40,
+    "title": 96,
+    "hero": 170
+  },
+  "subtitle": {
+    "size": 44,
+    "weight": 500,
+    "color": "#3A4A5C",
+    "y": 990
+  },
+  "radius": 20,
+  "shadow": "rgba(28,43,58,0.12)",
+  "motion": {
+    "enter": 0.38,
+    "exit": 0.35,
+    "ease_in": "eOB",
+    "ease_out": "eIQ",
+    "hold_min": 0.6,
+    "beat": 0.5
+  },
+  "music": {
+    "bpm": 120,
+    "palette": [
+      "kick",
+      "shaker",
+      "bass",
+      "marimba"
+    ]
+  },
+  "voice": {
+    "rate_cps": 13
+  },
+  "id": "brand-beat"
+}

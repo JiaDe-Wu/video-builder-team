@@ -1,0 +1,86 @@
+{
+  "name": "Whiteboard Doodle",
+  "source": "Colors measured from principles-update",
+  "colors": {
+    "bg": "#F8F7ED",
+    "bg2": "#EEEBE4",
+    "surface": "#FCFBF7",
+    "ink": "#38353D",
+    "ink2": "#4A4650",
+    "sub": "#6E686B",
+    "faint": "#B9B2A6",
+    "paper": "#FCEDC7",
+    "accent": "#DF5970",
+    "accent2": "#F8BD58",
+    "line": "rgba(56,53,61,0.85)",
+    "cream": "#FCFBF7",
+    "roles": [
+      "#5FC7B3",
+      "#83CAEF",
+      "#9682EF",
+      "#F8BD58",
+      "#DF5970",
+      "#496B7E"
+    ]
+  },
+  "fonts": {
+    "sans": "Noto Sans SC",
+    "serif": "Noto Serif SC",
+    "hand": "Long Cang",
+    "hand_en": "Caveat"
+  },
+  "weights": {
+    "sans": [
+      400,
+      500,
+      700
+    ],
+    "hand": [
+      400
+    ],
+    "hand_en": [
+      400,
+      700
+    ]
+  },
+  "type": {
+    "subtitle": 44,
+    "caption": 28,
+    "body": 40,
+    "title": 72,
+    "hero": 120
+  },
+  "subtitle": {
+    "size": 44,
+    "weight": 500,
+    "color": "#38353D",
+    "card": "rgba(252,251,247,0.95)",
+    "y": 985
+  },
+  "radius": 18,
+  "shadow": "rgba(56,53,61,0.10)",
+  "stroke": {
+    "width": 4,
+    "jitter": 1.6,
+    "draw_speed_px_s": 1600
+  },
+  "motion": {
+    "enter": 0.5,
+    "exit": 0.3,
+    "ease_in": "eOC",
+    "ease_out": "eIQ",
+    "hold_min": 1.2,
+    "build_gap": 1.5
+  },
+  "music": {
+    "bpm": 90,
+    "palette": [
+      "piano",
+      "pad"
+    ]
+  },
+  "voice": {
+    "rate_cps": 13
+  },
+  "id": "whiteboard-doodle"
+}

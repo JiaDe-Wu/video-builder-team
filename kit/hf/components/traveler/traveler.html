@@ -1,0 +1,25 @@
+<!-- traveler · the stations sit on one large canvas (about 3x the frame) in the order the protagonist passes them; their positions never change. -->
+<div class="hf-tv-view" id="tv-view">
+  <div class="hf-tv-world" id="tv-world">
+    <div class="station" style="left: 400px; top: 600px;">Test set</div>
+    <div class="station" style="left: 1500px; top: 1200px;">Reviewer</div>
+    <div class="station" style="left: 2600px; top: 700px;">Score</div>
+    <div id="hero"></div>
+  </div>
+</div>
+<script>
+  var sc = HF.scene(tl, DUR);
+  var tv = HF.traveler(sc, {
+    world: document.getElementById("tv-world"), view: document.getElementById("tv-view"), hero: document.getElementById("hero"),
+    contacts: [
+      { t: 0.0, x: 520, y: -200 },                                         // the start is above the frame
+      { t: 0.5, x: 520, y: 572, move: "hop", anchor: [700, 640], zoom: 1 },  // lands on the first station
+      { t: 1.4, x: 1600, y: 1172, move: "hop", anchor: [1700, 1220], zoom: 1.1 },
+      { t: 2.0, x: 1800, y: 1172, move: "slide" },                          // slides inside the station (a switch knob)
+      { t: 3.2, x: 2700, y: 672, move: "launch", slowmo: 0.6, anchor: [2800, 760], zoom: 1 },
+    ],
+    reveal: { at: 4.0, fx: 1600, fy: 900, zoom: 0.6, tilt: 12 },
+  });
+  // Station reactions: tween with GSAP at the contact time tv.contacts[i].t (pop, color change, number roll)
+  sc.done();
+</script>

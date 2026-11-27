@@ -1,0 +1,6 @@
+<!-- blur-dissolve · hand over between two full-screen layers. The next layer starts moving before the handover (its own entrance starts 0.1-0.3 s earlier). -->
+<div id="layer-a" style="position:absolute; inset:0;">...previous scene...</div>
+<div id="layer-b" style="position:absolute; inset:0; opacity:0;">...next scene...</div>
+<script>
+  HF.dissolve(tl, document.getElementById("layer-a"), document.getElementById("layer-b"), 6.8);
+</script>

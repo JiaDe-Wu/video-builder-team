@@ -1,0 +1,14 @@
+<!-- roll-number · rolling number. The number and the unit are separate, the unit one size smaller; the basis line must be there (Final Reviewer H2). -->
+<div class="hf-row" style="top: 380px; font-size: 220px; font-weight: 900; color: var(--hf-accent);">
+  <span id="score" class="hf-roll"></span><span style="font-size: 0.42em; color: var(--hf-ink);">pts</span>
+</div>
+<div class="hf-row" style="top: 650px; font-size: 32px; color: var(--hf-ink2);">Basis: example number, not a measurement</div>
+<!-- flip between two values -->
+<span class="hf-swap" id="lvl"><span class="hf-swap-a">Low</span><span class="hf-swap-b">High</span></span>
+<script>
+  var sc = HF.scene(tl, DUR);
+  var r = HF.rollNumber(sc, document.getElementById("score"), { from: 0, to: 86, at: 1.0, dur: 1.2 });
+  // Spring mode (jumps one step at a time): HF.rollNumber(sc, el, { from: 1, to: 5, steps: [[2.0, 2], [2.15, 3], [2.3, 4], [2.45, 5]] })
+  HF.rollSwap(tl, document.getElementById("lvl"), 2.4);
+  sc.done();   // call once after all sc.add
+</script>

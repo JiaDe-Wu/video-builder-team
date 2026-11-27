@@ -1,0 +1,10 @@
+<!-- grain-boil · put the grain on the top layer of the root composition (one per film); attach the wobble to elements that should look "sketchy". -->
+<div id="grain" class="clip" data-start="0" data-duration="26" data-track-index="9" style="position:absolute; inset:0; z-index:90;"></div>
+<div class="hf-row" id="sketchy" style="top: 440px; font-size: 160px;">Going by gut feel?</div>
+<script>
+  var sc = HF.scene(tl, DUR);
+  HF.grain(sc, document.getElementById("grain"), { opacity: HF.isDark() ? 0.09 : 0.05 });
+  // Wobble goes from 1 to 0: draft -> final (claude-motion: the wobble fades out as quality rises)
+  HF.boil(sc, "#sketchy", { amount: HF.kf([[2.5, 1], [3.4, 1], [3.9, 0]]) });
+  sc.done();
+</script>

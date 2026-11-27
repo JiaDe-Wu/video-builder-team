@@ -1,0 +1,25 @@
+{
+  "provider": "polly",
+  "speaker": "Matthew",
+  "edge_voice": "en-US-AndrewNeural",
+  "rate": 0,
+  "tail_s": 3.0,
+  "acts": {
+    "1": "Could you speak in a sincere, calm tone, as if telling a friend about your own experience?"
+  },
+  "lines": [
+    {
+      "id": 1,
+      "act": 1,
+      "at": 1.0,
+      "tts": "This is the first narration line."
+    },
+    {
+      "id": 2,
+      "act": 1,
+      "gap": 0.6,
+      "tts": "This is the second line; the subtitle and the spoken text can differ.",
+      "sub": "This is the second line."
+    }
+  ]
+}

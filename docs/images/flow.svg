@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2720" height="700" viewBox="0 0 2720 700" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5A6472"/></marker>
+<marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#C2410C"/></marker>
+<marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#2E8B57"/></marker></defs>
+<rect width="2720" height="700" fill="#FFFFFF"/>
+<text x="30" y="58" font-size="34" font-weight="700" fill="#1F2933">How a film is made: agents do the work, you decide at four gates</text>
+<rect x="30" y="80" width="26" height="20" rx="4" fill="#E8F0FB" stroke="#3A6FB0" stroke-width="2.5"/><text x="66" y="97" font-size="21" fill="#52606D">Expert agent (a Kiro Crew session)</text><rect x="460" y="80" width="26" height="20" rx="4" fill="#FFF1E0" stroke="#E07B26" stroke-width="2.5"/><text x="496" y="97" font-size="21" fill="#52606D">Your gate</text><rect x="640" y="80" width="26" height="20" rx="4" fill="#EEF1F5" stroke="#6B7686" stroke-width="2.5"/><text x="676" y="97" font-size="21" fill="#52606D">Tools and agents in parallel</text><rect x="990" y="80" width="26" height="20" rx="4" fill="#E6F4EA" stroke="#2E8B57" stroke-width="2.5"/><text x="1026" y="97" font-size="21" fill="#52606D">What the app remembers</text><line x1="1300" y1="90" x2="1350" y2="90" stroke="#C2410C" stroke-width="3" stroke-dasharray="9 7"/><text x="1362" y="97" font-size="21" fill="#52606D">Send back with a note: that agent redoes its part</text>
+<rect x="30.0" y="260.0" width="200" height="200" rx="14" fill="#F1F3F5" stroke="#8A94A3" stroke-width="3"/>
+<text x="130.0" y="300.0" text-anchor="middle" font-size="22" font-weight="700" fill="#8A94A3">You</text>
+<text x="130.0" y="336.0" text-anchor="middle" font-size="19" fill="#323F4B">Your brief, slides,</text>
+<text x="130.0" y="364.0" text-anchor="middle" font-size="19" fill="#323F4B">spec and logo</text>
+<line x1="232.0" y1="360" x2="250.0" y2="360" stroke="#5A6472" stroke-width="3" marker-end="url(#a)"/>
+<rect x="254.0" y="260.0" width="200" height="200" rx="14" fill="#E8F0FB" stroke="#3A6FB0" stroke-width="3"/>
+<text x="354.0" y="300.0" text-anchor="middle" font-size="22" font-weight="700" fill="#3A6FB0">Researcher</text>
+<text x="354.0" y="336.0" text-anchor="middle" font-size="19" fill="#323F4B">Reads every file;</text>
+<text x="354.0" y="364.0" text-anchor="middle" font-size="19" fill="#323F4B">writes the facts</text>
+<text x="354.0" y="392.0" text-anchor="middle" font-size="19" fill="#323F4B">and core value</text>
+<line x1="456.0" y1="360" x2="474.0" y2="360" stroke="#5A6472" stroke-width="3" marker-end="url(#a)"/>
+<rect x="478.0" y="260.0" width="200" height="200" rx="14" fill="#E8F0FB" stroke="#3A6FB0" stroke-width="3"/>
+<text x="578.0" y="300.0" text-anchor="middle" font-size="22" font-weight="700" fill="#3A6FB0">Story Director</text>
+<text x="578.0" y="336.0" text-anchor="middle" font-size="19" fill="#323F4B">Proposes three</text>
+<text x="578.0" y="364.0" text-anchor="middle" font-size="19" fill="#323F4B">different stories</text>
+<text x="578.0" y="392.0" text-anchor="middle" font-size="19" fill="#323F4B">and a closing line</text>
+<line x1="680.0" y1="360" x2="698.0" y2="360" stroke="#5A6472" stroke-width="3" marker-end="url(#a)"/>
+<polygon points="702.0,360 724.0,260.0 880.0,260.0 902.0,360 880.0,460.0 724.0,460.0" fill="#FFF1E0" stroke="#E07B26" stroke-width="3"/>
+<text x="802.0" y="300.0" text-anchor="middle" font-size="22" font-weight="700" fill="#E07B26">Gate 1</text>
+<text x="802.0" y="332.0" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2933">Pick the story</text>
+<text x="802.0" y="368.0" text-anchor="middle" font-size="19" fill="#323F4B">Is the closing</text>
+<text x="802.0" y="396.0" text-anchor="middle" font-size="19" fill="#323F4B">line right?</text>
+<line x1="904.0" y1="360" x2="922.0" y2="360" stroke="#5A6472" stroke-width="3" marker-end="url(#a)"/>
+<rect x="926.0" y="260.0" width="200" height="200" rx="14" fill="#E8F0FB" stroke="#3A6FB0" stroke-width="3"/>
+<text x="1026.0" y="300.0" text-anchor="middle" font-size="22" font-weight="700" fill="#3A6FB0">Story Director</text>
+<text x="1026.0" y="336.0" text-anchor="middle" font-size="19" fill="#323F4B">Writes the script</text>
+<text x="1026.0" y="364.0" text-anchor="middle" font-size="19" fill="#323F4B">lines and scenes</text>
+<line x1="1128.0" y1="360" x2="1146.0" y2="360" stroke="#5A6472" stroke-width="3" marker-end="url(#a)"/>
+<polygon points="1150.0,360 1172.0,260.0 1328.0,260.0 1350.0,360 1328.0,460.0 1172.0,460.0" fill="#FFF1E0" stroke="#E07B26" stroke-width="3"/>
+<text x="1250.0" y="300.0" text-anchor="middle" font-size="22" font-weight="700" fill="#E07B26">Gate 2</text>
+<text x="1250.0" y="332.0" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2933">Script lines</text>
+<text x="1250.0" y="368.0" text-anchor="middle" font-size="19" fill="#323F4B">Questions answered?</text>
+<text x="1250.0" y="396.0" text-anchor="middle" font-size="19" fill="#323F4B">Numbers spoken?</text>
+<line x1="1352.0" y1="360" x2="1370.0" y2="360" stroke="#5A6472" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1374.0" y="260.0" width="200" height="200" rx="14" fill="#EEF1F5" stroke="#6B7686" stroke-width="3"/>
+<text x="1474.0" y="300.0" text-anchor="middle" font-size="22" font-weight="700" fill="#6B7686">Make, in parallel</text>
+<text x="1474.0" y="336.0" text-anchor="middle" font-size="19" fill="#323F4B">Voice, 4 Scene</text>
+<text x="1474.0" y="364.0" text-anchor="middle" font-size="19" fill="#323F4B">Makers, Sound</text>
+<text x="1474.0" y="392.0" text-anchor="middle" font-size="19" fill="#323F4B">Designer, cut</text>
+<line x1="1576.0" y1="360" x2="1594.0" y2="360" stroke="#5A6472" stroke-width="3" marker-end="url(#a)"/>
+<rect x="1598.0" y="260.0" width="200" height="200" rx="14" fill="#E8F0FB" stroke="#3A6FB0" stroke-width="3"/>
+<text x="1698.0" y="300.0" text-anchor="middle" font-size="22" font-weight="700" fill="#3A6FB0">Taste Critic</text>
+<text x="1698.0" y="336.0" text-anchor="middle" font-size="19" fill="#323F4B">Watches the cut;</text>
+<text x="1698.0" y="364.0" text-anchor="middle" font-size="19" fill="#323F4B">lists up to</text>
+<text x="1698.0" y="392.0" text-anchor="middle" font-size="19" fill="#323F4B">five fixes</text>
+<line x1="1800.0" y1="360" x2="1818.0" y2="360" stroke="#5A6472" stroke-width="3" marker-end="url(#a)"/>
+<polygon points="1822.0,360 1844.0,260.0 2000.0,260.0 2022.0,360 2000.0,460.0 1844.0,460.0" fill="#FFF1E0" stroke="#E07B26" stroke-width="3"/>
+<text x="1922.0" y="300.0" text-anchor="middle" font-size="22" font-weight="700" fill="#E07B26">Gate 3</text>
+<text x="1922.0" y="332.0" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2933">Read the review</text>
+<text x="1922.0" y="368.0" text-anchor="middle" font-size="19" fill="#323F4B">Add what only</text>
+<text x="1922.0" y="396.0" text-anchor="middle" font-size="19" fill="#323F4B">you know</text>
+<line x1="2024.0" y1="360" x2="2042.0" y2="360" stroke="#5A6472" stroke-width="3" marker-end="url(#a)"/>
+<rect x="2046.0" y="260.0" width="200" height="200" rx="14" fill="#E8F0FB" stroke="#3A6FB0" stroke-width="3"/>
+<text x="2146.0" y="300.0" text-anchor="middle" font-size="22" font-weight="700" fill="#3A6FB0">Scene Maker</text>
+<text x="2146.0" y="336.0" text-anchor="middle" font-size="19" fill="#323F4B">Makes the top</text>
+<text x="2146.0" y="364.0" text-anchor="middle" font-size="19" fill="#323F4B">three fixes and</text>
+<text x="2146.0" y="392.0" text-anchor="middle" font-size="19" fill="#323F4B">renders again</text>
+<line x1="2248.0" y1="360" x2="2266.0" y2="360" stroke="#5A6472" stroke-width="3" marker-end="url(#a)"/>
+<polygon points="2270.0,360 2292.0,260.0 2448.0,260.0 2470.0,360 2448.0,460.0 2292.0,460.0" fill="#FFF1E0" stroke="#E07B26" stroke-width="3"/>
+<text x="2370.0" y="300.0" text-anchor="middle" font-size="22" font-weight="700" fill="#E07B26">Gate 4</text>
+<text x="2370.0" y="332.0" text-anchor="middle" font-size="20" font-weight="700" fill="#1F2933">Watch the film</text>
+<text x="2370.0" y="368.0" text-anchor="middle" font-size="19" fill="#323F4B">Approve, or say</text>
+<text x="2370.0" y="396.0" text-anchor="middle" font-size="19" fill="#323F4B">what to change</text>
+<line x1="2472.0" y1="360" x2="2490.0" y2="360" stroke="#5A6472" stroke-width="3" marker-end="url(#a)"/>
+<rect x="2494.0" y="260.0" width="200" height="200" rx="14" fill="#E6F4EA" stroke="#2E8B57" stroke-width="3"/>
+<text x="2594.0" y="300.0" text-anchor="middle" font-size="22" font-weight="700" fill="#2E8B57">Remember</text>
+<text x="2594.0" y="336.0" text-anchor="middle" font-size="19" fill="#323F4B">Notes you tick</text>
+<text x="2594.0" y="364.0" text-anchor="middle" font-size="19" fill="#323F4B">become preference</text>
+<text x="2594.0" y="392.0" text-anchor="middle" font-size="19" fill="#323F4B">cards</text>
+<path d="M802.0,254.0 C802.0,164.0 578.0,164.0 578.0,256.0" fill="none" stroke="#C2410C" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#r)"/>
+<text x="690.0" y="180.0" text-anchor="middle" font-size="19" font-weight="700" fill="#C2410C">Send back</text>
+<path d="M1250.0,254.0 C1250.0,164.0 1026.0,164.0 1026.0,256.0" fill="none" stroke="#C2410C" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#r)"/>
+<text x="1138.0" y="180.0" text-anchor="middle" font-size="19" font-weight="700" fill="#C2410C">Send back</text>
+<path d="M1922.0,254.0 C1922.0,164.0 1698.0,164.0 1698.0,256.0" fill="none" stroke="#C2410C" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#r)"/>
+<text x="1810.0" y="180.0" text-anchor="middle" font-size="19" font-weight="700" fill="#C2410C">Discuss</text>
+<path d="M2370.0,254.0 C2370.0,164.0 2146.0,164.0 2146.0,256.0" fill="none" stroke="#C2410C" stroke-width="3" stroke-dasharray="9 7" marker-end="url(#r)"/>
+<text x="2258.0" y="180.0" text-anchor="middle" font-size="19" font-weight="700" fill="#C2410C">Send back</text>
+<path d="M2594.0,466.0 C2594.0,616.0 578.0,616.0 578.0,470.0" fill="none" stroke="#2E8B57" stroke-width="3.5" marker-end="url(#g)"/>
+<text x="1586.0" y="606.0" text-anchor="middle" font-size="22" font-weight="700" fill="#2E8B57">Next film: every agent reads the preference cards first (knowledge/preferences/)</text>
+</svg>

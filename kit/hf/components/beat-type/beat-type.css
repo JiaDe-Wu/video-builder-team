@@ -1,0 +1,13 @@
+/* beat-type: one full-screen panel per word; the default font size is about 2x the world's title size, adjust it to the frame yourself */
+.hf-bt { position: absolute; inset: 0; overflow: hidden; }
+.hf-bt-panel { position: absolute; inset: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hf-bt-word { position: relative; font-family: var(--hf-font-sans); font-weight: 900; font-size: 168px; line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; }
+.hf-bt-unit { display: inline-block; }
+.hf-bt-pattern { position: absolute; inset: 0; }
+.hf-bt-prow { position: absolute; white-space: nowrap; font-family: var(--hf-font-sans); font-weight: 900; font-size: 150px; line-height: 160px;
+  color: transparent; -webkit-text-stroke: 2px rgba(255,255,255,0.14); }
+.hf-bt-br { position: absolute; width: 96px; height: 96px; border-color: rgba(255,255,255,0.9); border-style: solid; border-width: 0; }
+.hf-bt-br-tl { left: 300px; top: 300px; border-left-width: 6px; border-top-width: 6px; transform-origin: 0 0; }
+.hf-bt-br-tr { right: 300px; top: 300px; border-right-width: 6px; border-top-width: 6px; transform-origin: 100% 0; }
+.hf-bt-br-bl { left: 300px; bottom: 300px; border-left-width: 6px; border-bottom-width: 6px; transform-origin: 0 100%; }
+.hf-bt-br-br { right: 300px; bottom: 300px; border-right-width: 6px; border-bottom-width: 6px; transform-origin: 100% 100%; }

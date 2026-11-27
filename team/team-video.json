@@ -1,0 +1,940 @@
+{
+  "version": "2.1",
+  "name": "Video Builder team (full flow v2.1, chosen by name)",
+  "orchestrator": "kirocrew-team",
+  "scope": "video",
+  "delivery_defaults": {
+    "kind": "New app",
+    "size": "Small",
+    "line": "Internal systems"
+  },
+  "official_stages": 30,
+  "priority": 50,
+  "fallback": false,
+  "keywords": [
+    "视频",
+    "短片",
+    "片子",
+    "宣传片",
+    "讲解片",
+    "动画片",
+    "成片",
+    "video",
+    "videos",
+    "short film",
+    "film",
+    "promo video",
+    "explainer video",
+    "animated short",
+    "animation",
+    "animated video"
+  ],
+  "workspace": "video-dlc",
+  "starter": "starters/video",
+  "standards_always": [],
+  "knowledge": {
+    "source": "Video Builder knowledge base",
+    "data_dir": "{app_dir}/knowledge"
+  },
+  "task_template": "task_template-video.md",
+  "test_command": [
+    "node",
+    "--test",
+    "checks/"
+  ],
+  "test_timeout_s": 30,
+  "ownership": null,
+  "test_owners": [
+    {
+      "glob": "checks/editor/**",
+      "role": "edit"
+    },
+    {
+      "glob": "checks/art-director/**",
+      "role": "edit"
+    },
+    {
+      "glob": "checks/composer/**",
+      "role": "mix"
+    },
+    {
+      "glob": "checks/voice-director/**",
+      "role": "script"
+    },
+    {
+      "glob": "checks/screenwriter/**",
+      "role": "script"
+    }
+  ],
+  "defaults": {
+    "model": "claude-sonnet-5.5",
+    "max_fix_rounds": 4,
+    "max_review_rounds": 2,
+    "gate_discuss": true,
+    "max_discuss_rounds": 5,
+    "budget": {
+      "minutes": 30,
+      "tools": 90
+    }
+  },
+  "phases": [
+    {
+      "key": "development",
+      "n": "1",
+      "title": "Kickoff",
+      "en": "Development",
+      "gates": [
+        "Kickoff"
+      ]
+    },
+    {
+      "key": "script",
+      "n": "2",
+      "title": "Script",
+      "en": "Script",
+      "gates": [
+        "Script lock"
+      ]
+    },
+    {
+      "key": "preproduction",
+      "n": "3",
+      "title": "Pre-production",
+      "en": "Pre-production",
+      "gates": []
+    },
+    {
+      "key": "production",
+      "n": "4",
+      "title": "Production",
+      "en": "Production",
+      "gates": [
+        "Greenlight"
+      ]
+    },
+    {
+      "key": "delivery",
+      "n": "5",
+      "title": "Delivery",
+      "en": "Delivery",
+      "gates": [
+        "Sign-off"
+      ]
+    }
+  ],
+  "test_dir": "checks",
+  "decisions_file": "docs/gates/decisions.md",
+  "crew_noun": "Video Builder team",
+  "self_check": "SKIP_TTS=1 SKIP_RENDER=1 tools/build.sh, then check build/bounces/ for any send-back sheet that is yours",
+  "shared_paths": [
+    "build/",
+    "renders/",
+    "assets/mix.wav"
+  ],
+  "starter_vars": {
+    "VDLC_KIT": "{app_dir}/kit",
+    "VDLC_ASSETS": "{app_dir}/assets",
+    "VDLC_PROJECT": "vdlc-{run}",
+    "VDLC_TITLE": "{title}",
+    "VDLC_REPO": "{app_dir}"
+  },
+  "member_names": {
+    "vdlc-art-director": "Art Director",
+    "vdlc-audience-panel": "Audience Panel",
+    "vdlc-composer": "Composer and Sound Designer",
+    "vdlc-director": "Director",
+    "vdlc-editor": "Editor",
+    "vdlc-final-reviewer": "Final Reviewer",
+    "vdlc-line-producer": "Line Producer",
+    "vdlc-motion-designer": "Motion Designer",
+    "vdlc-producer": "Producer",
+    "vdlc-qa": "QA",
+    "vdlc-researcher": "Researcher",
+    "vdlc-screenwriter": "Screenwriter",
+    "vdlc-script-reviewer": "Script Reviewer",
+    "vdlc-voice-director": "Voice Director"
+  },
+  "samples_file": "{app_dir}/knowledge/samples.json",
+  "roles": [
+    {
+      "key": "prep",
+      "title": "Prep",
+      "icon": "prep",
+      "phase": "development",
+      "stage": "0.1 Create project · 0.2 Material inventory",
+      "mission": "Environment check and a snapshot of capabilities",
+      "depends_on": [],
+      "writable": [
+        "docs/0-prep.md"
+      ],
+      "outputs": [
+        "docs/0-prep.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py prep .",
+        "timeout_s": 300,
+        "label": "Environment check and capability inventory"
+      }
+    },
+    {
+      "key": "brief",
+      "title": "Producer",
+      "icon": "producer",
+      "member": "vdlc-producer",
+      "aidlc_agent": "vdlc-producer",
+      "phase": "development",
+      "stage": "0.3 Constraints · 1.1 Audience and purpose",
+      "mission": "A one-page kickoff brief: audience, purpose, setting, sound; constraints go into spec/film.json",
+      "depends_on": [
+        "prep"
+      ],
+      "writable": [
+        "docs/1.1-audience-and-purpose.md",
+        "spec/film.json",
+        "project.json"
+      ],
+      "outputs": [
+        "docs/1.1-audience-and-purpose.md",
+        "spec/film.json"
+      ],
+      "brief": "Do 1.1 following your definition. Read the \"Requirement\" at the end of the README and `docs/0-prep.md`, and write `docs/1.1-audience-and-purpose.md` using the template in section 2 of `knowledge/books/short-script-playbook.md`: what the audience knows and believes now, what they should remember and do after watching, and why now, each as a one-sentence answer; write \"the one sentence the audience can repeat after watching\"; where and at what point in the event the film plays, and who speaks before and after it; whether there is sound (played aloud in the hall / muted loop); the way it is screened. One page at most. The Director picks the form in 1.2 from this page. Also do 0.3: write the constraints (`duration_cap_s`, `loudness`, `subtitle.min_px`, `text_min_px`, `forbid`) into `spec/film.json` (fields as in the `spec/film.json` already in the project; true-peak ceiling −1.0), and make the defaults in `project.json` consistent with them; for anything the requirement does not give, write \"for the person to decide\" and give a default; do not invent. Then write one line: film length, how the picture is produced (code visuals / needs people or live footage), whether there is dialogue, whether there is real material, what occasion. The Director decides which modules to attach from these.",
+      "budget": {
+        "minutes": 12,
+        "tools": 36
+      }
+    },
+    {
+      "key": "facts",
+      "title": "Researcher",
+      "icon": "facts",
+      "member": "vdlc-researcher",
+      "aidlc_agent": "vdlc-researcher",
+      "phase": "development",
+      "stage": "1.4 Material and claims",
+      "mission": "The source and wording basis of every fact, number, case and interface (support only)",
+      "depends_on": [
+        "prep"
+      ],
+      "writable": [
+        "docs/1.4-material-and-claims.md"
+      ],
+      "outputs": [
+        "docs/1.4-material-and-claims.md"
+      ],
+      "brief": "Do 1.4 following your definition. Read the materials in the requirement and section 2 of `docs/0-prep.md`, and write `docs/1.4-material-and-claims.md`: one line per fact, number, case and interface (number F-n, original content, source, wording basis, whether it can go on screen, whether it is synthetic; a mock-up interface is marked the same way as a synthetic case). The Screenwriter may only use numbers from this table. Anything without a source is \"unusable\"; do not look for a similar-looking source. List separately the personal names, customer names and product names in the material, and remind that they go into the red-line words.",
+      "budget": {
+        "minutes": 15,
+        "tools": 45
+      }
+    },
+    {
+      "key": "angles",
+      "title": "Pick angles",
+      "icon": "director",
+      "member": "vdlc-director",
+      "aidlc_agent": "vdlc-director",
+      "phase": "development",
+      "stage": "1.2 Creative proposal (pick angles)",
+      "mission": "From the requirement and the portfolio, pick 2-4 angles from the angle library and decide how many routes to produce",
+      "depends_on": [
+        "prep"
+      ],
+      "writable": [
+        "docs/1.2-angles.json"
+      ],
+      "outputs": [
+        "docs/1.2-angles.json"
+      ],
+      "brief": "Do \"pick angles\" following your definition. Read the README requirement, `docs/0-prep.md`, the angle library in `<Video Builder repo>/knowledge/concepts/README.md` and the direction register in `knowledge/portfolio.md`, and write `docs/1.2-angles.json`: `{\"angles\": [{\"id\": \"misdirect\", \"name\": \"Misdirection and reversal\", \"prompt\": \"a paragraph describing this route's angle\", \"why\": \"why this angle is used this time\"}]}`, 2-4 of them (2 are enough for a 30-second film), avoiding the angles the portfolio used most recently; id uses lowercase letters and hyphens (2-14 characters). Each angle is given to a Director on a separate route who cannot see the others, so the prompt must make sense on its own. (`<Video Builder repo>` is the `kit` value in `project.json` minus the trailing `/kit`.)",
+      "budget": {
+        "minutes": 8,
+        "tools": 24
+      },
+      "model": "claude-opus-5.5"
+    },
+    {
+      "key": "route",
+      "title": "Route ({item.name})",
+      "icon": "director",
+      "member": "vdlc-director",
+      "aidlc_agent": "vdlc-director",
+      "phase": "development",
+      "stage": "1.2 Creative proposal",
+      "mission": "Produce 2 creative directions from the angle \"{item.name}\", without seeing the other routes",
+      "depends_on": [
+        "angles"
+      ],
+      "fan_out": {
+        "from": "docs/1.2-angles.json",
+        "list": "angles",
+        "key": "route-{item.id}",
+        "min": 2,
+        "max": 4
+      },
+      "writable": [
+        "docs/1.2-routes/route-{item.id}.md"
+      ],
+      "outputs": [
+        "docs/1.2-routes/route-{item.id}.md"
+      ],
+      "brief": "This route's angle: **{item.name}**. {item.prompt} You are the creative director of this route and produce only **creative directions**, no script. Read only: the \"Requirement\" in the repo README, `docs/0-prep.md`, the red lines in `spec/film.json`, `knowledge/concepts/README.md` and `knowledge/forms/_router.md` and the candidate form cards in the repository, and the \"direction register\" in `knowledge/portfolio.md`. **Do not read** the projects, scripts or visuals of any earlier film, and do not read `docs/1.2-angles.json` or the other files under `docs/1.2-routes/` (the other routes are being made at the same time and do not look at each other). You must avoid: angles, hooks and payoffs the portfolio has used (especially \"first-hand self-reflection\" and \"ending on a single open question\"), and the storyline \"I was stumped -> inner monologue -> a 'not A, but B' punchline\". Produce **2 directions** that differ in at least three of form, point of view, hook type and payoff type; write each as a direction card following section 7 of `knowledge/concepts/README.md`, and state the form's verdict in `knowledge/capabilities.md` (for a form that needs an add-on, write what is missing and which module to attach). Red lines: no invented numbers; no real personal names, customer names or product names; leave method details to the presenter. Write `docs/1.2-routes/route-{item.id}.md`, with the first line \"This route's angle: {item.name}\". The Producer's 1.1 is being written at the same time as yours; do not wait for it.",
+      "budget": {
+        "minutes": 15,
+        "tools": 45
+      },
+      "model": "claude-opus-5.5"
+    },
+    {
+      "key": "proposal",
+      "title": "Creative proposal",
+      "icon": "director",
+      "member": "vdlc-director",
+      "aidlc_agent": "vdlc-director",
+      "phase": "development",
+      "stage": "1.2 Creative proposal · Gate G0 Kickoff",
+      "mission": "Collect the directions of all routes, lay out the difference matrix, write the feasibility table, and recommend 2-3 for G0; also write the Kickoff gate's material and questions",
+      "depends_on": [
+        "brief",
+        "facts",
+        "route"
+      ],
+      "writable": [
+        "docs/1.2-creative-proposal.md",
+        "docs/sheets/1.2-*",
+        "docs/gates/G0-kickoff.md",
+        "docs/gates/G0-questions.json",
+        "docs/gates/G0-plan.json",
+        "project.json"
+      ],
+      "outputs": [
+        "docs/1.2-creative-proposal.md",
+        "docs/gates/G0-kickoff.md",
+        "docs/gates/G0-plan.json"
+      ],
+      "brief": "Do the wrap-up of 1.2 and the G0 material following your definition. Read `docs/1.1`, `docs/1.4`, `docs/1.2-angles.json`, the direction cards of each route under `docs/1.2-routes/`, `<Video Builder repo>/knowledge/capabilities.md` (capability inventory) and `knowledge/portfolio.md` (portfolio and direction register). Write `docs/1.2-creative-proposal.md`: the difference matrix (angle, form, point of view, hook type, payoff type; keep only one of any that collide, P-10); the **feasibility table**, one row per direction: the form and its verdict in the capability inventory, whether the material it needs has a source, the modules to attach (light, multi-direction, generated assets, generated video, versions, long film, multi-role dialogue, real footage, external), estimated time and credits (estimated from length and modules, write out the calculation); a direction judged \"needs an add-on\" with no add-on plan does not go to G0. Recommend 2-3 directions, by default preferring forms that are \"proven\" and \"doable\". Write `docs/gates/G0-kickoff.md` (audience and purpose summary, the chosen direction cards, difference matrix, feasibility table, recommendation, comparison with the portfolio) and `docs/gates/G0-questions.json` (format: `{\"questions\": [{\"id\": \"1\", \"q\": \"…\", \"options\": [{\"key\": \"A\", \"text\": \"the option and its cost\"}], \"recommend\": \"A\", \"why\": \"…\"}]}`; **question 1 is always which direction to take, written as a multi-select branch question**: `\"multi\": true, \"branch\": true`, each option carries a `\"label\"` (such as `A Referee's seat`) and a `\"form\"` (the short form name), and `recommend` may be one option or two joined by a comma; as many branches as the person ticks directions are opened and run in parallel up to the animatic, then compared; with one ticked, it continues as usual), and pre-fill the recommended direction's short form name into `form` in `project.json` (change only that field). `docs/gates/G0-plan.json` lists the nodes this film does not need: `{\"skip\": {\"<node key>\": \"reason\"}}`; those that may be skipped are `beats` (not music-driven), `gen-assets` (no generated assets needed), `animatic` (the light tier has no G2), `versions` (no other versions), `screening`, `retro`. G0 is never approved on the person's behalf; after writing, stop and wait for the person to choose.",
+      "budget": {
+        "minutes": 30,
+        "tools": 90
+      },
+      "gate": "human",
+      "gate_label": "Kickoff",
+      "questions": "docs/gates/G0-questions.json",
+      "plan": "docs/gates/G0-plan.json",
+      "model": "claude-opus-5.5"
+    },
+    {
+      "key": "script",
+      "title": "Screenwriter",
+      "icon": "writer",
+      "member": "vdlc-screenwriter",
+      "aidlc_agent": "vdlc-screenwriter",
+      "phase": "script",
+      "stage": "1.3 One-line core · 1.5 Structure · 1.6 Script · 1.7 Timing (read-through / reading timing)",
+      "mission": "Core sentence, structure, script; do read-through or reading timing in the same session and revise until the duration fits",
+      "depends_on": [
+        "proposal"
+      ],
+      "writable": [
+        "docs/1.3-one-line-core.md",
+        "docs/1.5-structure.md",
+        "docs/1.6-script.md",
+        "docs/1.7-timing.md",
+        "tools/script.json",
+        "tools/timeline.json",
+        "tools/content.json"
+      ],
+      "outputs": [
+        "docs/1.3-one-line-core.md",
+        "docs/1.5-structure.md",
+        "docs/1.6-script.md",
+        "docs/1.7-timing.md",
+        "tools/script.json"
+      ],
+      "brief": "Do 1.3, 1.5 and 1.6 following your definition, and do the 1.7 timing in the same session (write a line, read it aloud, measure the duration, revise, P-01). Read `docs/1.1`, the direction the person chose at G0 in `docs/1.2-creative-proposal.md` (the gate's decision governs), `docs/1.4`, and the \"Stage slots\" of this film's form card. With narration or dialogue, do read-through timing: synthesize the whole text once with the final voice (`python3 tools/tts.py`), measure the total length, the duration of each sentence and the pace of the whole film, and fix problems of pronunciation and pauses yourself by editing `tts` and `gap`; with no narration, do reading timing (the dwell time of each unit follows 1.7 of the stage definition). For a beat-driven film (G0 chose beat timing), do not write 1.7; the Composer supplies the beat table. Write `docs/1.7-timing.md`, with the first line saying which kind of timing was used. At the end of `docs/1.6` write a section \"For the person to decide\" (the G1 gate material excerpts it). Put scratch drafts in `build/tmp/`.",
+      "budget": {
+        "minutes": 35,
+        "tools": 105
+      }
+    },
+    {
+      "key": "beats",
+      "title": "Beat timing",
+      "icon": "music",
+      "member": "vdlc-composer",
+      "aidlc_agent": "vdlc-composer",
+      "phase": "script",
+      "stage": "1.7 Timing (beat timing)",
+      "mission": "For a music-driven film: set the BPM, beats per bar and bars per section, and land the events on beats",
+      "depends_on": [
+        "proposal"
+      ],
+      "writable": [
+        "docs/1.7-timing.md",
+        "tools/beats.json"
+      ],
+      "outputs": [
+        "docs/1.7-timing.md",
+        "tools/beats.json"
+      ],
+      "brief": "Do 1.7 beat timing following your definition (you are dispatched only if the stage combination approved at the Kickoff gate chose beat timing). Read `docs/1.5-structure.md`, the beat table in `docs/1.6-script.md`, the `units` of `tools/script.json`, `music.bpm` in the world tokens, and the \"timing\" and \"music role\" slots of the form card: set the BPM, beats per bar and bars per section, and write `tools/beats.json` (BPM, start point, beats per bar, sections; `tools/beats.py` is not built yet, so calculate by hand); total length = bars × seconds per bar + end frame; land every event in the beat table on \"bar.beat\". Write `docs/1.7-timing.md`: first line \"Beat timing | Composer and Sound Designer, version ___\", then the BPM, seconds per bar, the arithmetic for total length, and the event -> beat table; for anything that does not land on a beat or has to be cut or merged, say so and hand it to the Screenwriter to change. Done when: total length ≤ the cap; every event falls on a beat. The check chain currently supports only sentence anchors, so checks on beat anchors cannot measure this; say so. Start at the same time as the Screenwriter: set the grid from the form card and the direction chosen in `docs/1.2`, then align when the Screenwriter's beat table appears.",
+      "budget": {
+        "minutes": 15,
+        "tools": 45
+      },
+      "optional": true
+    },
+    {
+      "key": "script-review",
+      "title": "Script review",
+      "icon": "reviewer",
+      "member": "vdlc-script-reviewer",
+      "aidlc_agent": "vdlc-script-reviewer",
+      "phase": "script",
+      "stage": "1.8 Script review",
+      "mission": "Independent and read-only: judge unit by unit whether each advances the core, score the common items plus the form items; send back if changes are needed",
+      "depends_on": [
+        "brief",
+        "facts",
+        "proposal",
+        "script",
+        "beats"
+      ],
+      "writable": [],
+      "outputs": [],
+      "brief": "You did not take part in the writing. Read only `docs/1.1`, this film's form card (`<Video Builder repo>/knowledge/forms/<form>.md`, where `form` is whatever the Kickoff gate decided), `docs/1.3`, `docs/1.4`, `docs/1.5`, `docs/1.6`, `tools/script.json` and the timing report `docs/1.7-timing.md` (you cannot hear the audio; confirm the report is the latest version); do not read the reasons in the change log. Following your definition, record unit by unit (group A fills in the five-step record, the other groups fill in what this unit advances), and score = common items (section 8 of `short-script-playbook.md`: core sentence, opening hook, tells one thing only, concrete, credible and within the red lines, picture first / understood on mute, structure and rhythm, duration) + form items (the \"form scoring items\" of the form card); the pass line follows 8.2 (common items ≥ 12 / 16, form items ≥ 70% of full marks, no veto item); compare only with the precedents that apply to this film's form and write \"not applicable\" for the rest; do not deduct points by another form's standard. The first line of your reply is `DONE: Ready to ship` or `DONE: Needs changes: <one sentence>`; number each problem to change F-1, F-2 ..., with evidence (unit number, sentence number, second), and end with a line such as `Send back: Screenwriter: F-1` (use these role names: Screenwriter, Beat timing, Researcher, Producer; read-through timing and reading timing belong to the Screenwriter). Structural comments are sent back at most 2 rounds, text comments at most 1 round. When you pass the script, also list 2-3 non-blocking risk notes. After a pass, a tool collects `docs/gates/G1-script-lock.md`, which the owner reads at the Script lock gate.",
+      "budget": {
+        "minutes": 25,
+        "tools": 75
+      },
+      "review_doc": "docs/1.8-script-review.md",
+      "model": "claude-opus-5.5"
+    },
+    {
+      "key": "g1",
+      "title": "Script lock material",
+      "icon": "prep",
+      "phase": "script",
+      "stage": "After 1.8 · Gate G1 Script lock",
+      "mission": "Collect the Script lock material (tool)",
+      "depends_on": [
+        "script-review"
+      ],
+      "writable": [
+        "docs/gates/G1-script-lock.md",
+        "docs/gates/G1-questions.json"
+      ],
+      "outputs": [
+        "docs/gates/G1-script-lock.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py g1 .",
+        "timeout_s": 120,
+        "label": "Collect G1 material"
+      },
+      "gate": "human",
+      "gate_label": "Script lock",
+      "questions": "docs/gates/G1-questions.json"
+    },
+    {
+      "key": "bible",
+      "title": "Film bible",
+      "icon": "prep",
+      "phase": "preproduction",
+      "stage": "After 1.8 · Film bible",
+      "mission": "Generate the film bible from the gate's decisions (tool)",
+      "depends_on": [
+        "g1"
+      ],
+      "writable": [
+        "docs/0-film-bible.md"
+      ],
+      "outputs": [
+        "docs/0-film-bible.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py bible .",
+        "timeout_s": 120,
+        "label": "Generate the film bible"
+      }
+    },
+    {
+      "key": "voice",
+      "title": "Final voiceover",
+      "icon": "voice",
+      "phase": "preproduction",
+      "stage": "3.1 Voiceover and subtitles",
+      "mission": "With narration, synthesize the formal voiceover from the locked script (tool)",
+      "depends_on": [
+        "g1"
+      ],
+      "writable": [
+        "tools/timeline.json",
+        "docs/3.1-voiceover.md"
+      ],
+      "outputs": [
+        "docs/3.1-voiceover.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py voice .",
+        "timeout_s": 1800,
+        "label": "Synthesize voiceover",
+        "bounce_to": "script"
+      }
+    },
+    {
+      "key": "preprod",
+      "title": "Pre-production",
+      "icon": "director",
+      "member": "vdlc-director",
+      "aidlc_agent": "vdlc-director",
+      "phase": "preproduction",
+      "stage": "2.1 Intensity curve · 2.2 World and mood board · 2.5 Shot list and contract",
+      "mission": "Curve, world and source of visuals, shot contract and marks; pick the components for every shot and divide the shots into sections",
+      "depends_on": [
+        "bible",
+        "voice"
+      ],
+      "writable": [
+        "docs/2.1-intensity-curve.md",
+        "docs/2.2-world.md",
+        "docs/2.5-shot-list.md",
+        "spec/shots.json",
+        "spec/film.json",
+        "checks/**",
+        "tools/marks.json",
+        "project.json",
+        "index.html",
+        "assets/lib/**",
+        "docs/spec-change-requests.md",
+        "tools/content.json"
+      ],
+      "outputs": [
+        "docs/2.1-intensity-curve.md",
+        "docs/2.2-world.md",
+        "docs/2.5-shot-list.md",
+        "spec/shots.json",
+        "tools/marks.json"
+      ],
+      "brief": "Read `docs/0-film-bible.md` first, then the direct upstream outputs named below; read other stage documents only when the bible or an upstream output names them. Do 2.1, 2.2 and 2.5 in one session following your definition. Read `docs/1.6`, `docs/1.7`, `tools/script.json` (with narration also `tools/timeline.json`; for a beat-driven film `tools/beats.json`), this film's form card and world card, and `<Video Builder repo>/knowledge/capabilities.md`. 2.2: set the world and the engine, and **set the source of visuals** `visuals` in `project.json` (`library` / `native` / `generated`, see `knowledge/generative/README.md`; when the film needs people, animals or live scenes and there is no asset, do not choose `native`, P-11), pick assets only from the asset library, and copy them into the project with `tools/assets.py use`. 2.5: the shot contract `spec/shots.json`; **for each shot, pick the `recipe` first from the component library `kit/hf/` and the recipe cards specific to this film's form** (the bible lists them), and **write each shot's `owner` as `motion-a`, `motion-b` or `motion-c`** (divide by section among the three motion lines, give adjacent shots to the same line, 1-4 shots per line; with few shots use only A or A and B). Write the **marks file** `tools/marks.json`: `{\"duration\": total length, \"marks\": [{\"name\": \"reveal\", \"t\": 12.4}]}`; the start of every shot, every key event and every transition needs a name (picture, sound and review all go by it). For a HyperFrames-native film, first place the host node for every shot in `index.html` (`data-composition-src` points to `compositions/<shot>.html`, timing per the contract); in production the three lines write only their own sub-compositions, so they avoid editing the same file; in `<head>` reference `assets/hf/world.css`, `hf.css`, `world.js`, `hf.js` in the order given in `kit/hf/README.md` (the component library is installed by the pre-production check tool afterwards; you do not install it). Write the music and sound-effect requirements in a closing section of `docs/2.5` (the Composer does 2.3 and 2.4 from it). When done, run `node <Video Builder repo>/checks/spec2checks.mjs .` to generate `checks/`. Afterwards a tool will check that the recipe cards and components exist, the assets are all present, the marks and `visuals` are written, and each owner is one of the three lines; it will send back to you if not. Put scratch drafts in `build/tmp/`.",
+      "budget": {
+        "minutes": 45,
+        "tools": 135
+      },
+      "model": "claude-opus-5.5"
+    },
+    {
+      "key": "gen-assets",
+      "title": "Generated assets",
+      "icon": "art",
+      "member": "vdlc-art-director",
+      "aidlc_agent": "vdlc-art-director",
+      "phase": "preproduction",
+      "stage": "After 2.2 · Generated assets",
+      "mission": "When the source of visuals is generative: art-style sample, character sheets and layers (module)",
+      "depends_on": [
+        "preprod"
+      ],
+      "writable": [
+        "assets/gen/**",
+        "docs/2.2-generated-assets.md"
+      ],
+      "outputs": [
+        "docs/2.2-generated-assets.md"
+      ],
+      "brief": "Read `docs/0-film-bible.md` first, then the direct upstream outputs named below; read other stage documents only when the bible or an upstream output names them. Do this only when `visuals` in `project.json` is `generated` (and the G0 plan did not skip you). Following section 4 of `<Video Builder repo>/knowledge/generative/README.md`: the art-style sample `assets/gen/look/look.jpg`, the character sheet `assets/gen/look/cast.jpg`, and the character and prop layers that appear in the shot contract (background removed, in `assets/gen/layers/`, with the asset ID from the contract as file name); the tool is `python3 <Video Builder repo>/tools/gen.py`. Write `docs/2.2-generated-assets.md`: character description prompts, style prompts, seeds, and the use and shot number of each image. Action and camera movement are still made in code by motion; no video is generated. Put scratch drafts in `build/tmp/`.",
+      "budget": {
+        "minutes": 30,
+        "tools": 90
+      },
+      "optional": true
+    },
+    {
+      "key": "check",
+      "title": "Pre-production check",
+      "icon": "qa",
+      "phase": "preproduction",
+      "stage": "After 2.5 · Pre-production check",
+      "mission": "Check the shot contract: components and recipe cards exist, assets are all present, marks and source of visuals are written (tool)",
+      "depends_on": [
+        "preprod",
+        "gen-assets"
+      ],
+      "writable": [
+        "docs/2.5-check.md",
+        "assets/hf/**"
+      ],
+      "outputs": [
+        "docs/2.5-check.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py check .",
+        "timeout_s": 120,
+        "label": "Check pre-production",
+        "bounce_to": "preprod"
+      }
+    },
+    {
+      "key": "rough",
+      "title": "Rough {item}",
+      "icon": "motion",
+      "member": "vdlc-motion-designer",
+      "aidlc_agent": "vdlc-motion-designer",
+      "phase": "production",
+      "stage": "2.6 Storyboard stills",
+      "mission": "Take the shots whose owner in the shot contract is {item} to keyframes and rough animation",
+      "depends_on": [
+        "check"
+      ],
+      "writable": [
+        "compositions/**",
+        "assets/lib/**",
+        "docs/2.6-storyboard-{item}.md",
+        "docs/sheets/2.6-{item}-*",
+        "build/frames/**",
+        "docs/spec-change-requests.md"
+      ],
+      "outputs": [
+        "docs/2.6-storyboard-{item}.md"
+      ],
+      "brief": "Read `docs/0-film-bible.md` first, then the direct upstream outputs named below; read other stage documents only when the bible or an upstream output names them. Do only the shots in `spec/shots.json` whose `owner` is `{item}` (if there are none, write one line in `docs/2.6-storyboard-{item}.md`, \"this line has no shots\", and reply DONE). **First pick from the component library `kit/hf/` and set parameters** (the pre-production check has already had a tool install it into the project's `assets/hf/`; do not run `use.py` yourself and do not edit `assets/hf/`; cards are `knowledge/recipes/hf-*.md`); only if nothing fits, look at the recipe card named in the contract; write from scratch only if none fits. **Do not hand-draw people, animals or landscapes in code** (P-11: without assets, say in your reply what is missing, and stop). One sub-composition per shot, `compositions/<shot>.html` (the Director has already placed the host nodes), taken to the point where keyframes can be viewed and the main actions have rough animation; take time points from `tools/marks.json` and do not hard-code seconds. Self-check: after rendering a draft, run `python3 <Video Builder repo>/tools/vsheet.py <film> --marks tools/marks.json`, copy the contact sheets to `docs/sheets/2.6-{item}-*.jpg`, and write `docs/2.6-storyboard-{item}.md` (per shot: component or recipe, keyframe paths, points you are unsure about). Put scratch drafts in `build/tmp/`. Scratch contact sheets and screenshots also go in `build/tmp/`; `docs/sheets/` holds only the final ones (named as above).",
+      "budget": {
+        "minutes": 40,
+        "tools": 120
+      },
+      "fan_out": {
+        "from": "spec/shots.json",
+        "unique": "owner",
+        "key": "{item}",
+        "min": 1,
+        "max": 6,
+        "owns_tests": "checks/{item}/**"
+      }
+    },
+    {
+      "key": "sound",
+      "title": "Temporary sound",
+      "icon": "music",
+      "member": "vdlc-composer",
+      "aidlc_agent": "vdlc-composer",
+      "phase": "production",
+      "stage": "2.3 Main music and hit points · 2.4 Sound-effects list",
+      "mission": "Set the main music and the sound-effects list as the Director requires, and produce a temporary mix for the animatic",
+      "depends_on": [
+        "check"
+      ],
+      "writable": [
+        "docs/2.3-music.md",
+        "docs/2.4-sound-effects.md",
+        "tools/sound.py",
+        "tools/music.json",
+        "tools/beats.json",
+        "spec/film.json",
+        "docs/spec-change-requests.md"
+      ],
+      "outputs": [
+        "docs/2.3-music.md",
+        "docs/2.4-sound-effects.md",
+        "tools/sound.py"
+      ],
+      "brief": "Read `docs/0-film-bible.md` first, then the direct upstream outputs named below; read other stage documents only when the bible or an upstream output names them. Do 2.3 and 2.4 following your definition, and produce one temporary mix. Read the music and sound-effect requirements at the end of `docs/2.5`, `tools/marks.json`, and the \"music role\" of this film's form card. Pick sound effects from the CC0 effects library (`python3 tools/make_sound.py --library <category>`); the rules are in `knowledge/books/practice-sound-design.md` (accents only, no sound for continuous motion); the effects table `tools/sound.py` takes times only from anchors (`tl.M(\"mark-name\")`, `tl.S(id)`, `tl.B(bar, beat)`). Done when `python3 tools/make_sound.py` can produce `assets/mix_raw.wav`; fine-tuning comes after G2. Put scratch drafts in `build/tmp/`.",
+      "budget": {
+        "minutes": 25,
+        "tools": 75
+      }
+    },
+    {
+      "key": "animatic",
+      "title": "Animatic",
+      "icon": "edit",
+      "phase": "production",
+      "stage": "2.7 Animatic · Gate G2 Greenlight",
+      "mission": "Render the animatic, produce the contact sheet and waveform, and collect the Greenlight material (tool)",
+      "depends_on": [
+        "rough",
+        "sound"
+      ],
+      "writable": [
+        "docs/2.7-animatic.md",
+        "docs/sheets/2.7-*",
+        "docs/gates/G2-greenlight.md",
+        "docs/gates/G2-questions.json",
+        "index.html",
+        "compositions/**",
+        "assets/hf/**"
+      ],
+      "outputs": [
+        "docs/gates/G2-greenlight.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py animatic .",
+        "timeout_s": 1800,
+        "label": "Render the animatic",
+        "bounce_to": [
+          "rough"
+        ]
+      },
+      "gate": "human",
+      "gate_label": "Greenlight",
+      "questions": "docs/gates/G2-questions.json",
+      "optional": true
+    },
+    {
+      "key": "polish",
+      "title": "Polish {item}",
+      "icon": "motion",
+      "member": "vdlc-motion-designer",
+      "aidlc_agent": "vdlc-motion-designer",
+      "phase": "production",
+      "stage": "3.2 Shot production",
+      "mission": "After G2, take the shots of {item} to final-film quality",
+      "depends_on": [
+        "animatic"
+      ],
+      "writable": [
+        "compositions/**",
+        "assets/lib/**",
+        "docs/3.2-shot-production-{item}.md",
+        "build/frames/**",
+        "docs/spec-change-requests.md"
+      ],
+      "outputs": [
+        "docs/3.2-shot-production-{item}.md"
+      ],
+      "brief": "Read `docs/0-film-bible.md` first, then the direct upstream outputs named below; read other stage documents only when the bible or an upstream output names them. Do 3.2 following your definition, only the shots whose `owner` is `{item}` (if there are none, write one line in `docs/3.2-shot-production-{item}.md` and reply DONE). Read `docs/2.6-storyboard-{item}.md`, the person's comments at G2 (the gate decision record), `docs/2.7-animatic.md` and the contact sheets it lists. Components first (the component library is already in `assets/hf/`; do not edit those files); the rules are in `knowledge/books/practice-motion-design.md`; take time points from the marks. Run `node --test checks/{item}/` and `npm run check` yourself; write `docs/3.2-shot-production-{item}.md` (per shot: component or recipe, self-test result, points you are unsure about). Done when: everything in `checks/{item}/` passes and `npm run check` reports 0 errors. Put scratch drafts in `build/tmp/`. Scratch contact sheets and screenshots also go in `build/tmp/`; `docs/sheets/` holds only the final ones (named as above).",
+      "budget": {
+        "minutes": 50,
+        "tools": 150
+      },
+      "fan_out": {
+        "from": "spec/shots.json",
+        "unique": "owner",
+        "key": "polish-{item}",
+        "min": 1,
+        "max": 6,
+        "owns_tests": "checks/{item}/**"
+      }
+    },
+    {
+      "key": "mix",
+      "title": "Mix",
+      "icon": "music",
+      "member": "vdlc-composer",
+      "aidlc_agent": "vdlc-composer",
+      "phase": "production",
+      "stage": "3.3 Score and SFX · 3.5 Mix",
+      "mission": "After G2, refine the score and effects to the locked picture, and mix to the loudness target",
+      "depends_on": [
+        "animatic"
+      ],
+      "writable": [
+        "tools/sound.py",
+        "tools/music.json",
+        "docs/3.3-music-and-sfx.md",
+        "docs/3.5-mix.md",
+        "spec/film.json",
+        "docs/spec-change-requests.md"
+      ],
+      "outputs": [
+        "docs/3.3-music-and-sfx.md",
+        "docs/3.5-mix.md"
+      ],
+      "brief": "Read `docs/0-film-bible.md` first, then the direct upstream outputs named below; read other stage documents only when the bible or an upstream output names them. Do 3.3 and 3.5 following your definition. Read `docs/2.3`, `docs/2.4`, the person's comments at G2, and `tools/marks.json` (if motion changed times, it governs). `python3 tools/make_sound.py` produces the mix; `node <Video Builder repo>/checks/wave.mjs assets/mix_raw.wav --project .` gives the beat-alignment table (measure the effects stems with `--stems`); overall loudness must be within the `loudness` range in `spec/film.json`, and true peak no higher than `true_peak_max` minus 1 dB (AAC encoding raises it). Write `docs/3.3` (sources and licenses, where each lands) and `docs/3.5` (measured values; for mood and texture write \"to be listened to by a person\"). Put scratch drafts in `build/tmp/`.",
+      "budget": {
+        "minutes": 30,
+        "tools": 90
+      }
+    },
+    {
+      "key": "edit",
+      "title": "Editor",
+      "icon": "edit",
+      "member": "vdlc-editor",
+      "aidlc_agent": "vdlc-editor",
+      "phase": "delivery",
+      "stage": "3.4 Edit · 3.6 Color and consistency · 4.3 Multi-version export",
+      "mission": "Edit, consistency across the whole film, and export the delivery version",
+      "depends_on": [
+        "polish",
+        "mix"
+      ],
+      "writable": [
+        "index.html",
+        "docs/3.4-edit.md",
+        "docs/3.6-consistency.md",
+        "docs/4.3-export.md",
+        "spec/film.json",
+        "renders/**",
+        "docs/spec-change-requests.md",
+        "tools/content.json",
+        "tools/versions.json"
+      ],
+      "outputs": [
+        "docs/3.4-edit.md",
+        "docs/3.6-consistency.md",
+        "docs/4.3-export.md"
+      ],
+      "brief": "Read `docs/0-film-bible.md` first, then the direct upstream outputs named below; read other stage documents only when the bible or an upstream output names them. Do 3.4, 3.6 and 4.3 in one session following your definition. 3.4: adjust the shot windows and transitions (following the form card's editing priority), and write the transition and its reason for every seam. 3.6: look at the whole-film contact sheets (`python3 <Video Builder repo>/tools/vsheet.py <film> --marks tools/marks.json` and `--cuts`): all color values are in the tokens, people and scenes match from shot to shot, the accent color goes only to the focus; change `assets.allow_draft` in `spec/film.json` to `false`, and list the assets that have not been accepted one by one. 4.3: export the delivery version `renders/<id>-delivery.mp4` (`npm run render -- --quality standard`; when there is no sound, use ffmpeg to merge in `assets/mix.wav`), and produce a vertical version separately when needed. Do not change other people's sub-compositions: for a motion problem, state the shot and the time point in your reply and hand it to the matching polish line. Put scratch drafts in `build/tmp/`.",
+      "budget": {
+        "minutes": 40,
+        "tools": 120
+      }
+    },
+    {
+      "key": "versions",
+      "title": "Versions",
+      "icon": "edit",
+      "phase": "delivery",
+      "stage": "4.3 Multi-version export (versions)",
+      "mission": "Produce the other versions from tools/versions.json: hook B, vertical, square (tool, module)",
+      "depends_on": [
+        "edit"
+      ],
+      "writable": [
+        "docs/4.3-export.md",
+        "docs/sheets/4.3-*",
+        "renders/**",
+        "index.html",
+        "compositions/**",
+        "assets/hf/**"
+      ],
+      "outputs": [
+        "docs/4.3-export.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py versions .",
+        "timeout_s": 3600,
+        "label": "Produce other versions",
+        "bounce_to": [
+          "edit"
+        ]
+      },
+      "optional": true
+    },
+    {
+      "key": "review",
+      "title": "Technical check",
+      "icon": "qa",
+      "phase": "delivery",
+      "stage": "3.7 Technical check",
+      "mission": "Run the contract checks, measure the loudness of the final film, and produce review contact sheets by marks, by transitions and at phone size (tool)",
+      "depends_on": [
+        "edit"
+      ],
+      "writable": [
+        "docs/3.7-technical-check.md",
+        "docs/sheets/3.7-*",
+        "index.html",
+        "compositions/**",
+        "assets/hf/**"
+      ],
+      "outputs": [
+        "docs/3.7-technical-check.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py review .",
+        "timeout_s": 2400,
+        "label": "Produce review material",
+        "bounce_to": "edit"
+      }
+    },
+    {
+      "key": "final-review",
+      "title": "Final Reviewer",
+      "icon": "reviewer",
+      "member": "vdlc-final-reviewer",
+      "aidlc_agent": "vdlc-final-reviewer",
+      "phase": "delivery",
+      "stage": "4.1 Independent final review",
+      "mission": "Independent and read-only: check item by item against the core, the form card and the craft rules; send back if changes are needed",
+      "depends_on": [
+        "review"
+      ],
+      "writable": [],
+      "outputs": [],
+      "brief": "You did not take part in the production. Read only: this film's form card (`<Video Builder repo>/knowledge/forms/<form>.md`), `docs/1.3`, `docs/1.6`, `spec/shots.json`, `spec/film.json`, `docs/3.7-technical-check.md` and the review contact sheets it lists (frames sampled from the encoded film by marks, by transitions and at phone size; to see other time points use `python3 <Video Builder repo>/tools/vsheet.py <film> <time points…> --out <a temporary directory outside the working directory>`), `docs/2.1-intensity-curve.md`, `docs/3.6`, `docs/3.7`, `docs/spec-change-requests.md`, and the knowledge base `knowledge/judgments/` (only the precedents that apply to this film's form) and section 10 of `knowledge/books/craft-playbook.md`; do not read discussions from the production process. Judge text height by `spec/film.json`, not by the 56px / 32px of the scoring table. Following your definition: hard vetoes H1–H8; score the common dimensions (clear core, rhythm, visual structure and composition, sound, motion quality, consistency) plus the form dimensions (the \"form scoring items\" of the form card); answer the rubric shot by shot; go through the 27 craft rules of `knowledge/judgments/shotcraft-rules.md` one by one (only those that apply to this film's form), each with a frame number; the pass line follows 10.3 of `craft-playbook.md` (total ≥ 75, clear core ≥ 4, other common dimensions ≥ 3, form items ≥ 70%, no veto item of the form card); do not deduct points by another form's standard. The first line of your reply is `DONE: Ready to ship` or `DONE: Needs changes: <one sentence>`; number each problem to change F-1 ..., and end with a line `Send back: <role name>: F-n` (use these role names: Screenwriter, Researcher, Pre-production, Polish A, Polish B, Polish C, Mix, Editor). Anything that failed on the test wall counts in the conclusion. State in the report which time points you looked at; without having looked at the review contact sheets you may not write \"Ready to ship\".",
+      "budget": {
+        "minutes": 25,
+        "tools": 75
+      },
+      "review_doc": "docs/4.1-final-review.md",
+      "model": "claude-opus-5.5"
+    },
+    {
+      "key": "screening",
+      "title": "Screening",
+      "icon": "audience",
+      "member": "vdlc-audience-panel",
+      "aidlc_agent": "vdlc-audience-panel",
+      "phase": "delivery",
+      "stage": "4.2 Screening",
+      "mission": "Simulated viewers watch the subtitle text and key frames, retell the core, point out where they drift or do not believe, and answer the form card's screening follow-ups",
+      "depends_on": [
+        "review"
+      ],
+      "writable": [],
+      "outputs": [],
+      "brief": "You play 3-4 simulated viewers (front-line SA, sales person, manager, newcomer; adjust to the audience in `docs/1.1`). Look only at the film's subtitle text (`tools/timeline.json`; with no narration, the on-screen text in the `units` of `tools/script.json`) and the review contact sheets listed in `docs/3.7-technical-check.md` (the ones by marks), and also read the row \"screening follow-ups\" in the \"Stage slots\" table of this film's form card; you cannot hear the sound, and say so at the start of your reply. Do not read the script, the contract or the final review report. Each viewer answers: noticed, retold core, did not believe, cares about (at which moment did you feel this concerns me), would act on, could be cut, and the form card's screening follow-ups; summarize how many retellings match the core sentence in `docs/1.3`. The first line of your reply is `DONE: Ready to ship` or `DONE: Needs changes: <one sentence>`; if fewer than half of the retellings match, it is Needs changes (back to 1.3), and end with a line such as `Send back: Screenwriter: F-n` (use these role names: Screenwriter, Editor, Polish A, Polish B, Polish C, Researcher).",
+      "budget": {
+        "minutes": 20,
+        "tools": 60
+      },
+      "review_doc": "docs/4.2-screening.md",
+      "optional": true
+    },
+    {
+      "key": "signoff",
+      "title": "Sign-off",
+      "icon": "signoff",
+      "phase": "delivery",
+      "stage": "4.4 Sign-off preparation · Gate G3 Sign-off",
+      "mission": "Collect the sign-off material: delivery version, final review and screening conclusions, assets not yet accepted (tool)",
+      "depends_on": [
+        "final-review",
+        "screening",
+        "versions"
+      ],
+      "writable": [
+        "docs/gates/G3-sign-off.md",
+        "docs/gates/G3-questions.json"
+      ],
+      "outputs": [
+        "docs/gates/G3-sign-off.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py signoff .",
+        "timeout_s": 600,
+        "label": "Collect sign-off material",
+        "bounce_to": "edit"
+      },
+      "gate": "human",
+      "gate_label": "Sign-off",
+      "questions": "docs/gates/G3-questions.json"
+    },
+    {
+      "key": "retro",
+      "title": "Retrospective",
+      "icon": "retro",
+      "member": "vdlc-line-producer",
+      "aidlc_agent": "vdlc-line-producer",
+      "phase": "delivery",
+      "stage": "4.5 Retrospective",
+      "mission": "Write send-back reasons and the person's corrections as precedents (with the forms they apply to), write shots that worked back to recipe cards and form cards, and register in the portfolio",
+      "depends_on": [
+        "signoff"
+      ],
+      "writable": [
+        "docs/4.5-retrospective.md"
+      ],
+      "outputs": [
+        "docs/4.5-retrospective.md"
+      ],
+      "brief": "Do 4.5 following your definition. Read the send-back record (`build/rounds.json`, `docs/3.7`), the person's comments and decisions at the gates (in your task, and also in the decision record on the run branch), `docs/spec-change-requests.md`, and `form`, `world` and `engine` in `project.json`, and write `docs/4.5-retrospective.md`: this time's send-back reasons, the person's corrections, shots that worked, pitfalls that failed repeatedly. Every new precedent must state \"applies to form\" (`general`, a group, or several short form names; when unsure write the narrowest scope). The design says to write back to `knowledge/judgments/` and `knowledge/portfolio.md` in the Video Builder repository (this film's form, world, engine, length and verdict), to \"known pitfalls\" in the recipe cards, and to \"examples in the data\", \"bad smells\" and \"status\" in the form cards, but here you may write only files in the project: list what is to be written back in a separate section \"To write back to the knowledge base\", item by item with the target file and the content to append (the portfolio row also goes here).",
+      "budget": {
+        "minutes": 15,
+        "tools": 45
+      },
+      "optional": true
+    }
+  ],
+  "routable": false
+}

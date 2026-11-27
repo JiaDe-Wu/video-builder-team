@@ -1,0 +1,2 @@
+/* grain-boil: the grain layer covers the whole screen, on top; takes no pointer events */
+.hf-grain { position: absolute; inset: 0; pointer-events: none; background-repeat: repeat; }

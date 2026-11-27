@@ -1,0 +1,9 @@
+{
+  "provider": "volcano-doubao-tts-2.0",
+  "resource_id": "seed-tts-2.0",
+  "note": "Built-in voices of Volcano Engine Doubao speech synthesis 2.0 [ZH]; the key is in ~/.volc_tts_env. Tone is passed as an instruction in additions.context_texts.",
+  "voices": [
+    {"id": "zh_male_wennuanahu_uranus_bigtts", "name": "Wennuan Ahu (warm)", "gender": "m", "age": "young adult", "fits": ["first-person monologue", "sincere storytelling", "explainer"], "status": "accepted", "review": {"by": "team", "at": "2026-10-27", "note": "Series 1 voice test: picked No. 2 (Wennuan Ahu + tone instruction)"}},
+    {"id": "zh_female_vv_uranus_bigtts", "name": "Vivi 2.0", "gender": "f", "age": "young adult", "fits": ["dialogue", "customer role", "explainer"], "status": "draft", "review": null}
+  ]
+}

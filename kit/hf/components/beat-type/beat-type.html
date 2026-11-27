@@ -1,0 +1,14 @@
+<!-- beat-type · beat-synced triplet + closing word. The word list is the script; beat times go into tools/marks.json (marks), and the Composer places sound by them. -->
+<div id="kin" style="position:absolute; inset:0;"></div>
+<script>
+  var k = HF.beatType(tl, document.getElementById("kin"), {
+    bpm: 120, at: 0.5,
+    words: [
+      { text: "The agent is live", beats: 2, look: "plain" },
+      { text: "Are the answers any good?", beats: 2, look: "invert" },
+      { text: "Going by gut feel?", beats: 2, look: "bracket" },
+      { text: "Measure it first.", beats: 3, look: "plain" },   // the last one holds by default
+    ],
+  });
+  // k.beats = [0.5, 1.5, 2.5, 3.5]: the landing beat time of each word
+</script>

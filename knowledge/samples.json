@@ -1,0 +1,57 @@
+{
+ "root": "{app_dir}/samples",
+ "samples": [
+  {
+   "id": "ai-dlc-101",
+   "n": 1,
+   "date": "2026-11-03",
+   "title": "AI-DLC 101: from AI that writes code to AI that ships software",
+   "line": "A 2 min 16 s explainer for customers' engineering leaders. Mandarin narration with English subtitles; made with an earlier Mandarin-language version of this app from a 1,800-character brief, a 2.3 MB slide deck and a spec PDF, with three send-backs at the Watch the film gate.",
+   "form": "data-story",
+   "form_name": "Data story",
+   "group": "Explain a product or method",
+   "world": "cinematic-story",
+   "engine": "hyperframes",
+   "duration_s": 135.63,
+   "status": "Signed off by the owner",
+   "angle": "Why teams that adopted AI coding tools did not get faster as a team, and what AI-DLC changes",
+   "hook": "\"We bought all the tools. Why aren't we faster?\" Two bars: AI tool usage up 65%, team PR throughput up 7.76%",
+   "payoff": "Five common pains in one quick passage, then the method (5 phases, up to 33 steps, 14 agents, an orchestrator) and the products that put it into practice",
+   "video": "ai-dlc-101/film.mp4",
+   "poster": "ai-dlc-101/poster.jpg",
+   "stills": [
+    "ai-dlc-101/still-1.jpg",
+    "ai-dlc-101/still-2.jpg",
+    "ai-dlc-101/still-3.jpg",
+    "ai-dlc-101/still-4.jpg"
+   ],
+   "bytes": 10101426
+  },
+  {
+   "id": "agent-dlc-101",
+   "n": 2,
+   "date": "2026-11-03",
+   "title": "Agent-DLC 101: getting an agent from POC to production",
+   "line": "A 1 min 44 s explainer for teams that build enterprise agents. Mandarin narration with English subtitles; made with an earlier Mandarin-language version of this app from a 4,100-character brief and a PDF, with one discussion at the review gate and one send-back at the Watch the film gate.",
+   "form": "screen-story",
+   "form_name": "Story in the interface",
+   "group": "Explain a product or method",
+   "world": "cinematic-story",
+   "engine": "hyperframes",
+   "duration_s": 103.83,
+   "status": "Signed off by the owner",
+   "angle": "An agent's mistakes raise no error, so the business writes down what counts as correct and every version is scored against it",
+   "hook": "A support agent politely answers \"1-year warranty\" with no error; the business's reference answer says 36 months",
+   "payoff": "Golden standard, trace down to the faulty step, fix one thing, release gate, production problems fed back: a continuous, evaluation-driven flywheel",
+   "video": "agent-dlc-101/film.mp4",
+   "poster": "agent-dlc-101/poster.jpg",
+   "stills": [
+    "agent-dlc-101/still-1.jpg",
+    "agent-dlc-101/still-2.jpg",
+    "agent-dlc-101/still-3.jpg",
+    "agent-dlc-101/still-4.jpg"
+   ],
+   "bytes": 10103405
+  }
+ ]
+}

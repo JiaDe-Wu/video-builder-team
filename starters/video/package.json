@@ -1,0 +1,12 @@
+{
+  "name": "VDLC_PROJECT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_BROWSER_PATH=\"${HYPERFRAMES_BROWSER_PATH:-$(bash tools/chrome_path.sh)}\" npx --yes hyperframes@0.8.133 preview",
+    "check": "HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_BROWSER_PATH=\"${HYPERFRAMES_BROWSER_PATH:-$(bash tools/chrome_path.sh)}\" npx --yes hyperframes@0.8.133 check",
+    "snapshot": "HYPERFRAMES_SKIP_SKILLS=1 HYPERFRAMES_BROWSER_PATH=\"${HYPERFRAMES_BROWSER_PATH:-$(bash tools/chrome_path.sh)}\" npx --yes hyperframes@0.8.133 snapshot",
+    "render": "HYPERFRAMES_SKIP_SKILLS=1 npx --yes hyperframes@0.8.133 render",
+    "publish": "npx --yes hyperframes@0.8.133 publish"
+  }
+}

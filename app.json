@@ -1,0 +1,112 @@
+{
+  "name": "video-builder-team",
+  "version": "0.4.0",
+  "displayName": "Video Builder team",
+  "description": "Turn your brief and your slides into a 1-5 minute narrated explainer video. A team of Kiro Crew agents writes the story, builds the scenes as HTML animation, narrates and mixes the sound, and stops at four gates where you decide. You get an MP4 and a board that shows who is doing what, what failed a check, and what is waiting for you.",
+  "author": "JiaDe-Wu",
+  "license": "Apache-2.0",
+  "minKiroCrewVersion": "0.13.0",
+  "tags": [
+    "agents",
+    "orchestration",
+    "workflows",
+    "automation",
+    "collaboration",
+    "video"
+  ],
+  "highlights": [
+    "Your brief plus your slide deck, specification and logo in; a 1-5 minute narrated explainer video out",
+    "Two sample films made with the app (AI-DLC 101 and Agent-DLC 101, Mandarin with English subtitles) and the ten preference cards learned while making them",
+    "Story first: the team proposes three different story directions and you pick one before any scene is built",
+    "Four gates where you decide: pick the story, approve the script lines, read the review, watch the film. Nothing ships without your approval",
+    "Each role is its own Kiro Crew session in its own git worktree, so every change is reviewable and can be sent back",
+    "Automatic checks (timing, text size, overlaps, loudness) send failures back to the role that owns them",
+    "Preferences you tick after each film are kept and applied to the next one",
+    "A cost card compares Crew credits and elapsed time with a traditional production estimate that you set yourself"
+  ],
+  "useCases": [
+    "A product manager needs a 90-second explainer for a launch and has a doc, not a video team",
+    "A solutions architect wants a customer-facing walkthrough of a design",
+    "A trainer turns a method or a checklist into a short, watchable lesson"
+  ],
+  "configuration": [
+    "Install from Discover, then enable the app and approve its session permission in the dashboard",
+    "Open the app and run Setup: it checks Node 22+, ffmpeg, Google Chrome and Python packages, and creates the team members",
+    "Choose a narration service. Narration text leaves your machine for every option except 'no narration'",
+    "Click New requirement, start from 'Explain a product or method', replace every bracketed part, upload your deck, specification and logo under Materials, and hand it to the team",
+    "Decide at the four gates; each shows what to check. Expect to send the film back with specific notes one to three times, as both sample films were"
+  ],
+  "iconPath": "assets/icon.png",
+  "backend": {
+    "hooks": {
+      "routes": "backend.routes:register_routes",
+      "on_startup": "backend.hooks:on_startup",
+      "on_shutdown": "backend.hooks:on_shutdown"
+    }
+  },
+  "ui": {
+    "entry": "dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/video-builder-team",
+        "label": "Video Builder team",
+        "icon": "Film",
+        "iconUrl": "icon.svg"
+      }
+    ],
+    "sidebar": {
+      "section": "Apps"
+    }
+  },
+  "dependencies": {
+    "managedBy": "app",
+    "commands": [
+      "node",
+      "ffmpeg",
+      "ffprobe",
+      "python3",
+      "git"
+    ],
+    "optionalCommands": [
+      "aws"
+    ]
+  },
+  "permissions": {
+    "api": [
+      "/api/apps/video-builder-team",
+      "/api/chat",
+      "/api/models",
+      "/api/agents",
+      "/api/workspaces",
+      "/api/knowledge"
+    ],
+    "storage": true,
+    "sessionApproval": true
+  },
+  "platform": {
+    "os": [
+      "macos",
+      "linux"
+    ]
+  },
+  "agents": [
+    "agents/vdlc-art-director-agent.json",
+    "agents/vdlc-audience-panel-agent.json",
+    "agents/vdlc-composer-agent.json",
+    "agents/vdlc-director-agent.json",
+    "agents/vdlc-editor-agent.json",
+    "agents/vdlc-final-reviewer-agent.json",
+    "agents/vdlc-line-producer-agent.json",
+    "agents/vdlc-motion-designer-agent.json",
+    "agents/vdlc-producer-agent.json",
+    "agents/vdlc-qa-agent.json",
+    "agents/vdlc-researcher-agent.json",
+    "agents/vdlc-scene-maker-agent.json",
+    "agents/vdlc-screenwriter-agent.json",
+    "agents/vdlc-script-reviewer-agent.json",
+    "agents/vdlc-sound-designer-agent.json",
+    "agents/vdlc-story-director-agent.json",
+    "agents/vdlc-taste-critic-agent.json",
+    "agents/vdlc-voice-director-agent.json"
+  ]
+}

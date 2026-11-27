@@ -1,0 +1,3 @@
+/* ui-camera: view is the frame window, world lays out the interface at native size; do not add will-change to world (text blurs after scaling, motion-broll Gotchas) */
+.hf-cam-view { position: absolute; inset: 0; overflow: hidden; }
+.hf-cam-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }

@@ -1,0 +1,12 @@
+node_modules/
+ui/node_modules/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.watch-*.log
+ui/preview-dist/
+ui/node_modules
+# The two sample films are GitHub Release downloads, not part of the repository (README, Sample films)
+samples/*/film.mp4

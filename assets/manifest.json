@@ -1,0 +1,6019 @@
+{
+ "version": 1,
+ "assets": [
+  {
+   "id": "sfx.ambience.fs-329533-room-tone-in-an-apartment-livi",
+   "type": "sfx",
+   "worlds": [
+    "cinematic-story",
+    "realistic-drama"
+   ],
+   "file": "sfx/ambience/fs-329533-room-tone-in-an-apartment-livi.ogg",
+   "sha256": "f43ca0744dfe39a0",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ambience/fs-329533-room-tone-in-an-apartment-livi.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/leonelmail/sounds/329533/",
+    "attribution": "leonelmail via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ambience",
+    "seconds": 17.31,
+    "channels": 1,
+    "kit": false,
+    "author": "leonelmail",
+    "pack": "freesound",
+    "peak_s": 14.007,
+    "attack_ms": 255,
+    "sample_peak_db": -10.5,
+    "lufs": -34.9
+   },
+   "concept": [
+    "room tone",
+    "ambience",
+    "space"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound; same file as teardown sfx/samples/fs-329533-room-tone-in-an-apartment-livi.ogg",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -10.5 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.ambience.fs-329569-roomtone-bedroom-yew",
+   "type": "sfx",
+   "worlds": [
+    "cinematic-story",
+    "realistic-drama"
+   ],
+   "file": "sfx/ambience/fs-329569-roomtone-bedroom-yew.ogg",
+   "sha256": "7fd91a16809038f6",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ambience/fs-329569-roomtone-bedroom-yew.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/leonelmail/sounds/329569/",
+    "attribution": "leonelmail via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ambience",
+    "seconds": 20.0,
+    "channels": 1,
+    "kit": false,
+    "author": "leonelmail",
+    "pack": "freesound",
+    "peak_s": 4.204,
+    "attack_ms": 268,
+    "sample_peak_db": -19.8,
+    "lufs": -38.3
+   },
+   "concept": [
+    "room tone",
+    "ambience",
+    "space"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound; same file as teardown sfx/samples/fs-329569-roomtone-bedroom-yew.ogg",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -19.8 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.ambience.fs-426767-apartment-room-tone-wav",
+   "type": "sfx",
+   "worlds": [
+    "cinematic-story",
+    "realistic-drama"
+   ],
+   "file": "sfx/ambience/fs-426767-apartment-room-tone-wav.ogg",
+   "sha256": "ef77f82b969af2ce",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ambience/fs-426767-apartment-room-tone-wav.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/cMilan/sounds/426767/",
+    "attribution": "cMilan via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ambience",
+    "seconds": 20.0,
+    "channels": 1,
+    "kit": false,
+    "author": "cMilan",
+    "pack": "freesound",
+    "peak_s": 18.868,
+    "attack_ms": 178,
+    "sample_peak_db": -15.0,
+    "lufs": -34.8
+   },
+   "concept": [
+    "room tone",
+    "ambience",
+    "space"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound; same file as teardown sfx/samples/fs-426767-apartment-room-tone-wav.ogg",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -15.0 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.click.fs788933",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/click/fs788933.ogg",
+   "sha256": "158ca75cea50d9e6",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/click/fs788933.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Mediasaur/sounds/788933/",
+    "attribution": "Mediasaur via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "click",
+    "seconds": 0.12,
+    "channels": 1,
+    "kit": false,
+    "author": "Mediasaur",
+    "pack": "freesound",
+    "peak_s": 0.005,
+    "attack_ms": 1,
+    "sample_peak_db": -1.0,
+    "lufs": -70.0
+   },
+   "concept": [
+    "click",
+    "button",
+    "toggle"
+   ],
+   "animatable": [],
+   "notes_auto": "Mouse_Click_1 by Mediasaur",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -1.0 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.click.kenney-interface-click-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/click/kenney-interface-click-001.ogg",
+   "sha256": "2dada4dfa34e6c47",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/click/kenney-interface-click-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "click",
+    "seconds": 0.1,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": -0.8,
+    "original_file": "kenney_interface-sounds.zip → Audio/click_001.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "click",
+    "button",
+    "toggle"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.3 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.click.kenney-interface-select-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/click/kenney-interface-select-001.ogg",
+   "sha256": "5bd946a0d6c9dc4c",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/click/kenney-interface-select-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "click",
+    "seconds": 0.04,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.002,
+    "attack_ms": 0,
+    "sample_peak_db": -0.1,
+    "original_file": "kenney_interface-sounds.zip → Audio/select_001.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "click",
+    "button",
+    "toggle"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.click.kenney-interface-select-002",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/click/kenney-interface-select-002.ogg",
+   "sha256": "86ad11d2e773b4af",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/click/kenney-interface-select-002.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "click",
+    "seconds": 0.04,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": 0.0,
+    "original_file": "kenney_interface-sounds.zip → Audio/select_002.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "click",
+    "button",
+    "toggle"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.0 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.click.kenney-interface-select-003",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/click/kenney-interface-select-003.ogg",
+   "sha256": "e90be30e8c6ad62c",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/click/kenney-interface-select-003.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "click",
+    "seconds": 0.21,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.009,
+    "attack_ms": 0,
+    "sample_peak_db": -0.1,
+    "original_file": "kenney_interface-sounds.zip → Audio/select_003.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "click",
+    "button",
+    "toggle"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak -0.0 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.click.kenney-interface-tick-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/click/kenney-interface-tick-001.ogg",
+   "sha256": "9db66ab935963d8a",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/click/kenney-interface-tick-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "click",
+    "seconds": 0.01,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": -0.4,
+    "original_file": "kenney_interface-sounds.zip → Audio/tick_001.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "click",
+    "button",
+    "toggle"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.4 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.click.kenney-interface-toggle-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/click/kenney-interface-toggle-001.ogg",
+   "sha256": "356c0fee41e0709e",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/click/kenney-interface-toggle-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "click",
+    "seconds": 0.1,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.004,
+    "attack_ms": 0,
+    "sample_peak_db": 0.2,
+    "original_file": "kenney_interface-sounds.zip → Audio/toggle_001.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "click",
+    "button",
+    "toggle"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.3 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.click.kenney-interface-toggle-002",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/click/kenney-interface-toggle-002.ogg",
+   "sha256": "a55d9466441ce140",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/click/kenney-interface-toggle-002.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "click",
+    "seconds": 0.1,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.006,
+    "attack_ms": 0,
+    "sample_peak_db": 0.5,
+    "original_file": "kenney_interface-sounds.zip → Audio/toggle_002.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "click",
+    "button",
+    "toggle"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.5 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.click.kit-fs-671105-classic-click",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/click/kit-fs-671105-classic-click.ogg",
+   "sha256": "092c399d65c10485",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/kit/click.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/adh.dreaming/sounds/671105/",
+    "attribution": "adh.dreaming via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "click",
+    "seconds": 0.09,
+    "channels": 2,
+    "kit": true,
+    "author": "adh.dreaming",
+    "pack": "freesound",
+    "peak_s": 0.002,
+    "attack_ms": 1,
+    "sample_peak_db": -0.4,
+    "title": "Classic Click",
+    "lufs": -70.0
+   },
+   "concept": [
+    "click",
+    "button",
+    "toggle"
+   ],
+   "animatable": [],
+   "notes_auto": "default kit: \"Classic Click\" by adh.dreaming",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -2.9 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.ding.fs-349504-triangle-open-04",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ding/fs-349504-triangle-open-04.ogg",
+   "sha256": "0845b985edbfd8f4",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ding/fs-349504-triangle-open-04.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/cabled_mess/sounds/349504/",
+    "attribution": "cabled_mess via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ding",
+    "seconds": 3.54,
+    "channels": 1,
+    "kit": false,
+    "author": "cabled_mess",
+    "pack": "freesound",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": -0.8,
+    "lufs": -26.6
+   },
+   "concept": [
+    "success",
+    "done",
+    "alert tone"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound; same file as teardown sfx/samples/fs-349504-triangle-open-04.ogg",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.8 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.ding.fs-571513-soft-notifications-bell-ding-d",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ding/fs-571513-soft-notifications-bell-ding-d.ogg",
+   "sha256": "2743f4d7e09aa57f",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ding/fs-571513-soft-notifications-bell-ding-d.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/LegitCheese/sounds/571513/",
+    "attribution": "LegitCheese via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ding",
+    "seconds": 0.69,
+    "channels": 2,
+    "kit": false,
+    "author": "LegitCheese",
+    "pack": "freesound",
+    "peak_s": 0.153,
+    "attack_ms": 0,
+    "sample_peak_db": -6.6,
+    "lufs": -19.7
+   },
+   "concept": [
+    "success",
+    "done",
+    "alert tone"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.9 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.ding.fs-634690-lil-pip",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ding/fs-634690-lil-pip.ogg",
+   "sha256": "1135bcdf76ef2789",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ding/fs-634690-lil-pip.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/adh.dreaming/sounds/634690/",
+    "attribution": "adh.dreaming via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ding",
+    "seconds": 0.06,
+    "channels": 2,
+    "kit": false,
+    "author": "adh.dreaming",
+    "pack": "freesound",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": -0.6,
+    "lufs": -70.0
+   },
+   "concept": [
+    "success",
+    "done",
+    "alert tone"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.ding.kenney-interface-bong-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ding/kenney-interface-bong-001.ogg",
+   "sha256": "d4a54f3741e1ee1d",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ding/kenney-interface-bong-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ding",
+    "seconds": 0.12,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": -0.1,
+    "original_file": "kenney_interface-sounds.zip → Audio/bong_001.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "success",
+    "done",
+    "alert tone"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.ding.kenney-interface-confirmation-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ding/kenney-interface-confirmation-001.ogg",
+   "sha256": "111b82177bc58f2d",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ding/kenney-interface-confirmation-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ding",
+    "seconds": 0.29,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": 0.1,
+    "original_file": "kenney_interface-sounds.zip → Audio/confirmation_001.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "success",
+    "done",
+    "alert tone"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.1 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.ding.kenney-interface-confirmation-002",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ding/kenney-interface-confirmation-002.ogg",
+   "sha256": "713179bb07c6706c",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ding/kenney-interface-confirmation-002.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ding",
+    "seconds": 0.53,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.003,
+    "attack_ms": 0,
+    "sample_peak_db": 0.1,
+    "original_file": "kenney_interface-sounds.zip → Audio/confirmation_002.ogg",
+    "lufs": -12.3
+   },
+   "concept": [
+    "success",
+    "done",
+    "alert tone"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.1 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.ding.kenney-interface-confirmation-003",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ding/kenney-interface-confirmation-003.ogg",
+   "sha256": "4859ebeeb85c6c38",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ding/kenney-interface-confirmation-003.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ding",
+    "seconds": 0.32,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": 0.2,
+    "original_file": "kenney_interface-sounds.zip → Audio/confirmation_003.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "success",
+    "done",
+    "alert tone"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.3 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.ding.kenney-interface-glass-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ding/kenney-interface-glass-001.ogg",
+   "sha256": "7bf0c217bea6a848",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ding/kenney-interface-glass-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ding",
+    "seconds": 0.28,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": 0.1,
+    "original_file": "kenney_interface-sounds.zip → Audio/glass_001.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "success",
+    "done",
+    "alert tone"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.2 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.ding.kenney-interface-glass-002",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ding/kenney-interface-glass-002.ogg",
+   "sha256": "f9faacfc0a2cd5d9",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ding/kenney-interface-glass-002.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ding",
+    "seconds": 0.12,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": -0.1,
+    "original_file": "kenney_interface-sounds.zip → Audio/glass_002.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "success",
+    "done",
+    "alert tone"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.glitch.fs-144546-touchs-wav",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "flat-infographic",
+    "launch-keynote"
+   ],
+   "file": "sfx/glitch/fs-144546-touchs-wav.ogg",
+   "sha256": "a3fef6b45c51ffbf",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/glitch/fs-144546-touchs-wav.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/garogourou/sounds/144546/",
+    "attribution": "garogourou via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "glitch",
+    "seconds": 3.99,
+    "channels": 2,
+    "kit": false,
+    "author": "garogourou",
+    "pack": "freesound",
+    "peak_s": 3.148,
+    "attack_ms": 5,
+    "sample_peak_db": -5.2,
+    "lufs": -23.6
+   },
+   "concept": [
+    "error",
+    "glitch",
+    "techy feel"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.glitch.fs-339521-vhs-rewind-forward-and-eject",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "flat-infographic",
+    "launch-keynote"
+   ],
+   "file": "sfx/glitch/fs-339521-vhs-rewind-forward-and-eject.ogg",
+   "sha256": "ce3a427db68b8f00",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/glitch/fs-339521-vhs-rewind-forward-and-eject.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/lucaslima/sounds/339521/",
+    "attribution": "lucaslima via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "glitch",
+    "seconds": 3.98,
+    "channels": 1,
+    "kit": false,
+    "author": "lucaslima",
+    "pack": "freesound",
+    "peak_s": 1.13,
+    "attack_ms": 667,
+    "sample_peak_db": -0.8,
+    "lufs": -29.4
+   },
+   "concept": [
+    "error",
+    "glitch",
+    "techy feel"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound; same file as teardown sfx/samples/fs-339521-vhs-rewind-forward-and-eject.ogg",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.7 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.glitch.fs-402451-fast-forward",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "flat-infographic",
+    "launch-keynote"
+   ],
+   "file": "sfx/glitch/fs-402451-fast-forward.ogg",
+   "sha256": "f65d78be4b4a3626",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/glitch/fs-402451-fast-forward.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/plasterbrain/sounds/402451/",
+    "attribution": "plasterbrain via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "glitch",
+    "seconds": 3.99,
+    "channels": 2,
+    "kit": false,
+    "author": "plasterbrain",
+    "pack": "freesound",
+    "peak_s": 1.102,
+    "attack_ms": 7,
+    "sample_peak_db": -2.7,
+    "lufs": -14.9
+   },
+   "concept": [
+    "error",
+    "glitch",
+    "techy feel"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.glitch.kenney-interface-glitch-002",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "flat-infographic",
+    "launch-keynote"
+   ],
+   "file": "sfx/glitch/kenney-interface-glitch-002.ogg",
+   "sha256": "5b68a27d455b98aa",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/glitch/kenney-interface-glitch-002.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "glitch",
+    "seconds": 0.03,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.002,
+    "attack_ms": 0,
+    "sample_peak_db": -0.4,
+    "original_file": "kenney_interface-sounds.zip → Audio/glitch_002.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "error",
+    "glitch",
+    "techy feel"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.glitch.kenney-sci-computernoise-000",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/glitch/kenney-sci-computernoise-000.ogg",
+   "sha256": "c460d6b8594b43b5",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/glitch/kenney-sci-computernoise-000.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/sci-fi-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "glitch",
+    "seconds": 4.0,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-sci-fi-sounds",
+    "peak_s": 2.193,
+    "attack_ms": 0,
+    "sample_peak_db": 0.0,
+    "tone": "game",
+    "original_file": "kenney_sci-fi-sounds.zip → Audio/computerNoise_000.ogg",
+    "lufs": -6.4
+   },
+   "concept": [
+    "error",
+    "glitch",
+    "techy feel"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney sci-fi-sounds pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.0 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.glitch.kenney-sci-computernoise-001",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/glitch/kenney-sci-computernoise-001.ogg",
+   "sha256": "22fbbb3545e72b30",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/glitch/kenney-sci-computernoise-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/sci-fi-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "glitch",
+    "seconds": 4.0,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-sci-fi-sounds",
+    "peak_s": 3.552,
+    "attack_ms": 0,
+    "sample_peak_db": -0.2,
+    "tone": "game",
+    "original_file": "kenney_sci-fi-sounds.zip → Audio/computerNoise_001.ogg",
+    "lufs": -7.6
+   },
+   "concept": [
+    "error",
+    "glitch",
+    "techy feel"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney sci-fi-sounds pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.2 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.glitch.kenney-sci-computernoise-002",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/glitch/kenney-sci-computernoise-002.ogg",
+   "sha256": "a5bfc923a5f405b0",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/glitch/kenney-sci-computernoise-002.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/sci-fi-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "glitch",
+    "seconds": 4.0,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-sci-fi-sounds",
+    "peak_s": 3.81,
+    "attack_ms": 0,
+    "sample_peak_db": -0.4,
+    "tone": "game",
+    "original_file": "kenney_sci-fi-sounds.zip → Audio/computerNoise_002.ogg",
+    "lufs": -10.6
+   },
+   "concept": [
+    "error",
+    "glitch",
+    "techy feel"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney sci-fi-sounds pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.4 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.impact.fs-177242-cinematic-impact",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/impact/fs-177242-cinematic-impact.ogg",
+   "sha256": "374f5c6c54992e29",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/impact/fs-177242-cinematic-impact.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/deleted_user_3277771/sounds/177242/",
+    "attribution": "deleted_user_3277771 via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "impact",
+    "seconds": 4.0,
+    "channels": 2,
+    "kit": false,
+    "author": "deleted_user_3277771",
+    "pack": "freesound",
+    "peak_s": 3.054,
+    "attack_ms": 452,
+    "sample_peak_db": -0.5,
+    "lufs": -15.4
+   },
+   "concept": [
+    "reveal",
+    "landing",
+    "heavy hit"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.2 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.impact.fs-222517-dramatic-hit",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/impact/fs-222517-dramatic-hit.ogg",
+   "sha256": "83e7e5223d345e24",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/impact/fs-222517-dramatic-hit.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/qubodup/sounds/222517/",
+    "attribution": "qubodup via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "impact",
+    "seconds": 3.98,
+    "channels": 1,
+    "kit": false,
+    "author": "qubodup",
+    "pack": "freesound",
+    "peak_s": 0.322,
+    "attack_ms": 1,
+    "sample_peak_db": -0.2,
+    "lufs": -17.5
+   },
+   "concept": [
+    "reveal",
+    "landing",
+    "heavy hit"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.2 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.impact.fs-347561-micheal-bay-hit",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/impact/fs-347561-micheal-bay-hit.ogg",
+   "sha256": "be7e7f75970a463c",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/impact/fs-347561-micheal-bay-hit.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Kinoton/sounds/347561/",
+    "attribution": "Kinoton via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "impact",
+    "seconds": 4.0,
+    "channels": 2,
+    "kit": false,
+    "author": "Kinoton",
+    "pack": "freesound",
+    "peak_s": 1.653,
+    "attack_ms": 467,
+    "sample_peak_db": -0.5,
+    "lufs": -13.5
+   },
+   "concept": [
+    "reveal",
+    "landing",
+    "heavy hit"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -2.8 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.impact.fs524817",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/impact/fs524817.ogg",
+   "sha256": "b9fae6c4e21f6a7c",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/impact/fs524817.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/DeVern/sounds/524817/",
+    "attribution": "DeVern via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "impact",
+    "seconds": 0.75,
+    "channels": 2,
+    "kit": false,
+    "author": "DeVern",
+    "pack": "freesound",
+    "peak_s": 0.035,
+    "attack_ms": 11,
+    "sample_peak_db": 0.0,
+    "lufs": -17.9
+   },
+   "concept": [
+    "reveal",
+    "landing",
+    "heavy hit"
+   ],
+   "animatable": [],
+   "notes_auto": "Oil Drum Soft Impact.wav by DeVern",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.0 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.impact.fs745291",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/impact/fs745291.ogg",
+   "sha256": "b324b06b97be6403",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/impact/fs745291.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/SamsterBirdies/sounds/745291/",
+    "attribution": "SamsterBirdies via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "impact",
+    "seconds": 0.26,
+    "channels": 2,
+    "kit": false,
+    "author": "SamsterBirdies",
+    "pack": "freesound",
+    "peak_s": 0.004,
+    "attack_ms": 0,
+    "sample_peak_db": -0.9,
+    "lufs": -70.0
+   },
+   "concept": [
+    "reveal",
+    "landing",
+    "heavy hit"
+   ],
+   "animatable": [],
+   "notes_auto": "Ceramic clack / glass hit by SamsterBirdies",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.6 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.impact.kenney-impact-impactpunch-heavy-000",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/impact/kenney-impact-impactpunch-heavy-000.ogg",
+   "sha256": "0e29a484700c0eab",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/impact/kenney-impact-impactpunch-heavy-000.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "impact",
+    "seconds": 0.53,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-impact-sounds",
+    "peak_s": 0.024,
+    "attack_ms": 23,
+    "sample_peak_db": 0.2,
+    "original_file": "kenney_impact-sounds.zip → Audio/impactPunch_heavy_000.ogg",
+    "lufs": -19.8
+   },
+   "concept": [
+    "reveal",
+    "landing",
+    "heavy hit"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney impact-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.2 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.impact.kenney-impact-impactpunch-heavy-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/impact/kenney-impact-impactpunch-heavy-001.ogg",
+   "sha256": "5f21d3ec05243394",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/impact/kenney-impact-impactpunch-heavy-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "impact",
+    "seconds": 0.44,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-impact-sounds",
+    "peak_s": 0.02,
+    "attack_ms": 19,
+    "sample_peak_db": 0.2,
+    "original_file": "kenney_impact-sounds.zip → Audio/impactPunch_heavy_001.ogg",
+    "lufs": -17.1
+   },
+   "concept": [
+    "reveal",
+    "landing",
+    "heavy hit"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney impact-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.2 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.impact.kenney-impact-impactsoft-heavy-000",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/impact/kenney-impact-impactsoft-heavy-000.ogg",
+   "sha256": "15c8af2d9c64a2b5",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/impact/kenney-impact-impactsoft-heavy-000.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "impact",
+    "seconds": 0.51,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-impact-sounds",
+    "peak_s": 0.005,
+    "attack_ms": 0,
+    "sample_peak_db": 0.1,
+    "original_file": "kenney_impact-sounds.zip → Audio/impactSoft_heavy_000.ogg",
+    "lufs": -17.8
+   },
+   "concept": [
+    "reveal",
+    "landing",
+    "heavy hit"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney impact-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.1 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.impact.kenney-impact-impactsoft-heavy-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/impact/kenney-impact-impactsoft-heavy-001.ogg",
+   "sha256": "9b00f2dde516a7dd",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/impact/kenney-impact-impactsoft-heavy-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/impact-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "impact",
+    "seconds": 0.57,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-impact-sounds",
+    "peak_s": 0.005,
+    "attack_ms": 0,
+    "sample_peak_db": 0.1,
+    "original_file": "kenney_impact-sounds.zip → Audio/impactSoft_heavy_001.ogg",
+    "lufs": -20.3
+   },
+   "concept": [
+    "reveal",
+    "landing",
+    "heavy hit"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney impact-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.1 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.impact.kenney-sci-lowfrequency-explosion-000",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/impact/kenney-sci-lowfrequency-explosion-000.ogg",
+   "sha256": "3aac38610c1b53e9",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/impact/kenney-sci-lowfrequency-explosion-000.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/sci-fi-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "impact",
+    "seconds": 1.99,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-sci-fi-sounds",
+    "peak_s": 0.221,
+    "attack_ms": 64,
+    "sample_peak_db": 0.0,
+    "tone": "game",
+    "original_file": "kenney_sci-fi-sounds.zip → Audio/lowFrequency_explosion_000.ogg",
+    "lufs": -17.4
+   },
+   "concept": [
+    "reveal",
+    "landing",
+    "heavy hit"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney sci-fi-sounds pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.0 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.impact.kenney-sci-lowfrequency-explosion-001",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/impact/kenney-sci-lowfrequency-explosion-001.ogg",
+   "sha256": "430496e3ad263b0b",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/impact/kenney-sci-lowfrequency-explosion-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/sci-fi-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "impact",
+    "seconds": 0.99,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-sci-fi-sounds",
+    "peak_s": 0.075,
+    "attack_ms": 38,
+    "sample_peak_db": -0.1,
+    "tone": "game",
+    "original_file": "kenney_sci-fi-sounds.zip → Audio/lowFrequency_explosion_001.ogg",
+    "lufs": -15.2
+   },
+   "concept": [
+    "reveal",
+    "landing",
+    "heavy hit"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney sci-fi-sounds pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.impact.kit-fs-841274-soft-impact3",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/impact/kit-fs-841274-soft-impact3.ogg",
+   "sha256": "122c88861ce3ee60",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/kit/impact.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/peoplearehappy/sounds/841274/",
+    "attribution": "peoplearehappy via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "impact",
+    "seconds": 0.27,
+    "channels": 1,
+    "kit": true,
+    "author": "peoplearehappy",
+    "pack": "freesound",
+    "peak_s": 0.058,
+    "attack_ms": 1,
+    "sample_peak_db": 0.0,
+    "title": "soft_impact3",
+    "lufs": -70.0
+   },
+   "concept": [
+    "reveal",
+    "landing",
+    "heavy hit"
+   ],
+   "animatable": [],
+   "notes_auto": "default kit: \"soft_impact3\" by peoplearehappy",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.0 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.pop.fs-258269-mouth-pop",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/fs-258269-mouth-pop.ogg",
+   "sha256": "1833370e9af7c5ea",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/fs-258269-mouth-pop.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/jcallison/sounds/258269/",
+    "attribution": "jcallison via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.26,
+    "channels": 2,
+    "kit": false,
+    "author": "jcallison",
+    "pack": "freesound",
+    "peak_s": 0.004,
+    "attack_ms": 0,
+    "sample_peak_db": -0.2,
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound; same file as teardown sfx/samples/fs-258269-mouth-pop.ogg",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.pop.fs-447910-plop",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/fs-447910-plop.ogg",
+   "sha256": "9da33408ec0919ed",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/fs-447910-plop.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Breviceps/sounds/447910/",
+    "attribution": "Breviceps via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.24,
+    "channels": 1,
+    "kit": false,
+    "author": "Breviceps",
+    "pack": "freesound",
+    "peak_s": 0.004,
+    "attack_ms": 1,
+    "sample_peak_db": 0.5,
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound; same file as teardown sfx/samples/fs-447910-plop.ogg",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.5 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.pop.fs-467951-ui-button-click",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/fs-467951-ui-button-click.ogg",
+   "sha256": "1a64ab1985f5a067",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/fs-467951-ui-button-click.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/benzix2/sounds/467951/",
+    "attribution": "benzix2 via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.1,
+    "channels": 1,
+    "kit": false,
+    "author": "benzix2",
+    "pack": "freesound",
+    "peak_s": 0.009,
+    "attack_ms": 5,
+    "sample_peak_db": -0.3,
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.3 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.pop.fs-514833-user-interface-menu-sounds-wav",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/fs-514833-user-interface-menu-sounds-wav.ogg",
+   "sha256": "a742d02acf4f2556",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/fs-514833-user-interface-menu-sounds-wav.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/oussamaben/sounds/514833/",
+    "attribution": "oussamaben via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 3.79,
+    "channels": 2,
+    "kit": false,
+    "author": "oussamaben",
+    "pack": "freesound",
+    "peak_s": 1.196,
+    "attack_ms": 2,
+    "sample_peak_db": 0.6,
+    "lufs": -18.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -2.0 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.pop.fs-824189-pop-in-sfx",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/fs-824189-pop-in-sfx.ogg",
+   "sha256": "5807f8fc52bd799b",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/fs-824189-pop-in-sfx.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/824189/",
+    "attribution": "Sadiquecat via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.21,
+    "channels": 2,
+    "kit": false,
+    "author": "Sadiquecat",
+    "pack": "freesound",
+    "peak_s": 0.064,
+    "attack_ms": 61,
+    "sample_peak_db": -0.4,
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound; same file as teardown sfx/samples/fs-824189-pop-in-sfx.ogg",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.2 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.pop.fs202230",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/fs202230.ogg",
+   "sha256": "0151c6d3810009cc",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/fs202230.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/deraj/sounds/202230/",
+    "attribution": "deraj via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.2,
+    "channels": 1,
+    "kit": false,
+    "author": "deraj",
+    "pack": "freesound",
+    "peak_s": 0.003,
+    "attack_ms": 0,
+    "sample_peak_db": 0.5,
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Pop sound by deraj",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.5 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.pop.fs323738",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/fs323738.ogg",
+   "sha256": "adcd15c148f4ffff",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/fs323738.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Reitanna/sounds/323738/",
+    "attribution": "Reitanna via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.08,
+    "channels": 1,
+    "kit": false,
+    "author": "Reitanna",
+    "pack": "freesound",
+    "peak_s": 0.023,
+    "attack_ms": 12,
+    "sample_peak_db": 0.1,
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "mouth pop4.wav by Reitanna",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.1 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.pop.fs527522",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/fs527522.ogg",
+   "sha256": "62df63b3a841686b",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/fs527522.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Narjara/sounds/527522/",
+    "attribution": "Narjara via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.08,
+    "channels": 1,
+    "kit": false,
+    "author": "Narjara",
+    "pack": "freesound",
+    "peak_s": 0.004,
+    "attack_ms": 0,
+    "sample_peak_db": 0.0,
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "ppop.wav by Narjara",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.1 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.pop.kenney-interface-drop-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/kenney-interface-drop-001.ogg",
+   "sha256": "08140a7af9d9cc77",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/kenney-interface-drop-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.11,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": -0.3,
+    "original_file": "kenney_interface-sounds.zip → Audio/drop_001.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.3 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.pop.kenney-interface-drop-002",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/kenney-interface-drop-002.ogg",
+   "sha256": "75a63540731b13d1",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/kenney-interface-drop-002.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.19,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": 0.1,
+    "original_file": "kenney_interface-sounds.zip → Audio/drop_002.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.1 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.pop.kenney-interface-drop-003",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/kenney-interface-drop-003.ogg",
+   "sha256": "382a7ea19405f410",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/kenney-interface-drop-003.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.19,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": 0.2,
+    "original_file": "kenney_interface-sounds.zip → Audio/drop_003.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.2 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.pop.kenney-interface-maximize-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/kenney-interface-maximize-001.ogg",
+   "sha256": "9ba1b09d09405e07",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/kenney-interface-maximize-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.25,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.251,
+    "attack_ms": 26,
+    "sample_peak_db": 0.1,
+    "original_file": "kenney_interface-sounds.zip → Audio/maximize_001.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.1 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.pop.kenney-interface-maximize-002",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/kenney-interface-maximize-002.ogg",
+   "sha256": "7474e58c8105cacc",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/kenney-interface-maximize-002.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.25,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.253,
+    "attack_ms": 85,
+    "sample_peak_db": 10.2,
+    "defect": "last 2 ms decode to +-3.2 (+10 dBFS): OGG tail artifact; kit/sfx fades it out, do not place raw",
+    "original_file": "kenney_interface-sounds.zip → Audio/maximize_002.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 10.7 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.pop.kenney-interface-pluck-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/kenney-interface-pluck-001.ogg",
+   "sha256": "b33fe09929922956",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/kenney-interface-pluck-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.1,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": -1.6,
+    "original_file": "kenney_interface-sounds.zip → Audio/pluck_001.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -1.3 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.pop.kenney-interface-pluck-002",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/kenney-interface-pluck-002.ogg",
+   "sha256": "f4b79f58a2dbd6bb",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/pop/kenney-interface-pluck-002.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.12,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": -0.2,
+    "original_file": "kenney_interface-sounds.zip → Audio/pluck_002.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.2 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.pop.kit-fs-776016-pop-sfx-neutral",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/pop/kit-fs-776016-pop-sfx-neutral.ogg",
+   "sha256": "aaccb740ee19515e",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/kit/pop.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/ethernel0/sounds/776016/",
+    "attribution": "ethernel0 via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "pop",
+    "seconds": 0.12,
+    "channels": 1,
+    "kit": true,
+    "author": "ethernel0",
+    "pack": "freesound",
+    "peak_s": 0.004,
+    "attack_ms": 0,
+    "sample_peak_db": 0.2,
+    "title": "POP SFX Neutral",
+    "lufs": -70.0
+   },
+   "concept": [
+    "appear",
+    "pop-up",
+    "list item"
+   ],
+   "animatable": [],
+   "notes_auto": "default kit: \"POP SFX Neutral\" by ethernel0",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.2 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.riser.fs-174363-rewind",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/riser/fs-174363-rewind.ogg",
+   "sha256": "d70d273421dbf6fc",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/riser/fs-174363-rewind.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/kasa90/sounds/174363/",
+    "attribution": "kasa90 via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 6.0,
+    "channels": 2,
+    "kit": false,
+    "author": "kasa90",
+    "pack": "freesound",
+    "peak_s": 5.005,
+    "attack_ms": 1,
+    "sample_peak_db": -3.3,
+    "lufs": -18.5
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.0 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.riser.fs-396160-scary-hits-risers-002",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/riser/fs-396160-scary-hits-risers-002.ogg",
+   "sha256": "7104221aec4d6e92",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/riser/fs-396160-scary-hits-risers-002.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Xinematix/sounds/396160/",
+    "attribution": "Xinematix via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 5.98,
+    "channels": 2,
+    "kit": false,
+    "author": "Xinematix",
+    "pack": "freesound",
+    "peak_s": 3.227,
+    "attack_ms": 2103,
+    "sample_peak_db": -2.0,
+    "lufs": -19.0
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -2.9 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.riser.fs-396161-scary-hits-risers-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/riser/fs-396161-scary-hits-risers-001.ogg",
+   "sha256": "b771fed01012714e",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/riser/fs-396161-scary-hits-risers-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Xinematix/sounds/396161/",
+    "attribution": "Xinematix via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 5.97,
+    "channels": 2,
+    "kit": false,
+    "author": "Xinematix",
+    "pack": "freesound",
+    "peak_s": 2.907,
+    "attack_ms": 2229,
+    "sample_peak_db": -1.8,
+    "lufs": -18.8
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.3 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.riser.fs-464250-echo-chromatic-riser-wav",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/riser/fs-464250-echo-chromatic-riser-wav.ogg",
+   "sha256": "58212f609ad7b3dc",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/riser/fs-464250-echo-chromatic-riser-wav.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/DylanTheFish/sounds/464250/",
+    "attribution": "DylanTheFish via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 5.96,
+    "channels": 2,
+    "kit": false,
+    "author": "DylanTheFish",
+    "pack": "freesound",
+    "peak_s": 4.266,
+    "attack_ms": 1448,
+    "sample_peak_db": -2.0,
+    "lufs": -22.6
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -2.8 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.riser.fs-685256-riser-sound-effect-short-wav",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/riser/fs-685256-riser-sound-effect-short-wav.ogg",
+   "sha256": "405d8d18c8f74e4e",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/riser/fs-685256-riser-sound-effect-short-wav.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/syntheffects/sounds/685256/",
+    "attribution": "syntheffects via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 2.46,
+    "channels": 2,
+    "kit": false,
+    "author": "syntheffects",
+    "pack": "freesound",
+    "peak_s": 2.149,
+    "attack_ms": 368,
+    "sample_peak_db": 0.0,
+    "lufs": -14.6
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -2.5 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.riser.fs867126",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/riser/fs867126.ogg",
+   "sha256": "2add2dc3a7b832a3",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/riser/fs867126.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Diim_1/sounds/867126/",
+    "attribution": "Diim_1 via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 2.02,
+    "channels": 2,
+    "kit": false,
+    "author": "Diim_1",
+    "pack": "freesound",
+    "peak_s": 1.049,
+    "attack_ms": 89,
+    "sample_peak_db": -3.7,
+    "lufs": -22.0
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "Short Glitch Riser SFX by Diim_1",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.2 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.riser.kenney-digital-phaserup1",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/riser/kenney-digital-phaserup1.ogg",
+   "sha256": "46f483f17c747cef",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/riser/kenney-digital-phaserup1.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 0.39,
+    "channels": 2,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.073,
+    "attack_ms": 0,
+    "sample_peak_db": -3.8,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/phaserUp1.ogg",
+    "lufs": -15.7
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.riser.kenney-digital-phaserup2",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/riser/kenney-digital-phaserup2.ogg",
+   "sha256": "5857b0086333fab9",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/riser/kenney-digital-phaserup2.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 0.32,
+    "channels": 2,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.002,
+    "attack_ms": 0,
+    "sample_peak_db": -3.2,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/phaserUp2.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.4 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.riser.kenney-digital-phaserup3",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/riser/kenney-digital-phaserup3.ogg",
+   "sha256": "7726e373cf1bb4a1",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/riser/kenney-digital-phaserup3.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 0.38,
+    "channels": 2,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.134,
+    "attack_ms": 0,
+    "sample_peak_db": -3.7,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/phaserUp3.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.3 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.riser.kenney-digital-powerup1",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/riser/kenney-digital-powerup1.ogg",
+   "sha256": "d8b5ee27a8d81af6",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/riser/kenney-digital-powerup1.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 0.95,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.008,
+    "attack_ms": 2,
+    "sample_peak_db": 0.3,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/powerUp1.ogg",
+    "lufs": -11.1
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.3 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.riser.kenney-digital-powerup2",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/riser/kenney-digital-powerup2.ogg",
+   "sha256": "1f09faaa9206479b",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/riser/kenney-digital-powerup2.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 0.18,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.08,
+    "attack_ms": 2,
+    "sample_peak_db": 0.0,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/powerUp2.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.0 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.riser.kenney-digital-powerup3",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/riser/kenney-digital-powerup3.ogg",
+   "sha256": "8f1ec3fcafd67d2e",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/riser/kenney-digital-powerup3.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 0.86,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.549,
+    "attack_ms": 1,
+    "sample_peak_db": -0.0,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/powerUp3.ogg",
+    "lufs": -12.2
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.0 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.riser.kit-fs-859482-cinematic-riser-3-subtle",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/riser/kit-fs-859482-cinematic-riser-3-subtle.ogg",
+   "sha256": "22fb67a53f833542",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/kit/riser.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/BeaconStudio/sounds/859482/",
+    "attribution": "BeaconStudio via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "riser",
+    "seconds": 2.01,
+    "channels": 1,
+    "kit": true,
+    "author": "BeaconStudio",
+    "pack": "freesound",
+    "peak_s": 1.952,
+    "attack_ms": 548,
+    "sample_peak_db": -0.6,
+    "title": "Cinematic Riser #3 subtle",
+    "lufs": -17.1
+   },
+   "concept": [
+    "setup",
+    "build-up",
+    "pre-reveal"
+   ],
+   "animatable": [],
+   "notes_auto": "default kit: \"Cinematic Riser #3 subtle\" by BeaconStudio",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.6 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.tick.fs384187",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/tick/fs384187.ogg",
+   "sha256": "6deb301035f7a8cc",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/tick/fs384187.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/malle99/sounds/384187/",
+    "attribution": "malle99 via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "tick",
+    "seconds": 0.08,
+    "channels": 2,
+    "kit": false,
+    "author": "malle99",
+    "pack": "freesound",
+    "peak_s": 0.029,
+    "attack_ms": 23,
+    "sample_peak_db": -0.4,
+    "lufs": -70.0
+   },
+   "concept": [
+    "hover",
+    "micro-interaction",
+    "counting"
+   ],
+   "animatable": [],
+   "notes_auto": "Click Tick.wav by malle99",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.0 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.tick.fs528561",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/tick/fs528561.ogg",
+   "sha256": "38526c0acaf627d3",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/tick/fs528561.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Jummit/sounds/528561/",
+    "attribution": "Jummit via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "tick",
+    "seconds": 0.08,
+    "channels": 1,
+    "kit": false,
+    "author": "Jummit",
+    "pack": "freesound",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": -0.5,
+    "lufs": -70.0
+   },
+   "concept": [
+    "hover",
+    "micro-interaction",
+    "counting"
+   ],
+   "animatable": [],
+   "notes_auto": "Soft UI Button Click by Jummit",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.2 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.tick.fs721514",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/tick/fs721514.ogg",
+   "sha256": "44b595a9ab477e96",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/tick/fs721514.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/BaggoNotes/sounds/721514/",
+    "attribution": "BaggoNotes via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "tick",
+    "seconds": 0.02,
+    "channels": 1,
+    "kit": false,
+    "author": "BaggoNotes",
+    "pack": "freesound",
+    "peak_s": 0.002,
+    "attack_ms": 0,
+    "sample_peak_db": -0.9,
+    "lufs": -70.0
+   },
+   "concept": [
+    "hover",
+    "micro-interaction",
+    "counting"
+   ],
+   "animatable": [],
+   "notes_auto": "Points_Tick2 by BaggoNotes",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.9 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.tick.kit-fs-683048-click-tick",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/tick/kit-fs-683048-click-tick.ogg",
+   "sha256": "7f832454b8a49e95",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/kit/tick.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Squirrel_404/sounds/683048/",
+    "attribution": "Squirrel_404 via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "tick",
+    "seconds": 0.02,
+    "channels": 1,
+    "kit": true,
+    "author": "Squirrel_404",
+    "pack": "freesound",
+    "peak_s": 0.001,
+    "attack_ms": 0,
+    "sample_peak_db": -0.1,
+    "title": "Click / Tick",
+    "lufs": -70.0
+   },
+   "concept": [
+    "hover",
+    "micro-interaction",
+    "counting"
+   ],
+   "animatable": [],
+   "notes_auto": "default kit: \"Click / Tick\" by Squirrel_404",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.4 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.transition.fs-683096-woosh",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/transition/fs-683096-woosh.ogg",
+   "sha256": "4c421d54f8211a80",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/transition/fs-683096-woosh.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/florianreichelt/sounds/683096/",
+    "attribution": "florianreichelt via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "transition",
+    "seconds": 1.5,
+    "channels": 2,
+    "kit": false,
+    "author": "florianreichelt",
+    "pack": "freesound",
+    "peak_s": 0.83,
+    "attack_ms": 129,
+    "sample_peak_db": -0.9,
+    "lufs": -16.6
+   },
+   "concept": [
+    "transition",
+    "slide",
+    "switch"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.0 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.transition.fs-702773-swipe-wav",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/transition/fs-702773-swipe-wav.ogg",
+   "sha256": "630af78bda741cd1",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/transition/fs-702773-swipe-wav.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/LilMati/sounds/702773/",
+    "attribution": "LilMati via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "transition",
+    "seconds": 0.84,
+    "channels": 2,
+    "kit": false,
+    "author": "LilMati",
+    "pack": "freesound",
+    "peak_s": 0.114,
+    "attack_ms": 0,
+    "sample_peak_db": -1.3,
+    "lufs": -13.4
+   },
+   "concept": [
+    "transition",
+    "slide",
+    "switch"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -2.9 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.transition.fs-786514-swoosh-v2",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/transition/fs-786514-swoosh-v2.ogg",
+   "sha256": "7652326c21bc767d",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/transition/fs-786514-swoosh-v2.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/migoreng1/sounds/786514/",
+    "attribution": "migoreng1 via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "transition",
+    "seconds": 0.3,
+    "channels": 1,
+    "kit": false,
+    "author": "migoreng1",
+    "pack": "freesound",
+    "peak_s": 0.183,
+    "attack_ms": 0,
+    "sample_peak_db": 0.7,
+    "lufs": -70.0
+   },
+   "concept": [
+    "transition",
+    "slide",
+    "switch"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.7 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.transition.fs-816262-broomstick-whoosh-3-quiet-okm1",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg",
+   "sha256": "a3eb75614b94d8c0",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Sadiquecat/sounds/816262/",
+    "attribution": "Sadiquecat via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "transition",
+    "seconds": 0.36,
+    "channels": 1,
+    "kit": false,
+    "author": "Sadiquecat",
+    "pack": "freesound",
+    "peak_s": 0.026,
+    "attack_ms": 0,
+    "sample_peak_db": 0.2,
+    "lufs": -70.0
+   },
+   "concept": [
+    "transition",
+    "slide",
+    "switch"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.2 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.transition.fs-850347-swipe-various",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/transition/fs-850347-swipe-various.ogg",
+   "sha256": "c6537c3390cf2e22",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/transition/fs-850347-swipe-various.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Gravy42/sounds/850347/",
+    "attribution": "Gravy42 via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "transition",
+    "seconds": 3.67,
+    "channels": 2,
+    "kit": false,
+    "author": "Gravy42",
+    "pack": "freesound",
+    "peak_s": 1.264,
+    "attack_ms": 30,
+    "sample_peak_db": -0.1,
+    "lufs": -23.8
+   },
+   "concept": [
+    "transition",
+    "slide",
+    "switch"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.transition.fs-856168-cyberpunk-glitch-hologram-tran",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/transition/fs-856168-cyberpunk-glitch-hologram-tran.ogg",
+   "sha256": "7d1259974df6b16a",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/transition/fs-856168-cyberpunk-glitch-hologram-tran.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/brktkrgll/sounds/856168/",
+    "attribution": "brktkrgll via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "transition",
+    "seconds": 1.8,
+    "channels": 2,
+    "kit": false,
+    "author": "brktkrgll",
+    "pack": "freesound",
+    "peak_s": 0.766,
+    "attack_ms": 175,
+    "sample_peak_db": -2.8,
+    "lufs": -13.2
+   },
+   "concept": [
+    "transition",
+    "slide",
+    "switch"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.transition.kenney-interface-maximize-005",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/transition/kenney-interface-maximize-005.ogg",
+   "sha256": "7bb0ccc4d3da18df",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/transition/kenney-interface-maximize-005.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "transition",
+    "seconds": 0.5,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.454,
+    "attack_ms": 214,
+    "sample_peak_db": 0.2,
+    "original_file": "kenney_interface-sounds.zip → Audio/maximize_005.ogg",
+    "lufs": -14.3
+   },
+   "concept": [
+    "transition",
+    "slide",
+    "switch"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.3 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.transition.kenney-interface-maximize-006",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/transition/kenney-interface-maximize-006.ogg",
+   "sha256": "e71cb7bea4f83a2b",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/transition/kenney-interface-maximize-006.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "transition",
+    "seconds": 0.37,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.065,
+    "attack_ms": 0,
+    "sample_peak_db": 0.0,
+    "original_file": "kenney_interface-sounds.zip → Audio/maximize_006.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "transition",
+    "slide",
+    "switch"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.0 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.transition.kenney-interface-minimize-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/transition/kenney-interface-minimize-001.ogg",
+   "sha256": "95580ad817d8bc23",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/transition/kenney-interface-minimize-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "transition",
+    "seconds": 0.25,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.004,
+    "attack_ms": 0,
+    "sample_peak_db": -0.2,
+    "original_file": "kenney_interface-sounds.zip → Audio/minimize_001.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "transition",
+    "slide",
+    "switch"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.transition.kenney-interface-minimize-002",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/transition/kenney-interface-minimize-002.ogg",
+   "sha256": "c27b8fcde987b91f",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/transition/kenney-interface-minimize-002.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "transition",
+    "seconds": 0.26,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.002,
+    "attack_ms": 0,
+    "sample_peak_db": 0.4,
+    "original_file": "kenney_interface-sounds.zip → Audio/minimize_002.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "transition",
+    "slide",
+    "switch"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.7 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.transition.kenney-interface-scroll-001",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/transition/kenney-interface-scroll-001.ogg",
+   "sha256": "bdbcc2ea8a6ad7a1",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/transition/kenney-interface-scroll-001.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "transition",
+    "seconds": 0.96,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.551,
+    "attack_ms": 0,
+    "sample_peak_db": 0.6,
+    "original_file": "kenney_interface-sounds.zip → Audio/scroll_001.ogg",
+    "lufs": -19.2
+   },
+   "concept": [
+    "transition",
+    "slide",
+    "switch"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 1.1 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.transition.kenney-interface-scroll-002",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/transition/kenney-interface-scroll-002.ogg",
+   "sha256": "eccf0bfae9c6ff7c",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/transition/kenney-interface-scroll-002.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/interface-sounds",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "transition",
+    "seconds": 1.0,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-interface-sounds",
+    "peak_s": 0.501,
+    "attack_ms": 0,
+    "sample_peak_db": -0.0,
+    "original_file": "kenney_interface-sounds.zip → Audio/scroll_002.ogg",
+    "lufs": -21.8
+   },
+   "concept": [
+    "transition",
+    "slide",
+    "switch"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney interface-sounds pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak -0.0 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.typing.fs-323432-typing",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/typing/fs-323432-typing.ogg",
+   "sha256": "fca8597cbe2b45ef",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/typing/fs-323432-typing.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Alivvie/sounds/323432/",
+    "attribution": "Alivvie via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "typing",
+    "seconds": 3.99,
+    "channels": 2,
+    "kit": false,
+    "author": "Alivvie",
+    "pack": "freesound",
+    "peak_s": 2.106,
+    "attack_ms": 14,
+    "sample_peak_db": -0.7,
+    "lufs": -18.8
+   },
+   "concept": [
+    "typing",
+    "keyboard",
+    "input"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound; same file as teardown sfx/samples/fs-323432-typing.ogg",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.4 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.typing.fs-416777-digital-typing-wav",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/typing/fs-416777-digital-typing-wav.ogg",
+   "sha256": "b816df0aa9883726",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/typing/fs-416777-digital-typing-wav.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Sky_Motion/sounds/416777/",
+    "attribution": "Sky_Motion via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "typing",
+    "seconds": 1.0,
+    "channels": 1,
+    "kit": false,
+    "author": "Sky_Motion",
+    "pack": "freesound",
+    "peak_s": 0.801,
+    "attack_ms": 0,
+    "sample_peak_db": -0.9,
+    "lufs": -9.3
+   },
+   "concept": [
+    "typing",
+    "keyboard",
+    "input"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound; same file as teardown sfx/samples/fs-416777-digital-typing-wav.ogg",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.8 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.typing.fs-447909-keyboard-typing",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/typing/fs-447909-keyboard-typing.ogg",
+   "sha256": "cedc80acbe29b897",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/typing/fs-447909-keyboard-typing.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Breviceps/sounds/447909/",
+    "attribution": "Breviceps via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "typing",
+    "seconds": 3.8,
+    "channels": 1,
+    "kit": false,
+    "author": "Breviceps",
+    "pack": "freesound",
+    "peak_s": 3.023,
+    "attack_ms": 71,
+    "sample_peak_db": -0.9,
+    "lufs": -27.1
+   },
+   "concept": [
+    "typing",
+    "keyboard",
+    "input"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound; same file as teardown sfx/samples/fs-447909-keyboard-typing.ogg",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.8 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.typing.fs-511418-data-reveal-sound",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/typing/fs-511418-data-reveal-sound.ogg",
+   "sha256": "9bc1338b079901ea",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/typing/fs-511418-data-reveal-sound.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Sky_Motion/sounds/511418/",
+    "attribution": "Sky_Motion via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "typing",
+    "seconds": 2.03,
+    "channels": 2,
+    "kit": false,
+    "author": "Sky_Motion",
+    "pack": "freesound",
+    "peak_s": 1.165,
+    "attack_ms": 191,
+    "sample_peak_db": 0.3,
+    "lufs": -14.4
+   },
+   "concept": [
+    "typing",
+    "keyboard",
+    "input"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -1.6 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.typing.fs-79388-keyboard-typing-wav",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/typing/fs-79388-keyboard-typing-wav.ogg",
+   "sha256": "9e1195d8108b4fa9",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/typing/fs-79388-keyboard-typing-wav.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/j1987/sounds/79388/",
+    "attribution": "j1987 via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "typing",
+    "seconds": 3.99,
+    "channels": 2,
+    "kit": false,
+    "author": "j1987",
+    "pack": "freesound",
+    "peak_s": 2.931,
+    "attack_ms": 0,
+    "sample_peak_db": -2.8,
+    "lufs": -27.7
+   },
+   "concept": [
+    "typing",
+    "keyboard",
+    "input"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound; same file as teardown sfx/samples/fs-79388-keyboard-typing-wav.ogg",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -2.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.ui-blip.kenney-digital-pepsound1",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/ui-blip/kenney-digital-pepsound1.ogg",
+   "sha256": "c0d1db97e02c29a9",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ui-blip/kenney-digital-pepsound1.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ui-blip",
+    "seconds": 0.32,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.072,
+    "attack_ms": 1,
+    "sample_peak_db": 0.2,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/pepSound1.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "notification",
+    "hover"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.2 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.ui-blip.kenney-digital-pepsound2",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/ui-blip/kenney-digital-pepsound2.ogg",
+   "sha256": "7f99fa082c010a07",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ui-blip/kenney-digital-pepsound2.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ui-blip",
+    "seconds": 0.37,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.212,
+    "attack_ms": 0,
+    "sample_peak_db": -0.0,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/pepSound2.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "notification",
+    "hover"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak -0.0 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.ui-blip.kenney-digital-pepsound3",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/ui-blip/kenney-digital-pepsound3.ogg",
+   "sha256": "f03e6dada943a8b2",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ui-blip/kenney-digital-pepsound3.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ui-blip",
+    "seconds": 0.32,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.061,
+    "attack_ms": 0,
+    "sample_peak_db": 0.0,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/pepSound3.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "notification",
+    "hover"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.0 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.ui-blip.kenney-digital-threetone1",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/ui-blip/kenney-digital-threetone1.ogg",
+   "sha256": "a9daeb03bd1875a6",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ui-blip/kenney-digital-threetone1.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ui-blip",
+    "seconds": 0.49,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.112,
+    "attack_ms": 0,
+    "sample_peak_db": 0.0,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/threeTone1.ogg",
+    "lufs": -8.6
+   },
+   "concept": [
+    "notification",
+    "hover"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.1 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.ui-blip.kenney-digital-threetone2",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/ui-blip/kenney-digital-threetone2.ogg",
+   "sha256": "410dce92c8e8e60d",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ui-blip/kenney-digital-threetone2.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ui-blip",
+    "seconds": 0.57,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.238,
+    "attack_ms": 0,
+    "sample_peak_db": -0.8,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/threeTone2.ogg",
+    "lufs": -10.8
+   },
+   "concept": [
+    "notification",
+    "hover"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.8 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.ui-blip.kenney-digital-twotone1",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/ui-blip/kenney-digital-twotone1.ogg",
+   "sha256": "378835887205690c",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ui-blip/kenney-digital-twotone1.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ui-blip",
+    "seconds": 0.36,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.015,
+    "attack_ms": 2,
+    "sample_peak_db": 0.3,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/twoTone1.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "notification",
+    "hover"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.3 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.ui-blip.kenney-digital-twotone2",
+   "type": "sfx",
+   "worlds": [],
+   "file": "sfx/ui-blip/kenney-digital-twotone2.ogg",
+   "sha256": "231f248bd3d5f30e",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ui-blip/kenney-digital-twotone2.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/digital-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ui-blip",
+    "seconds": 0.38,
+    "channels": 1,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-digital-audio",
+    "peak_s": 0.065,
+    "attack_ms": 2,
+    "sample_peak_db": -0.0,
+    "tone": "game",
+    "original_file": "kenney_digital-audio.zip → Audio/twoTone2.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "notification",
+    "hover"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney digital-audio pack; game-tone (shotcraft S1: not by default)",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak -0.0 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.ui-blip.kenney-ui-rollover1",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "flat-infographic",
+    "launch-keynote",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ui-blip/kenney-ui-rollover1.ogg",
+   "sha256": "9e92414cf63a9de1",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ui-blip/kenney-ui-rollover1.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/ui-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ui-blip",
+    "seconds": 0.18,
+    "channels": 2,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-ui-audio",
+    "peak_s": 0.061,
+    "attack_ms": 57,
+    "sample_peak_db": -1.9,
+    "original_file": "kenney_ui-audio.zip → Audio/rollover1.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "notification",
+    "hover"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney ui-audio pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -4.3 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.ui-blip.kenney-ui-rollover2",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "flat-infographic",
+    "launch-keynote",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ui-blip/kenney-ui-rollover2.ogg",
+   "sha256": "540d914dc4bca596",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ui-blip/kenney-ui-rollover2.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/ui-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ui-blip",
+    "seconds": 0.05,
+    "channels": 2,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-ui-audio",
+    "peak_s": 0.019,
+    "attack_ms": 18,
+    "sample_peak_db": -0.6,
+    "original_file": "kenney_ui-audio.zip → Audio/rollover2.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "notification",
+    "hover"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney ui-audio pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.2 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.ui-blip.kenney-ui-rollover3",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "flat-infographic",
+    "launch-keynote",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ui-blip/kenney-ui-rollover3.ogg",
+   "sha256": "56e51a76081240c5",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ui-blip/kenney-ui-rollover3.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/ui-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ui-blip",
+    "seconds": 0.07,
+    "channels": 2,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-ui-audio",
+    "peak_s": 0.038,
+    "attack_ms": 1,
+    "sample_peak_db": -2.4,
+    "original_file": "kenney_ui-audio.zip → Audio/rollover3.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "notification",
+    "hover"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney ui-audio pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.7 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.ui-blip.kenney-ui-rollover4",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "flat-infographic",
+    "launch-keynote",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/ui-blip/kenney-ui-rollover4.ogg",
+   "sha256": "b301589f5d552196",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/ui-blip/kenney-ui-rollover4.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://kenney.nl/assets/ui-audio",
+    "attribution": "Kenney (kenney.nl), CC0; credit optional",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "ui-blip",
+    "seconds": 0.07,
+    "channels": 2,
+    "kit": false,
+    "author": "Kenney",
+    "pack": "kenney-ui-audio",
+    "peak_s": 0.022,
+    "attack_ms": 8,
+    "sample_peak_db": -4.3,
+    "original_file": "kenney_ui-audio.zip → Audio/rollover4.ogg",
+    "lufs": -70.0
+   },
+   "concept": [
+    "notification",
+    "hover"
+   ],
+   "animatable": [],
+   "notes_auto": "Kenney ui-audio pack",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.8 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.whoosh.fs-127197-fast-simple-chop-5-aif",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/whoosh/fs-127197-fast-simple-chop-5-aif.ogg",
+   "sha256": "ef3e2fd463fdcfda",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/whoosh/fs-127197-fast-simple-chop-5-aif.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/dave.des/sounds/127197/",
+    "attribution": "dave.des via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "whoosh",
+    "seconds": 0.48,
+    "channels": 2,
+    "kit": false,
+    "author": "dave.des",
+    "pack": "freesound",
+    "peak_s": 0.089,
+    "attack_ms": 7,
+    "sample_peak_db": -0.6,
+    "lufs": -19.1
+   },
+   "concept": [
+    "move",
+    "swipe in",
+    "transition"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.whoosh.fs-169867-swoosh",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/whoosh/fs-169867-swoosh.ogg",
+   "sha256": "07ccb23fb559531c",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/whoosh/fs-169867-swoosh.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Halgrimm/sounds/169867/",
+    "attribution": "Halgrimm via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "whoosh",
+    "seconds": 2.14,
+    "channels": 1,
+    "kit": false,
+    "author": "Halgrimm",
+    "pack": "freesound",
+    "peak_s": 0.996,
+    "attack_ms": 276,
+    "sample_peak_db": -0.1,
+    "lufs": -15.6
+   },
+   "concept": [
+    "move",
+    "swipe in",
+    "transition"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.whoosh.fs-264777-swoosh",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/whoosh/fs-264777-swoosh.ogg",
+   "sha256": "66a856a61cf6feba",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/whoosh/fs-264777-swoosh.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/Shinplaster/sounds/264777/",
+    "attribution": "Shinplaster via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "whoosh",
+    "seconds": 4.0,
+    "channels": 1,
+    "kit": false,
+    "author": "Shinplaster",
+    "pack": "freesound",
+    "peak_s": 3.579,
+    "attack_ms": 202,
+    "sample_peak_db": 0.1,
+    "lufs": -24.0
+   },
+   "concept": [
+    "move",
+    "swipe in",
+    "transition"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": false,
+     "msg": "true peak 0.1 dBFS"
+    }
+   },
+   "checks_ok": false
+  },
+  {
+   "id": "sfx.whoosh.fs-683101-quick-woosh",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/whoosh/fs-683101-quick-woosh.ogg",
+   "sha256": "070f08d451b5d608",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/whoosh/fs-683101-quick-woosh.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/florianreichelt/sounds/683101/",
+    "attribution": "florianreichelt via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "whoosh",
+    "seconds": 0.28,
+    "channels": 2,
+    "kit": false,
+    "author": "florianreichelt",
+    "pack": "freesound",
+    "peak_s": 0.027,
+    "attack_ms": 6,
+    "sample_peak_db": -3.3,
+    "lufs": -70.0
+   },
+   "concept": [
+    "move",
+    "swipe in",
+    "transition"
+   ],
+   "animatable": [],
+   "notes_auto": "Freesound HQ preview of a CC0 sound",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.2 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.whoosh.fs393811",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/whoosh/fs393811.ogg",
+   "sha256": "c11a75cb96a45139",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/whoosh/fs393811.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/deleted_user_6479820/sounds/393811/",
+    "attribution": "deleted_user_6479820 via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "whoosh",
+    "seconds": 0.17,
+    "channels": 1,
+    "kit": false,
+    "author": "deleted_user_6479820",
+    "pack": "freesound",
+    "peak_s": 0.036,
+    "attack_ms": 3,
+    "sample_peak_db": -0.8,
+    "lufs": -70.0
+   },
+   "concept": [
+    "move",
+    "swipe in",
+    "transition"
+   ],
+   "animatable": [],
+   "notes_auto": "Swish Single 4 by deleted_user_6479820",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -0.8 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.whoosh.fs810485",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/whoosh/fs810485.ogg",
+   "sha256": "9dbdf9357223ab15",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/whoosh/fs810485.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/CVLTIV8R/sounds/810485/",
+    "attribution": "CVLTIV8R via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "whoosh",
+    "seconds": 0.57,
+    "channels": 2,
+    "kit": false,
+    "author": "CVLTIV8R",
+    "pack": "freesound",
+    "peak_s": 0.017,
+    "attack_ms": 0,
+    "sample_peak_db": -1.8,
+    "lufs": -14.0
+   },
+   "concept": [
+    "move",
+    "swipe in",
+    "transition"
+   ],
+   "animatable": [],
+   "notes_auto": "Analog Bass, Sweeps, and FX-001 by CVLTIV8R",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.2 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.whoosh.fs830856",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/whoosh/fs830856.ogg",
+   "sha256": "ed77c27c3cb12b5e",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/whoosh/fs830856.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/MeanRaccoon/sounds/830856/",
+    "attribution": "MeanRaccoon via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "whoosh",
+    "seconds": 0.4,
+    "channels": 2,
+    "kit": false,
+    "author": "MeanRaccoon",
+    "pack": "freesound",
+    "peak_s": 0.096,
+    "attack_ms": 67,
+    "sample_peak_db": -1.1,
+    "lufs": -70.0
+   },
+   "concept": [
+    "move",
+    "swipe in",
+    "transition"
+   ],
+   "animatable": [],
+   "notes_auto": "whoosh low by MeanRaccoon",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.0 dBFS"
+    }
+   },
+   "checks_ok": true
+  },
+  {
+   "id": "sfx.whoosh.kit-fs-60013-whoosh",
+   "type": "sfx",
+   "worlds": [
+    "brand-beat",
+    "cinematic-story",
+    "flat-infographic",
+    "launch-keynote",
+    "realistic-drama",
+    "whiteboard-doodle"
+   ],
+   "file": "sfx/whoosh/kit-fs-60013-whoosh.ogg",
+   "sha256": "1a9e7021641074dd",
+   "source": "Barty-Bart/motion-graphics skills/sound-effects/sfx/kit/whoosh.ogg @ 3d83d98 (CC0 1.0; trimmed, normalised and encoded by the author)",
+   "license": {
+    "name": "CC0",
+    "url": "https://freesound.org/people/qubodup/sounds/60013/",
+    "attribution": "qubodup via Freesound (CC0; credit optional)",
+    "downloaded": "2026-11-01"
+   },
+   "tags": {
+    "category": "whoosh",
+    "seconds": 0.43,
+    "channels": 2,
+    "kit": true,
+    "author": "qubodup",
+    "pack": "freesound",
+    "peak_s": 0.084,
+    "attack_ms": 22,
+    "sample_peak_db": -1.4,
+    "title": "Whoosh",
+    "lufs": -17.5
+   },
+   "concept": [
+    "move",
+    "swipe in",
+    "transition"
+   ],
+   "animatable": [],
+   "notes_auto": "default kit: \"Whoosh\" by qubodup",
+   "status": "draft",
+   "checks": {
+    "hash": {
+     "ok": true,
+     "msg": "hash matches"
+    },
+    "license": {
+     "ok": true,
+     "msg": "license CC0"
+    },
+    "clip": {
+     "ok": true,
+     "msg": "true peak -3.1 dBFS"
+    }
+   },
+   "checks_ok": true
+  }
+ ],
+ "updated": "2026-11-01"
+}

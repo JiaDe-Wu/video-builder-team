@@ -1,0 +1,9 @@
+{
+  "name": "vdlc-checks",
+  "private": true,
+  "type": "module",
+  "description": "Video Builder team: probe measurement, checks generated from the shot contract, send-back notes",
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

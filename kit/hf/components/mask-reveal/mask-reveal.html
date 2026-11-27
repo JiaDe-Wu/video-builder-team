@@ -1,0 +1,9 @@
+<!-- mask-reveal · mask reveal of text. Put it in a sub-composition; the text stays in the DOM (the DOM probe and the forbidden-words check can read it).
+     Words are split on spaces or "|" (Mandarin text only: Chinese text has no spaces, so it is split with "|"); one element per line; an emphasized word uses <span class="hf-ac">, which counts as one cell when splitting. -->
+<div class="hf-row" id="t-l1" style="top: 380px; font-size: 138px;">The agent|answers|any good?</div>
+<div class="hf-row" id="t-l2" style="top: 540px; font-size: 138px;">Measure|<span class="hf-ac">it first</span></div>
+<script>
+  // In the sub-composition's script (tl is this sub-composition's paused timeline, times are local seconds)
+  var r = HF.maskReveal(tl, ["#t-l1", "#t-l2"], { mode: "word", at: 0.4, out: 3.2 });
+  // r.settled: the last word is essentially in place (the reading hold counts from here); r.end: the exit is complete
+</script>

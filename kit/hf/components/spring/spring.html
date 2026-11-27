@@ -1,0 +1,14 @@
+<!-- spring · closed-form spring (in core.js): use it as a GSAP ease, or sum it into a value with several target changes. Any seek gives the same result. -->
+<div id="badge" style="position:absolute; left: 900px; top: 500px; width: 120px; height: 120px; border-radius: 60px; background: var(--hf-accent);"></div>
+<script>
+  // 1) A GSAP tween with a spring ease: duration = settle time (difference < 0.1%), no guessing needed
+  var e = HF.springEase(HF.SPRING.heavy);                    // large panel: 4.2% overshoot, settles in 0.77 s
+  tl.fromTo("#badge", { scale: 0.6 }, { scale: 1, duration: e.duration, ease: e.ease }, 1.0);
+  // Shorthand: HF.springTo(tl, "#badge", { x: 200 }, 2.0, HF.SPRING.MORPH)
+  // 2) A value with several target changes (one spring per change, summed): read it inside the scene driver
+  var sc = HF.scene(tl, DUR);
+  var w = HF.track(260, [[3.0, 400], [5.0, 300]], HF.SPRING.MORPH);
+  sc.add(function (t) { document.getElementById("badge").style.width = w(t) + "px"; });
+  sc.done();
+  // 3) Convert from Remotion parameters: HF.fromRemotion(damping, stiffness, mass) -> [omega, zeta]
+</script>

@@ -1,0 +1,17 @@
+<!-- cursor-click · the cursor layer sits outside the camera world (screen space); the clicked button is inside world. -->
+<div class="hf-cam-view" id="view"><div class="hf-cam-world" id="world">
+  <div class="btn" id="run" style="position:absolute; left:1180px; top:300px;">Start evaluation</div>
+</div></div>
+<div id="cursor-layer"></div>
+<style>
+  #run.is-hover { background: var(--hf-ink2); }   /* hover state: write it yourself, no CSS transition */
+</style>
+<script>
+  var sc = HF.scene(tl, DUR);
+  var cam = HF.camera(sc, document.getElementById("world"), { keys: [[0, 960, 540, 1]] });
+  HF.cursor(sc, document.getElementById("cursor-layer"), {
+    camera: cam,                                   // the x, y of taps are world coordinates
+    taps: [{ t: 3.3, x: 1290, y: 340, el: document.getElementById("run") }],
+  });
+  sc.done();
+</script>

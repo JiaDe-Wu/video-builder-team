@@ -1,0 +1,488 @@
+{
+  "version": "3.0",
+  "name": "Video Builder team",
+  "orchestrator": "kirocrew-team",
+  "fallback": true,
+  "workspace": "video-dlc",
+  "starter": "starters/video",
+  "knowledge": {
+    "source": "Video Builder knowledge base",
+    "data_dir": "{app_dir}/knowledge"
+  },
+  "task_template": "task_template-story.md",
+  "test_timeout_s": 30,
+  "ownership": null,
+  "defaults": {
+    "model": "claude-sonnet-5.5",
+    "max_fix_rounds": 2,
+    "max_review_rounds": 1,
+    "gate_discuss": true,
+    "max_discuss_rounds": 3,
+    "budget": {
+      "minutes": 25,
+      "tools": 100
+    }
+  },
+  "decisions_file": "docs/gates/decisions.md",
+  "crew_noun": "Video Builder team",
+  "self_check": "SKIP_TTS=1 SKIP_RENDER=1 tools/build.sh, then check build/bounces/ for any send-back sheet that is yours",
+  "shared_paths": [
+    "build/",
+    "renders/",
+    "assets/mix.wav"
+  ],
+  "starter_vars": {
+    "VDLC_KIT": "{app_dir}/kit",
+    "VDLC_ASSETS": "{app_dir}/assets",
+    "VDLC_PROJECT": "vdlc-{run}",
+    "VDLC_TITLE": "{title}",
+    "VDLC_REPO": "{app_dir}"
+  },
+  "member_names": {
+    "vdlc-researcher": "Researcher",
+    "vdlc-story-director": "Story Director",
+    "vdlc-scene-maker": "Scene Maker",
+    "vdlc-sound-designer": "Sound Designer",
+    "vdlc-taste-critic": "Taste Critic"
+  },
+  "samples_file": "{app_dir}/knowledge/samples.json",
+  "roles": [
+    {
+      "key": "prep",
+      "title": "Prep",
+      "icon": "prep",
+      "phase": "story",
+      "stage": "Prep",
+      "mission": "Check the environment, tools and existing materials",
+      "depends_on": [],
+      "writable": [
+        "docs/0-prep.md",
+        "project.json",
+        "docs/style.md",
+        "docs/preferences.md",
+        "docs/preferences-applied.json"
+      ],
+      "outputs": [
+        "docs/0-prep.md",
+        "docs/style.md",
+        "docs/preferences.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py prep .",
+        "timeout_s": 300,
+        "label": "Environment check"
+      }
+    },
+    {
+      "key": "facts",
+      "title": "Digest the materials",
+      "icon": "facts",
+      "member": "vdlc-researcher",
+      "aidlc_agent": "vdlc-researcher",
+      "phase": "story",
+      "stage": "Materials",
+      "mission": "Read the materials the user gave, distill the core value this film should convey; if there is a style reference image or logo, analyze it into design elements",
+      "depends_on": [],
+      "writable": [
+        "**"
+      ],
+      "outputs": [
+        "docs/facts.md",
+        "docs/brief.md"
+      ],
+      "brief": "Your job is to establish the **facts** this film can state, and to decide first **whether anything needs looking up at all**. Read the \"Requirement\" at the end of the repo README.\n1. The requirement names something that can be checked (a product, a feature, a public standard or article, or it hands you links, documents or data directly): fetch the official pages with shell `curl -sL` (AWS products are on docs.aws.amazon.com: start with the home page and the \"concepts / features\" page of the product's developer guide; for HTML, strip the tags with `python3 -I -c` and read the body text; on AWS documentation pages, replacing `.html` with `.md` gives much cleaner text; if the entry page has only an overview and a table of contents, follow the table of contents into the sub-pages. Reading until you can write 3 key facts that carry the core value is enough; list the pages you did not read under \"Unclear\"). Spend **at most 6 minutes**. Links and attachments in the requirement come first; what you find yourself comes second.\n2. The requirement names nothing that can be checked (an internal policy, team culture, an idea, an event): **do not search the web**. Organize what the requirement states explicitly into a fact table (source: \"requirement text\").\nWrite `docs/facts.md`: one line per fact. Number F-n, one sentence (in your own words, not a pasted paragraph), source (a link or \"requirement text\"), and whether it can go on screen (yes / no: reason it is unclear). A price, quota, region or specific number without a source is always \"unusable\". A fact that has a source but is of no value to this film's audience, or goes stale easily (a quota, for example), is also marked \"no:\" plus one sentence of reason. Example numbers in documentation are not defaults; do not treat them as facts. Do not write what you are unsure of.\nThen write a section \"Missing\": what this film still needs to be told well that **only a person has** (for example, something that really happened on this team, one true sentence, a customer's own words). If nothing, write \"Enough\". The Story Director reads it: he will not invent what is missing; he will switch to a story that stands on the existing facts alone, and list what is missing in the notes on the story pick for you to supply.\nLast, a section \"Audience\": from the requirement, infer who this film is for, in what setting they will watch it, and what they worry about most (within 3 sentences).\n**Then write `docs/brief.md` (the target everyone after you aims at)**, five sections, each short:\n1. **Core value**: one sentence, the one the viewer could repeat to someone else after watching (not a feature list, not a product introduction; it must say who, how things were before, and what is possible now. \"Who\" is the person this film is meant to affect: when the film is for sales people to use with customers, write it as the sentence a sales person could say to a customer). When the material is long or messy, read it in segments first and write afterwards; if one sentence cannot hold it, say why and give the sentence you are most sure of.\n2. **Audience before and after**: what they think before watching, and what they should think after (one sentence each).\n3. **Three key facts**: pick F-n from facts.md, only those that carry the core value, not the largest number.\n4. **What not to say**: content that is easy to overstate, has no source, or competes with the core value.\n5. **Still unclear**: anything you are still unsure of after reading the materials, listed as is. Do not invent.\nWhen the end of the requirement has a \"[Materials from the user]\" section, read those paths first: read documents in full (pdf with `pdftotext`; docx/pptx by extracting the text from the xml with `python3`'s zipfile; if one cannot be read, say so under \"Still unclear\"); fetch links with `curl -sL`; open images and look at them directly.\n**Style reference image or logo** (write this only if there is a style reference image or logo; if there is neither, do not write brand.json; with a reference image only, `\"logo\": null`): write `docs/brand.json`: `{\"colors\": {\"bg\": \"#…\", \"fg\": \"#…\", \"accent\": \"#…\", \"accent2\": \"#…\"}, \"mood\": [\"…\",\"…\"], \"type\": \"serif / sans-serif / rounded / handwritten feel\", \"look\": \"flat / textured / gradient / line art\", \"logo\": {\"file\": \"assets/brand/logo.png\", \"on_dark_ok\": true}, \"notes\": \"the two or three features of this style that must not be lost\"}`. Take colors truly from the image: with Pillow under `python3 -I`, **sample per element** (background from an empty area, foreground from a title stroke, accent from the largest colored block, accent2 from the second colored block); do not take the \"dominant color\" (you get a pile of beiges and greys). Write the commands in bash; in zsh a variable named `p` collides with a builtin. Copy the logo as is to `assets/brand/`: no cropping, no editing, no redrawing; if its background is not transparent, say so in notes. When the reference image is someone else's brand or work, take only the palette, texture and rhythm, and do not copy the specific composition or graphics.",
+      "budget": {
+        "minutes": 10,
+        "tools": 40
+      },
+      "model": "claude-sonnet-5.5"
+    },
+    {
+      "key": "pitch",
+      "title": "Pick the story",
+      "icon": "director",
+      "member": "vdlc-story-director",
+      "aidlc_agent": "vdlc-story-director",
+      "phase": "story",
+      "stage": "Pitch",
+      "mission": "Write 3 genuinely different story directions; the person ticks as many as they like and one film is made for each",
+      "depends_on": [
+        "prep",
+        "facts"
+      ],
+      "writable": [
+        "docs/pitch.md",
+        "docs/gates/**"
+      ],
+      "outputs": [
+        "docs/pitch.md",
+        "docs/gates/G0-questions.json"
+      ],
+      "brief": "Do the one job \"pitch\". Read the \"Requirement\" in the repo README, `docs/0-prep.md`, `docs/style.md` (if present), `docs/brief.md`, `docs/facts.md`. Following your definition, write `docs/pitch.md` (3 genuinely different stories) and `docs/gates/G0-questions.json` (question 1 is a multi-select branch question for picking the story, question 2 is the narration, question 3 confirms the core value (quote docs/brief.md verbatim)). Each story must be concrete down to one person, one moment, one turn and one sentence people will repeat; do not write it as a product introduction. The Video Builder repository path is the `kit` value in `project.json` minus the trailing `/kit`.",
+      "budget": {
+        "minutes": 10,
+        "tools": 40
+      },
+      "gate": "human",
+      "gate_label": "Pick the story",
+      "questions": "docs/gates/G0-questions.json",
+      "model": "claude-opus-5.5",
+      "gate_tip": "What to check: decision 3 is the line the film will close on. If it is not how you would say the value to a customer, choose Other and write your own; both sample films were steered here. For an explainer, prefer the story that acts out the answer over one that only dramatizes the problem."
+    },
+    {
+      "key": "story",
+      "title": "Write the story",
+      "icon": "writer",
+      "member": "vdlc-story-director",
+      "aidlc_agent": "vdlc-story-director",
+      "phase": "story",
+      "stage": "Story and narration",
+      "mission": "Write the chosen story as a narration script, a scene breakdown and hit points",
+      "depends_on": [
+        "pitch"
+      ],
+      "writable": [
+        "**"
+      ],
+      "outputs": [
+        "docs/story.md",
+        "tools/script.json",
+        "docs/scenes.json",
+        "docs/outline.json"
+      ],
+      "brief": "Do the one job \"story\". Read the direction the person chose in `docs/pitch.md` (`docs/gates/decisions.md` says which one was chosen; with several branches, do only your own), `docs/brief.md`, `docs/facts.md`, and the \"Requirement\" in the repo README. Following your definition, first judge the film type (content type: explain a technology, method or product clearly; emotional type) and write `docs/outline.json` (film type, core value, the questions the viewer must be able to answer after watching), then write `docs/story.md`, `tools/script.json` (**with narration** by default, unless the gate chose no narration) and `docs/scenes.json`, and change `world` and `title` in `project.json`. The aim is to make people feel something, not to have every format complete. The Video Builder repository path is the `kit` value in `project.json` minus the trailing `/kit`.",
+      "budget": {
+        "minutes": 18,
+        "tools": 72
+      },
+      "model": "claude-opus-5.5"
+    },
+    {
+      "key": "script",
+      "title": "Approve script lines",
+      "icon": "review",
+      "phase": "story",
+      "stage": "Script lines",
+      "mission": "Put the script lines, the audience questions, the length split and the focus check in front of the person; voiceover and visuals start only after they approve (tool)",
+      "depends_on": [
+        "story"
+      ],
+      "writable": [
+        "docs/gates/**"
+      ],
+      "outputs": [
+        "docs/gates/G1-script-lines.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py script .",
+        "timeout_s": 120,
+        "label": "Build the script-lines review material",
+        "bounce_to": [
+          "story"
+        ]
+      },
+      "gate": "human",
+      "gate_label": "Approve script lines",
+      "questions": "docs/gates/G1-questions.json",
+      "gate_tip": "What to check: read the lines aloud. Each question in the brief has a line that answers it, the key numbers are spoken, the problem part is short, and the last line names the customer's biggest pain and your answer. Changing words here is cheap; after the voice and scenes are made it costs a full round."
+    },
+    {
+      "key": "voice",
+      "title": "Voiceover",
+      "icon": "voice",
+      "phase": "make",
+      "stage": "Voiceover",
+      "mission": "Synthesize the voiceover from the narration script and lay out the timeline (tool)",
+      "depends_on": [
+        "script"
+      ],
+      "writable": [
+        "tools/**",
+        "docs/**"
+      ],
+      "outputs": [
+        "tools/timeline.json"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py voice .",
+        "timeout_s": 1800,
+        "label": "Synthesize voiceover",
+        "bounce_to": [
+          "story"
+        ]
+      }
+    },
+    {
+      "key": "skeleton",
+      "title": "Build the skeleton",
+      "icon": "prep",
+      "phase": "make",
+      "stage": "Skeleton",
+      "mission": "Build the whole film to the narration's timing: scene start and end, subtitles, marks, placeholder sub-compositions (tool)",
+      "depends_on": [
+        "voice"
+      ],
+      "writable": [
+        "index.html",
+        "compositions/**",
+        "tools/**",
+        "assets/**",
+        "project.json",
+        "docs/**"
+      ],
+      "outputs": [
+        "index.html",
+        "tools/marks.json"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py skeleton .",
+        "timeout_s": 600,
+        "label": "Build the film skeleton",
+        "bounce_to": [
+          "story"
+        ]
+      }
+    },
+    {
+      "key": "scene",
+      "title": "Scene lane {item}",
+      "icon": "motion",
+      "member": "vdlc-scene-maker",
+      "aidlc_agent": "vdlc-scene-maker",
+      "phase": "make",
+      "stage": "Visuals",
+      "mission": "Turn the scenes on scene lane {item} (about 2) into pictures with feeling",
+      "depends_on": [
+        "skeleton"
+      ],
+      "writable": [
+        "**",
+        "!index.html",
+        "!tools/marks.json",
+        "!tools/timeline.json"
+      ],
+      "outputs": [],
+      "brief": "You are scene lane `{item}`. Following your definition, turn the scenes in `docs/scenes.json` whose `lane` is `{item}` into real pictures, each scene done in one pass (at most two more rounds of your own revision). Do not touch other lanes, `index.html` or `tools/`. The Video Builder repository path is the `kit` value in `project.json` minus the trailing `/kit`.",
+      "budget": {
+        "minutes": 25,
+        "tools": 100
+      },
+      "fan_out": {
+        "from": "docs/scenes.json",
+        "unique": "lane",
+        "key": "scene-{item}",
+        "min": 1,
+        "max": 4
+      }
+    },
+    {
+      "key": "sound",
+      "title": "Sound",
+      "icon": "music",
+      "member": "vdlc-sound-designer",
+      "aidlc_agent": "vdlc-sound-designer",
+      "phase": "make",
+      "stage": "Sound",
+      "mission": "Add music, ambience and hit-point sound effects to the story, and produce the mix",
+      "depends_on": [
+        "skeleton"
+      ],
+      "writable": [
+        "**",
+        "!index.html",
+        "!compositions/**"
+      ],
+      "outputs": [
+        "tools/sound.py"
+      ],
+      "brief": "Read `docs/story.md`, `docs/scenes.json`, `tools/marks.json` and `tools/timeline.json`, and do the sound following your definition. In the project, `tools/sound.py` and `tools/make_sound.py` are templates for the sound-effects table of the `kit/sfx` engine (if they are missing, copy them from `<Video Builder repo>/starter/tools/`; `kit/sfx` is in the repo too); adapt them to this film. The visuals are being made at the same time: work from the scene start and end times, the narration sentences and the `hits` hit points, and do not wait for the visuals. The Video Builder repository path is the `kit` value in `project.json` minus the trailing `/kit`.",
+      "budget": {
+        "minutes": 20,
+        "tools": 80
+      }
+    },
+    {
+      "key": "cut",
+      "title": "Cut",
+      "icon": "edit",
+      "phase": "make",
+      "stage": "Cut",
+      "mission": "Render the film, combine the sound, and produce the contact sheet (tool)",
+      "depends_on": [
+        "scene",
+        "sound"
+      ],
+      "writable": [
+        "docs/**",
+        "index.html",
+        "assets/**",
+        "tools/**"
+      ],
+      "outputs": [
+        "docs/cut.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py cut .",
+        "timeout_s": 2400,
+        "label": "Render the film",
+        "bounce_to": [
+          "scene"
+        ]
+      }
+    },
+    {
+      "key": "taste",
+      "title": "Taste review",
+      "icon": "reviewer",
+      "member": "vdlc-taste-critic",
+      "aidlc_agent": "vdlc-taste-critic",
+      "phase": "polish",
+      "stage": "Taste",
+      "mission": "Look at the story and the contact sheet with a clean context and give at most 5 fixes",
+      "depends_on": [
+        "cut"
+      ],
+      "writable": [],
+      "outputs": [],
+      "brief": "Read `docs/story.md`, `tools/script.json`, `docs/scenes.json`, `docs/cut.md` and the contact sheet it lists, and review following your definition. Your reply is the review (the app saves it as `docs/taste.md`).",
+      "budget": {
+        "minutes": 10,
+        "tools": 40
+      },
+      "review_doc": "docs/taste.md",
+      "model": "claude-opus-5.5",
+      "gate": "human",
+      "gate_label": "Read the review and add your comments",
+      "gate_tip": "What to check: add what only you know: the core message, a missing fact, the length you want. Your comment outranks the review. Every number must still have a source."
+    },
+    {
+      "key": "touch",
+      "title": "Finishing changes",
+      "icon": "motion",
+      "member": "vdlc-scene-maker",
+      "aidlc_agent": "vdlc-scene-maker",
+      "phase": "polish",
+      "stage": "Apply the review",
+      "mission": "Fix the visuals and sound according to the first few fixes of the taste review, in one pass",
+      "depends_on": [
+        "taste"
+      ],
+      "writable": [
+        "**"
+      ],
+      "outputs": [],
+      "brief": "Read `docs/gates/decisions.md`: the comments the person wrote at the \"Read the review and add your comments\" gate **take priority over the review** (if they want longer duration, an added explanation, or a scene deleted, do those first); then read `docs/taste.md`. **Do only the top 3 items that most affect how the audience feels** (the ones the review ranks first) and leave the rest; do not touch the item marked \"Do not change\". Fixes that belong to a scene go in the matching `compositions/<scene>.html`; fixes that belong to sound go in `tools/sound.py` (volume, position, space) and then run `python3 tools/make_sound.py`; fixes that belong to the narration (`gap`, `nosub` and sentences in `script.json`) and to pacing (`pre`, `post`, `dur`, `hits` in `scenes.json`) are made directly in the files. **After changing `script.json` (gap, nosub, text) or the timing parameters of `scenes.json`**: first run `python3 tools/tts.py` (it re-synthesizes only the changed sentences and uses the cache for the rest), then `python3 <Video Builder repo>/tools/steps.py skeleton .` (it rebuilds the whole timeline from the new narration timing; scenes already made only get their start and duration realigned), then fix the visuals of the affected scenes. The skeleton rewrites `index.html`; that is expected, commit it. The skeleton already handles \"plot is an example\" placeholders and full-screen fades in and out; if you find any in a scene, delete them. When done, capture frames at the changed moments and look at them, make sure `npm run check` reports 0 errors, and commit. If the review says \"no changes needed\", reply DONE directly. At most 15 minutes.",
+      "budget": {
+        "minutes": 40,
+        "tools": 150
+      }
+    },
+    {
+      "key": "deliver",
+      "title": "Render and watch",
+      "icon": "signoff",
+      "phase": "polish",
+      "stage": "Render and watch",
+      "mission": "Render the final film, collect the material for watching, and wait for you to watch (you need to listen to the sound and the tone of the voiceover)",
+      "depends_on": [
+        "touch"
+      ],
+      "writable": [
+        "docs/**",
+        "index.html",
+        "assets/**",
+        "tools/**"
+      ],
+      "outputs": [
+        "docs/cut.md",
+        "docs/gates/G3-sign-off.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py cut . && python3 VDLC_REPO/tools/steps.py deliver .",
+        "timeout_s": 2700,
+        "label": "Render the final film and collect the viewing material",
+        "bounce_to": [
+          "touch"
+        ]
+      },
+      "gate": "human",
+      "gate_label": "Watch the film",
+      "questions": "docs/gates/G3-questions.json",
+      "gate_tip": "What to check: watch once without pausing. Does the ending land on the core value or on one detail? Are the main pains named? Does any part drag? Send back with specific notes: which seconds, what to change, what must stay as it is. Tick the notes worth keeping; they become preferences for the next film."
+    },
+    {
+      "key": "remember",
+      "title": "Remember preferences",
+      "icon": "retro",
+      "phase": "polish",
+      "stage": "Remember",
+      "mission": "Record the feedback you ticked at the Watch gate as preference cards, so the next film for the same purpose and style follows them automatically (tool)",
+      "depends_on": [
+        "deliver"
+      ],
+      "writable": [
+        "docs/remember.md"
+      ],
+      "outputs": [
+        "docs/remember.md"
+      ],
+      "tool": {
+        "run": "python3 VDLC_REPO/tools/steps.py remember .",
+        "timeout_s": 120,
+        "label": "Remember preferences",
+        "bounce_to": [
+          "touch"
+        ]
+      }
+    }
+  ],
+  "phases": [
+    {
+      "key": "story",
+      "n": "1",
+      "title": "Story",
+      "en": "Story",
+      "gates": [
+        "Pick the story"
+      ]
+    },
+    {
+      "key": "make",
+      "n": "2",
+      "title": "Make",
+      "en": "Make",
+      "gates": []
+    },
+    {
+      "key": "polish",
+      "n": "3",
+      "title": "Polish",
+      "en": "Polish",
+      "gates": [
+        "Watch the film"
+      ]
+    }
+  ],
+  "styles_file": "{app_dir}/knowledge/styles.json",
+  "scope": "video",
+  "keywords": [
+    "视频",
+    "短片",
+    "片子",
+    "宣传片",
+    "讲解片",
+    "动画片",
+    "成片",
+    "video",
+    "videos",
+    "short film",
+    "film",
+    "promo video",
+    "explainer video",
+    "animated short",
+    "animation",
+    "animated video"
+  ],
+  "priority": 40,
+  "kpi": "film"
+}

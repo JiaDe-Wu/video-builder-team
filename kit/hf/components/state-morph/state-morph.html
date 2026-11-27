@@ -1,0 +1,22 @@
+<!-- state-morph · one button: Start evaluation -> Evaluating (wider, with progress) -> Done (turns green). -->
+<div class="hf-morph" id="pill">
+  <div class="hf-morph-layer" data-state="idle"><div class="hf-c">Start evaluation</div></div>
+  <div class="hf-morph-layer" data-state="run"><div class="hf-c">Evaluating <span id="prog" class="hf-roll"></span>/50</div></div>
+  <div class="hf-morph-layer" data-state="done"><div class="hf-c">Done ✓</div></div>
+</div>
+<!-- liquid indicator: three tabs, the indicator slides from the 1st to the 2nd -->
+<div id="tab-ind" style="background: var(--hf-ink);"></div>
+<script>
+  var sc = HF.scene(tl, DUR);
+  HF.morph(sc, document.getElementById("pill"), {
+    cx: 1300, cy: 340,
+    states: {
+      idle: { w: 280, h: 88, r: 44, bg: HF.col("ink", "#37424B") },
+      run:  { w: 400, h: 88, r: 44, bg: HF.col("blue", "#3778C7") },
+      done: { w: 300, h: 88, r: 44, bg: HF.col("ok", "#2E9E6B") },
+    },
+    start: "idle", seq: [[3.35, "run"], [5.6, "done"]], presses: [3.3],
+  });
+  HF.liquid(sc, document.getElementById("tab-ind"), { keys: [[0, 100, 300], [6.2, 320, 520]], y: 120, h: 56 });
+  sc.done();
+</script>

@@ -1,0 +1,9 @@
+/* drift-grid: three background layers (glow, dot grid, vignette), none takes pointer events, none holds text.
+   Dot-grid mask = claude-motion's gridFade (r 60%, 0.25 at 75%, 0 at the edge), 60% of width and height each, forming an ellipse */
+.hf-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.hf-bg-glow, .hf-bg-mask, .hf-bg-vig { position: absolute; inset: 0; }
+.hf-bg-mask {
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 0%, rgba(0,0,0,0.25) 75%, rgba(0,0,0,0) 100%);
+  mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, #000 0%, rgba(0,0,0,0.25) 75%, rgba(0,0,0,0) 100%);
+}
+.hf-bg-dots { position: absolute; }

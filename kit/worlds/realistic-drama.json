@@ -1,0 +1,78 @@
+{
+  "name": "Realistic Drama",
+  "source": "Realistic characters and backgrounds from the CDE platform; interface layer custom",
+  "colors": {
+    "bg": "#0E1218",
+    "bg2": "#151B23",
+    "surface": "rgba(12,16,22,0.72)",
+    "ink": "#F4F6F8",
+    "ink2": "#D5DBE2",
+    "sub": "#B8C0CC",
+    "faint": "#7D8794",
+    "accent": "#FF9900",
+    "accent2": "#5FB3FF",
+    "line": "rgba(255,255,255,0.16)",
+    "cream": "#F4F6F8",
+    "warn": "#E5484D"
+  },
+  "fonts": {
+    "sans": "Noto Sans SC",
+    "serif": "Noto Serif SC",
+    "hand": "Noto Serif SC"
+  },
+  "weights": {
+    "sans": [
+      400,
+      500,
+      700,
+      900
+    ],
+    "serif": [
+      700
+    ]
+  },
+  "type": {
+    "subtitle": 48,
+    "caption": 28,
+    "body": 40,
+    "title": 84,
+    "hero": 130,
+    "nameplate": 34
+  },
+  "subtitle": {
+    "size": 48,
+    "weight": 500,
+    "color": "#F4F6F8",
+    "shadow": "rgba(0,0,0,0.85)",
+    "y": 990
+  },
+  "radius": 16,
+  "shadow": "rgba(0,0,0,0.45)",
+  "photo": {
+    "bg_blur": 6,
+    "bg_dim": 0.18,
+    "sprite_shadow": "rgba(0,0,0,0.45)",
+    "grain": 0.035,
+    "letterbox": 0
+  },
+  "motion": {
+    "enter": 0.6,
+    "exit": 0.45,
+    "ease_in": "eOC",
+    "ease_out": "eIOC",
+    "hold_min": 1.0,
+    "camera_push": 0.05
+  },
+  "music": {
+    "bpm": 76,
+    "palette": [
+      "piano",
+      "strings",
+      "pad"
+    ]
+  },
+  "voice": {
+    "rate_cps": 11
+  },
+  "id": "realistic-drama"
+}

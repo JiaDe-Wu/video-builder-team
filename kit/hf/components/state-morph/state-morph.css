@@ -1,0 +1,5 @@
+/* state-morph: the shape itself holds no text; text lives in anchor layers (width 0, height 0, content centers itself with translate(-50%,-50%)), so text does not reflow while morphing */
+.hf-morph { position: absolute; overflow: hidden; isolation: isolate; box-shadow: 0 1px 2px rgba(20,18,14,0.06), 0 10px 30px -8px rgba(20,18,14,0.16); }
+.hf-morph-layer { position: absolute; width: 0; height: 0; transform-origin: 0 0; }
+.hf-morph-layer > .hf-c { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); white-space: nowrap; display: flex; align-items: center; gap: 0.4em; }
+.hf-liquid { position: absolute; }
