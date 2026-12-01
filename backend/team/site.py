@@ -18,7 +18,6 @@ import contextlib
 import json
 import os
 import re
-import shutil
 import signal
 import socket
 import subprocess
@@ -27,7 +26,7 @@ from collections import deque
 from pathlib import Path
 from typing import Any, Callable
 
-from . import sandbox
+from . import safefs, sandbox
 from .constants import NODE_BIN
 
 TTL_S = 30 * 60
@@ -61,7 +60,10 @@ def free_port(prefer: int | None = None) -> int:
     raise OSError("no free port")
 
 
-LSOF = "/usr/sbin/lsof" if Path("/usr/sbin/lsof").exists() else shutil.which("lsof")
+# Only the system's own lsof and ps (not one found on PATH, where a session could put a program of its own): they run
+# outside the sandbox, on the site's own process.
+LSOF = next((p for p in ("/usr/sbin/lsof", "/usr/bin/lsof", "/sbin/lsof", "/bin/lsof") if os.access(p, os.X_OK)), None)
+PS = next((p for p in ("/bin/ps", "/usr/bin/ps") if os.access(p, os.X_OK)), None)
 LOOPBACK = ("127.", "[::1]", "localhost")
 
 
@@ -127,9 +129,10 @@ async def http_status(port: int, path: str, timeout: float = 10.0) -> int | None
 class Site:
     def __init__(self, *, node: str = NODE_BIN, scrub: Callable[[str], str] = lambda s: s,
                  now: Callable[[], float] = time.time, ttl_s: float = TTL_S, ready_s: float = READY_S,
-                 state_file: Path | None = None) -> None:
+                 state_file: Path | None = None, runs_root: Path | None = None) -> None:
         self.node, self.scrub, self.now, self.ttl_s, self.ready_s = node, scrub, now, ttl_s, ready_s
         self.state_file = state_file
+        self.runs_root = Path(runs_root) if runs_root else None  # where the runs' worktrees are: the only place a site of ours runs
         self.rid: str | None = None
         self.proc: asyncio.subprocess.Process | None = None
         self.port: int | None = None
@@ -181,7 +184,8 @@ class Site:
                 self.error = f"cannot run node: {exc}"
                 return self.status(rid)
             self.proc = proc
-            self._keep({"pid": proc.pid, "port": self.port, "run": rid, "cwd": str(wt.resolve()), "at": self.started_at})
+            self._keep({"pid": proc.pid, "port": self.port, "run": rid, "cwd": str(wt.resolve()), "entry": self.entry,
+                        "at": self.started_at})
             self._tasks = [asyncio.create_task(self._pump(proc)), asyncio.create_task(self._expire(proc)),
                            asyncio.create_task(self._release(proc, cleanup))]
             if not await self._ready(proc):
@@ -250,24 +254,28 @@ class Site:
         """The running site, for the next app to find (None: nothing running)."""
         if self.state_file is None:
             return
-        with contextlib.suppress(OSError):
+        with contextlib.suppress(OSError):  # a link in place of the file (or of its folder) is refused, never written through
             if rec is None:
-                self.state_file.unlink(missing_ok=True)
+                safefs.unlink(self.state_file.parent, self.state_file)
             else:
-                self.state_file.parent.mkdir(parents=True, exist_ok=True)
-                self.state_file.write_text(json.dumps(rec), encoding="utf-8")
+                safefs.write_text(self.state_file.parent, self.state_file, json.dumps(rec))
 
     async def _reap(self) -> None:
         """Stop the site a previous app left running (its pid is in *state_file*), when that pid is still the node
-        server it started there: a pid the system has given to something else since is left alone."""
+        server it started there: a pid the system has given to something else since is left alone.
+
+        The file is in a folder agents may read and never write (``agentReadOnlyDirs``), and still what it says is only
+        a claim: a process is stopped only when what the system says about it shows it is a site of ours. It leads a
+        session of its own (as ``start`` makes the site), its working folder is a run's worktree below the runs folder,
+        and its command line ends with ``node <entry>`` (inside the sandbox launcher). Anything else is left running."""
         if self.state_file is None:
             return
         try:
-            rec = json.loads(self.state_file.read_text(encoding="utf-8"))
-            pid, cwd = int(rec["pid"]), str(rec["cwd"])
-        except (OSError, ValueError, KeyError, TypeError):
+            rec = json.loads(safefs.read_text(self.state_file.parent, self.state_file))
+            pid, cwd, entry = int(rec["pid"]), str(rec["cwd"]), str(rec.get("entry") or "")
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
             return
-        if await _cwd_of(pid) == cwd:
+        if await self._is_our_site(pid, cwd, entry):
             for sig in (signal.SIGTERM, signal.SIGKILL):
                 with contextlib.suppress(ProcessLookupError, PermissionError, OSError):
                     os.killpg(pid, sig)
@@ -279,6 +287,42 @@ class Site:
                     continue
                 break
         self._keep(None)
+
+    async def _is_our_site(self, pid: int, cwd: str, entry: str) -> bool:
+        if self.runs_root is None or pid <= 1 or pid == os.getpid():
+            return False
+        try:
+            if os.getpgid(pid) != pid or os.getsid(pid) != pid:  # the site leads a session of its own
+                return False
+            inside = Path(cwd).relative_to(self.runs_root.resolve()).parts
+        except (OSError, ValueError):
+            return False
+        if len(inside) != 3 or inside[1] != "wt" or ".." in inside:  # <rid>/wt/<worktree>
+            return False
+        entry = entry or entry_of(Path(cwd)) or ""  # a record from before the entry was kept
+        if not entry or await _cwd_of(pid) != cwd:
+            return False
+        args = await _args_of(pid)
+        return len(args) >= 2 and args[-1] == entry and Path(args[-2]).name == Path(self.node).name
+
+
+async def _args_of(pid: int) -> list[str]:
+    """The command line of process *pid*, word by word ([] when it cannot be told): ``/proc`` where there is one, else
+    the system's ``ps``."""
+    try:
+        raw = Path(f"/proc/{pid}/cmdline").read_bytes()
+        return [a.decode("utf-8", "replace") for a in raw.split(b"\0") if a]
+    except OSError:
+        pass
+    if not PS:
+        return []
+    try:
+        proc = await asyncio.create_subprocess_exec(PS, "-o", "args=", "-p", str(pid), stdout=asyncio.subprocess.PIPE,
+                                                    stderr=asyncio.subprocess.DEVNULL)
+        out, _ = await asyncio.wait_for(proc.communicate(), 5)
+    except (OSError, asyncio.TimeoutError):
+        return []
+    return out.decode("utf-8", "replace").split()
 
 
 async def _cwd_of(pid: int) -> str | None:

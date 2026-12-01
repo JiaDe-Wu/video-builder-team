@@ -147,7 +147,9 @@ The sample films used a Mandarin voice that takes a tone instruction per act. Po
 - Creates `~/workplace/video-builder-team/` for run repositories and outputs. It grows with every run, and many runs take gigabytes.
 - Writes preference cards to `knowledge/preferences/` in the app folder when you tick notes at Gate 4.
 - Writes a service key to disk only if you choose a service that needs one. It opens no listening socket.
-- Runs everything that touches what the agents wrote inside Kiro Crew's sandbox (the `standard` tier): the tool steps that voice, render and deliver the film (node, Chrome, ffmpeg, Python), the checks and every `git` call. Where Kiro Crew cannot sandbox a command, that step stops; it is never run outside the sandbox.
+- Runs everything that touches what the agents wrote inside Kiro Crew's sandbox (the `standard` tier): the tool steps that voice, render and deliver the film (node, Chrome, ffmpeg, Python), the checks, every `git` call, the poster frame taken of a film, the asset library's thumbnails and tools, and Setup's version checks. Where Kiro Crew cannot sandbox a command, that step stops; it is never run outside the sandbox.
+- Never follows a link when it writes, copies or removes a file in a place the agents can write (the run folders, the app folder, its data folder): a link in the way is replaced, left out of a copy, or refused, and what it points to is not touched.
+- Keeps its own state where agents can read but not write: `state/` (the site and the role sessions), `runs/`, `uploads/` and `library/` in its data folder are declared in `agentReadOnlyDirs`.
 
 To remove it, uninstall the app in Kiro Crew, delete the `vdlc-*` members and the workspace, and delete `~/workplace/video-builder-team/` if you do not want the outputs.
 

@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 from typing import Any, Callable
 
-from . import board, branches, checks, outputs, routing, uploads
+from . import board, branches, checks, outputs, routing, safefs, uploads
 from . import setup as setup_mod
 from . import settings as settings_mod
 from . import samples as samples_mod
@@ -60,11 +60,14 @@ class Service:
         self.runs: dict[str, TeamRun] = {}
         self.work_root = Path(work_root) if work_root else WORK_ROOT
         self.tick_s = tick_s
-        self.site = Site(scrub=self.scrub, state_file=self.data_dir / "site.json")
+        # state/ (site.json, sessions.json), runs/, uploads/ and library/ are agentReadOnlyDirs in app.json: a role
+        # session can read them and write nothing there; the backend still writes them, never through a link
+        self.state_dir = self.data_dir / STATE_DIR
+        self.site = Site(scrub=self.scrub, state_file=self.state_dir / "site.json", runs_root=self.work_root / "runs")
         self._opener = opener or _open_on_this_mac
         # every role's agent is a Kiro Crew chat session, opened through the gateway's chat API
         self.sessions = sessions or SessionManager(Gateway(self.name, APP_ROOT / ".app_secret", token_source=self._ctx_token), app=self.name,
-                                                   state_file=self.data_dir / "sessions.json", log=self.log,
+                                                   state_file=self.state_dir / "sessions.json", log=self.log,
                                                    scrub=self.scrub)
         self._agents = manager if manager is not None else self.sessions
         self._deps = Deps(store=Store(self.data_dir / "runs"), manager=self.manager,
@@ -106,6 +109,7 @@ class Service:
         if self.started:
             return
         self.data_dir.mkdir(parents=True, exist_ok=True)
+        await asyncio.to_thread(self._move_state)
         for state, events in await asyncio.to_thread(self._deps.store.load_all):
             try:
                 self.runs[state["id"]] = TeamRun(state, self._deps, events)
@@ -121,6 +125,18 @@ class Service:
         self._redeploy_task = asyncio.create_task(self._redeploy_latest())
         self._loop = asyncio.create_task(self._forever())
         self.log.info("video-builder-team: started, %d runs, data in %s", len(self.runs), self.data_dir)
+
+    def _move_state(self) -> None:
+        """site.json and sessions.json lived in the data folder itself before 0.4.1, where a session can write: they
+        move into state/ once (a link left in their place is removed, never read)."""
+        for name in STATE_FILES:
+            old, new = self.data_dir / name, self.state_dir / name
+            try:
+                if safefs.kind(self.data_dir, old) == "file" and not safefs.exists(self.data_dir, new):
+                    safefs.write_bytes(self.data_dir, new, safefs.read_bytes(self.data_dir, old))
+                safefs.unlink(self.data_dir, old)
+            except OSError as exc:
+                self.log.info("video-builder-team: cannot move %s into %s/: %s", name, STATE_DIR, exc)
 
     async def stop(self) -> None:
         self.started = False
@@ -260,7 +276,7 @@ class Service:
                 team = {**team, "defaults": {**team.get("defaults", {}), "model": model}}
             rid = new_rid(self.runs)
             if attachments:  # documents, reference images, logos and links from the user: save them and write the paths at the end of the requirement
-                saved = await asyncio.to_thread(uploads.save, attachments, self.data_dir / "uploads" / rid)
+                saved = await asyncio.to_thread(uploads.save, attachments, self.data_dir / "uploads" / rid, self.data_dir)
                 requirement += uploads.requirement_block(saved)
             requirement += settings_mod.requirement_block(settings or {})
             state = new_state(rid, requirement, team, template, self.work_root, self._deps.template, self._deps.now(),
@@ -436,7 +452,7 @@ class Service:
             state["seq"] = max(int(state.get("seq") or 0), int(events[-1].get("seq") or 0))
         lines = [json.dumps(e, ensure_ascii=False) + "\n" for e in events]
         if rid in self.runs:  # replacing an imported run: its events are written again from the start (write appends)
-            await asyncio.to_thread((self.data_dir / "runs" / rid / "events.jsonl").unlink, missing_ok=True)
+            await asyncio.to_thread(self._deps.store.remove_events, rid)
         await asyncio.to_thread(self._deps.store.write, rid, json.dumps(state, ensure_ascii=False), lines)
         try:
             self.runs[rid] = TeamRun(state, self._deps, events[-200:])
@@ -588,7 +604,8 @@ class Service:
 
     def media_poster(self, rid: str, rel: Any) -> tuple[Path, str]:
         run = self._run(rid)
-        out = board.poster_file(Path(run.s["run_wt"]), rel)
+        wt = Path(run.s["run_wt"])
+        out = board.poster_file(wt, rel, root=run.fs_root, cache=run.place(wt, "build/posters"))
         if out is None:
             raise AppError("Cannot extract a poster frame from this film", "not_found", 404)
         return out, "image/jpeg"
@@ -717,6 +734,8 @@ class Service:
 
 
 CREW_REFRESH_S = 5.0
+STATE_DIR = "state"  # in agentReadOnlyDirs (app.json), with runs, uploads and library
+STATE_FILES = ("site.json", "sessions.json")
 BRANCH_RETRY_S = 30.0
 
 

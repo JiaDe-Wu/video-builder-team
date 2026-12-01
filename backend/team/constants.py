@@ -6,6 +6,8 @@ import shutil as _shutil
 import subprocess as _subprocess
 from pathlib import Path as _Path
 
+from . import sandbox as _sandbox
+
 APP_NAME = "video-builder-team"
 TAG_PREFIX = "[video-builder-team "  # first line of every task this app spawns: [video-builder-team run=… role=… branch=… worktree=…]
 
@@ -55,8 +57,12 @@ def _node() -> str:
     found = [p for p in ("/opt/homebrew/bin/node", _shutil.which("node") or "", "/usr/local/bin/node", *nvm)
              if p and _os.access(p, _os.X_OK)]
     for path in found:
+        # a session can put a "node" under ~/.nvm: asking it its version runs it, so that runs in the sandbox too, and
+        # where there is none the first candidate is taken unasked
         try:
-            out = _subprocess.run([path, "--version"], capture_output=True, text=True, timeout=5).stdout
+            out = _sandbox.run_sync([path, "--version"], env={"PATH": "/usr/bin:/bin"}, timeout=10).stdout.decode("utf-8", "replace")
+        except _sandbox.SandboxUnavailable:
+            break
         except (OSError, _subprocess.SubprocessError):
             continue
         if out.startswith("v") and out[1:].split(".")[0].isdigit() and int(out[1:].split(".")[0]) >= 22:

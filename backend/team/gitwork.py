@@ -9,12 +9,11 @@ import asyncio
 import functools
 import os
 import re
-import shutil
 import subprocess
 from pathlib import Path
 from typing import Any
 
-from . import sandbox
+from . import safefs, sandbox
 from .constants import GIT_BIN
 
 AUTHOR = ("video-builder-team", "team@localhost")
@@ -105,13 +104,18 @@ def with_requirement(readme: str, requirement: str, title: str | None = None) ->
     return "".join(lines[: start + 1]) + "\n" + requirement.strip() + "\n" + ("\n" + tail if tail else "")
 
 
-def _fresh_tree(template: Path, repo: Path, requirement: str, title: str | None = None) -> None:
-    if repo.exists():
-        shutil.rmtree(repo)  # a half-made repo from an interrupted start
-    shutil.copytree(template, repo, ignore=shutil.ignore_patterns(".git", ".DS_Store", "node_modules"))
+def _fresh_tree(template: Path, repo: Path, requirement: str, title: str | None = None, *, root: Path | None = None,
+                within: Path | None = None) -> None:
+    """The run's repository folder as a copy of *template*. Everything below *root* (the app's work folder: a role
+    session can write it) is removed, copied and rewritten without following a link: a half-made repo is removed as it
+    is (a link there goes, not what it points to); a link in the template is copied as a link only when it stays inside
+    the template, and left out otherwise; *within*: the folder the template must be in (the app's own folder)."""
+    root = Path(root) if root else repo.parent
+    safefs.remove_tree(root, repo)  # a half-made repo from an interrupted start
+    safefs.copy_tree(template, root, repo, ignore=(".git", ".DS_Store", "node_modules"), within=within)
     readme = repo / "README.md"
-    if requirement and readme.exists():
-        readme.write_text(with_requirement(readme.read_text(encoding="utf-8"), requirement, title), encoding="utf-8")
+    if requirement and safefs.kind(root, readme) == "file":
+        safefs.write_text(root, readme, with_requirement(safefs.read_text(root, readme), requirement, title))
 
 
 async def head(cwd: Path | str) -> str:
@@ -129,29 +133,33 @@ async def merge_base(cwd: Path | str, a: str, b: str) -> str:
 OVERLAY_PARTS = ("aidlc/official", "aidlc/knowledge", "tests/enterprise")
 
 
-def _overlay(repo: Path, pack: Path | list[Path] | None) -> None:
+def _overlay(repo: Path, pack: Path | list[Path] | None, *, root: Path | None = None, within: Path | None = None) -> None:
     """The spec packs a team works by, into a repo that does not have them yet: each part (the official AI-DLC
-    agents, the company's knowledge, its checks) from the first pack that has it."""
+    agents, the company's knowledge, its checks) from the first pack that has it. Copied as ``_fresh_tree`` copies."""
+    root = Path(root) if root else repo.parent
     packs = [] if pack is None else [pack] if isinstance(pack, Path) else list(pack)
     for rel in OVERLAY_PARTS:
         dst = repo / rel
         src = next((p / rel for p in packs if (p / rel).is_dir()), None)
-        if src is not None and not dst.exists():
-            dst.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".DS_Store"))
+        if src is not None and not safefs.exists(root, dst):
+            safefs.copy_tree(src, root, dst, ignore=(".DS_Store",), within=within)
 
 
-def fill_vars(repo: Path, values: dict[str, str]) -> list[str]:
+def fill_vars(repo: Path, values: dict[str, str], *, root: Path | None = None) -> list[str]:
     """A starter's placeholders (``VDLC_KIT`` and the like, from the team file's ``starter_vars``) replaced in its text
-    files, so the run's repository works without a setup script; returns the files changed."""
+    files, so the run's repository works without a setup script; returns the files changed. Only regular files are read
+    and rewritten (a link is neither followed nor written through)."""
     changed: list[str] = []
     if not values:
         return changed
-    for path in sorted(repo.rglob("*")):
-        if not path.is_file() or ".git" in path.parts or path.stat().st_size > 1_000_000:
-            continue
+    root = Path(root) if root else repo.parent
+    for rel in safefs.files(root, repo, skip=(".git",)):
+        path = repo / rel
         try:
-            data = path.read_bytes()
+            with safefs.open_read(root, path, "rb") as fh:
+                if os.fstat(fh.fileno()).st_size > 1_000_000:
+                    continue
+                data = fh.read()
         except OSError:
             continue
         if b"\0" in data[:8192]:
@@ -161,28 +169,32 @@ def fill_vars(repo: Path, values: dict[str, str]) -> list[str]:
         for key, val in values.items():
             new = new.replace(key, val)
         if new != text:
-            path.write_text(new, encoding="utf-8")
-            changed.append(str(path.relative_to(repo)))
+            safefs.write_text(root, path, new)
+            changed.append(rel)
     return changed
 
 
-def exclude_shared(repo: Path, paths: list[str]) -> None:
+def exclude_shared(repo: Path, paths: list[str], *, root: Path | None = None) -> None:
     """The shared paths are symlinks in every worktree: git sees a link as a file, so a ``build/`` (folders only) rule
     misses it and the link would count as an out-of-area write. They go into the repo's info/exclude (one file for all
-    its worktrees) as plain names."""
+    its worktrees) as plain names; the file is read and appended to without following a link."""
+    root = Path(root) if root else repo.parent
     exclude = repo / ".git" / "info" / "exclude"
-    exclude.parent.mkdir(parents=True, exist_ok=True)
-    have = set(exclude.read_text(encoding="utf-8").splitlines()) if exclude.exists() else set()
+    have = set(safefs.read_text(root, exclude).splitlines()) if safefs.kind(root, exclude) == "file" else set()
     add = [p.rstrip("/") for p in paths if p.rstrip("/") and p.rstrip("/") not in have]
     if add:
-        with open(exclude, "a", encoding="utf-8") as fh:
-            fh.write("\n" + "\n".join(add) + "\n")
+        safefs.write_text(root, exclude, "\n" + "\n".join(add) + "\n", append=True)
 
 
-def link_shared(wt: Path, shared: Path, paths: list[str]) -> list[str]:
+def link_shared(wt: Path, shared: Path, paths: list[str], *, root: Path | None = None) -> list[str]:
     """Big generated files (voice wavs, the mix, frames, renders) are not in git: every worktree of a run gets the
     same folder of them through a symlink, so a role downstream reads what the role upstream made (team key
-    ``shared_paths``; a path ending in ``/`` is a folder, else a file). Returns the links made."""
+    ``shared_paths``; a path ending in ``/`` is a folder, else a file). Returns the links made.
+
+    The worktree and the shared folder are written by the role sessions, so every step here works below *root* (the
+    app's work folder) without following a link: a link the app did not make is removed (what it points to is not
+    touched), and what a role left in a real folder is moved into the shared folder as it is (a link moves as the link)."""
+    root = Path(root) if root else Path(os.path.commonpath([os.path.abspath(wt), os.path.abspath(shared)]))
     made = []
     for rel in paths:
         is_dir = rel.endswith("/")
@@ -190,65 +202,65 @@ def link_shared(wt: Path, shared: Path, paths: list[str]) -> list[str]:
         if not rel or rel.startswith(("/", "..")) or "/../" in f"/{rel}/":
             continue
         target, link = shared / rel, wt / rel
-        if is_dir:
-            target.mkdir(parents=True, exist_ok=True)
-        else:
-            target.parent.mkdir(parents=True, exist_ok=True)
-        if link.is_symlink():
-            if link.resolve() == target.resolve():
+        safefs.make_dir(root, target if is_dir else target.parent)
+        here = safefs.kind(root, link)
+        if here == "link":
+            if safefs.read_link(root, link) == str(target):
                 continue
-            link.unlink()
-        elif link.exists():
-            if link.is_dir():
-                for item in link.iterdir():  # what a role made here before the link existed is kept
-                    dst = target / item.name
-                    if not dst.exists():
-                        shutil.move(str(item), str(dst))
-                shutil.rmtree(link)
+            safefs.unlink(root, link)
+        elif here == "dir":
+            safefs.move_children(root, link, target)  # what a role made here before the link existed is kept
+            safefs.remove_tree(root, link)
+        elif here is not None:
+            if not is_dir and here == "file" and not safefs.exists(root, target):
+                safefs.rename(root, link, target)
             else:
-                if not target.exists():
-                    shutil.move(str(link), str(target))
-                else:
-                    link.unlink()
-        link.parent.mkdir(parents=True, exist_ok=True)
-        link.symlink_to(target, target_is_directory=is_dir)
+                safefs.remove_tree(root, link)
+        safefs.symlink(root, link, str(target))
         made.append(rel)
     return made
 
 
 async def create_repo(template: Path, repo: Path, requirement: str, title: str, existing: bool = False,
                       overlay: Path | list[Path] | None = None, keep_title: bool = False,
-                      values: dict[str, str] | None = None) -> str:
+                      values: dict[str, str] | None = None, root: Path | None = None,
+                      within: Path | None = None) -> str:
     """The run's repository from the demo template (what ``demo/new_target.sh`` does), or, when *existing*, from a
     copy of an existing project the team takes over (its README title is kept); returns the base commit.
-    *keep_title*: a team's starter (a company template with the product's name) keeps its README title too."""
+    *keep_title*: a team's starter (a company template with the product's name) keeps its README title too.
+    *root*: the folder every write stays inside, without following a link (default: the repo's parent); *within*: the
+    folder the template and the packs must be in (the app's own folder; not for a project the team takes over)."""
+    root = Path(root) if root else repo.parent
     if (repo / ".git").exists():
         rc, out, _ = await git(repo, "rev-parse", "--verify", "-q", "HEAD", ok=None)
         if rc == 0:
             return out.strip()
-    await asyncio.to_thread(_fresh_tree, template, repo, requirement,
-                            title if requirement and not existing and not keep_title else None)
-    await asyncio.to_thread(_overlay, repo, overlay)
+    await asyncio.to_thread(functools.partial(_fresh_tree, root=root, within=None if existing else within), template, repo,
+                            requirement, title if requirement and not existing and not keep_title else None)
+    await asyncio.to_thread(functools.partial(_overlay, root=root, within=within), repo, overlay)
     if values:
-        await asyncio.to_thread(fill_vars, repo, values)
+        await asyncio.to_thread(functools.partial(fill_vars, root=root), repo, values)
     await git(repo, "init", "-q", "-b", "main")
-    with open(repo / ".git" / "config", "a", encoding="utf-8") as fh:
-        fh.write(REPO_CONFIG)
-    (repo / ".git" / "info").mkdir(exist_ok=True)  # shared by every worktree of the repo
-    with open(repo / ".git" / "info" / "exclude", "a", encoding="utf-8") as fh:
-        fh.write("\n".join(p + "\n" for p in HOST_PREFIXES))
+    await asyncio.to_thread(safefs.write_text, root, repo / ".git" / "config", REPO_CONFIG, append=True)
+    # info/exclude is shared by every worktree of the repo
+    await asyncio.to_thread(safefs.write_text, root, repo / ".git" / "info" / "exclude",
+                            "\n".join(p + "\n" for p in HOST_PREFIXES), append=True)
     await git(repo, "add", "-A")
     await git(repo, "commit", "-q", "-m", f"Take over: {title}" if existing else f"Requirement: {title}")
     return await head(repo)
 
 
-async def add_worktree(repo: Path, path: Path, branch: str, start: str) -> bool:
-    """*branch* (created at *start* if new) checked out at *path*; False when it already was (a restart)."""
-    if (path / ".git").exists():
+async def add_worktree(repo: Path, path: Path, branch: str, start: str, root: Path | None = None) -> bool:
+    """*branch* (created at *start* if new) checked out at *path*; False when it already was (a restart). Below *root*
+    (default: the repo's parent) nothing is followed: a link in place of the worktree, or of the folder that holds the
+    worktrees, is refused (``safefs.Unsafe``) and what it points to is left as it is."""
+    root = Path(root) if root else repo.parent
+    here = await asyncio.to_thread(safefs.kind, root, path)
+    if here == "dir" and await asyncio.to_thread(safefs.exists, root, path / ".git"):
         return False
-    if path.exists():
-        await asyncio.to_thread(shutil.rmtree, path)  # a leftover folder that is not a worktree
-    path.parent.mkdir(parents=True, exist_ok=True)
+    if here is not None:
+        await asyncio.to_thread(safefs.remove_tree, root, path)  # a leftover folder that is not a worktree (or a link)
+    await asyncio.to_thread(safefs.make_dir, root, path.parent)
     rc, _, _ = await git(repo, "worktree", "add", "-q", "-b", branch, str(path), start, ok=None)
     if rc == 0:
         return True

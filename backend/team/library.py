@@ -25,10 +25,10 @@ import shutil
 import subprocess
 import sys
 import time
-import uuid
 from pathlib import Path
 from typing import Any, Callable
 
+from . import safefs, sandbox
 from .constants import APP_ROOT, TEAM_FILE, read_team_text
 from .httpkit import AppError
 
@@ -89,16 +89,26 @@ def repo_from_team(team_file: Path | None = None) -> Path | None:
     return None
 
 
-def _run(cmd: list[str], cwd: Path, timeout: float) -> tuple[int, str]:
+def _run_raw(cmd: list[str], cwd: Path, timeout: float) -> tuple[int, bytes, str]:
+    """(exit code, stdout, stderr) of *cmd* in Kiro Crew's sandbox. The library's tools are files of the app's folder,
+    and ffmpeg reads the files the asset manifest names: a role session can write both, so neither runs with the
+    owner's rights. Where there is no sandbox, nothing runs (exit code 126)."""
     env = dict(os.environ)
     env["PATH"] = os.pathsep.join([env.get("PATH", ""), "/opt/homebrew/bin", "/usr/local/bin", "/usr/bin", "/bin"])
     try:
-        r = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True, timeout=timeout, env=env, check=False)
+        r = sandbox.run_sync(cmd, env=env, cwd=str(cwd), timeout=timeout)
+    except sandbox.SandboxUnavailable as exc:
+        return 126, b"", f"not run: {exc}"
     except subprocess.TimeoutExpired:
-        return 124, f"timed out ({timeout:g} seconds)"
+        return 124, b"", f"timed out ({timeout:g} seconds)"
     except OSError as exc:
-        return 127, f"cannot run: {exc}"
-    return r.returncode, (r.stdout or "") + (r.stderr or "")
+        return 127, b"", f"cannot run: {exc}"
+    return r.returncode, r.stdout or b"", (r.stderr or b"").decode("utf-8", "replace")
+
+
+def _run(cmd: list[str], cwd: Path, timeout: float) -> tuple[int, str]:
+    rc, out, err = _run_raw(cmd, cwd, timeout)
+    return rc, out.decode("utf-8", "replace") + err
 
 
 def _tail(text: str, n: int = 6) -> str:
@@ -375,18 +385,25 @@ class Library:
         return out, "image/jpeg" if image else "image/png"
 
     def _ffmpeg(self, args: list[str], out: Path) -> bool:
-        if out.is_file() and out.stat().st_size > 0:
-            return True
-        out.parent.mkdir(parents=True, exist_ok=True)
-        tmp = out.with_name(f".{out.stem}.{uuid.uuid4().hex[:8]}{out.suffix}")
+        """*out* (in the cache) made by ffmpeg in the sandbox: the picture comes back on its standard output and the app
+        writes the file, below the data folder, without following a link (library/ is an agentReadOnlyDirs folder)."""
+        root = self.cache_dir.parent
         try:
-            rc, _ = _run([FFMPEG, "-v", "error", "-y", *args, str(tmp)], out.parent, 60)
-            if rc == 0 and tmp.is_file() and tmp.stat().st_size > 0:
-                os.replace(tmp, out)
+            if safefs.kind(root, out) == "file":
                 return True
+            safefs.make_dir(root, out.parent)
+        except OSError:
             return False
-        finally:
-            tmp.unlink(missing_ok=True)
+        codec = "png" if out.suffix.lower() == ".png" else "mjpeg"
+        rc, data, _ = _run_raw([FFMPEG, "-nostdin", "-v", "error", *args, "-f", "image2pipe", "-c:v", codec, "pipe:1"],
+                               out.parent, 60)
+        if rc != 0 or not data:
+            return False
+        try:
+            safefs.write_bytes(root, out, data)
+        except OSError:
+            return False
+        return True
 
     def review(self, ids: list[str], decision: str, note: str, by: str) -> dict[str, Any]:
         """A person's review decision: runs the repository's tools/assets.py accept|reject|deprecate and returns the changed entries."""
@@ -495,13 +512,14 @@ class Library:
         tool = repo / "tools" / args[0]
         if not tool.is_file():
             raise AppError(f"The repository has no tools/{args[0]}", "no_tool", 404)
-        rc, out = _run([self.python, str(tool), *args[1:]], repo, 120)
+        rc, raw, err = _run_raw([self.python, str(tool), *args[1:]], repo, 120)
+        out = raw.decode("utf-8", "replace")
         try:
             data = json.loads(out) if rc == 0 else None
         except ValueError:
             data = None
         if data is None:
-            raise AppError(f"{what} failed to run: {_tail(out)}", "tool_failed", 502)
+            raise AppError(f"{what} failed to run: {_tail(out + err)}", "tool_failed", 502)
         self._tools[key] = (self.clock(), data)
         return data
 

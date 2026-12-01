@@ -5,13 +5,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import shutil
 import subprocess
 from pathlib import Path
 from typing import Any, Callable
 
-from . import gitwork
+from . import gitwork, safefs, sandbox
 from .sessions import agent_fields, find_agent
 from .team import ACTIVE, TeamRun, clean_risk, live_status
 from .toollog import short
@@ -291,28 +292,44 @@ def media_file(wt: Path, rel: Any) -> tuple[Path, str] | None:
     return path, kind[1]
 
 
-def poster_file(wt: Path, rel: Any) -> Path | None:
-    """The poster frame of a final film (the most representative of 90 frames taken after the first second, 640 wide), cached in build/posters/ and replaced when the film is rewritten.
-    None when it is not a final film or ffmpeg cannot extract it."""
+def poster_file(wt: Path, rel: Any, *, root: Path | None = None, cache: Path | None = None) -> Path | None:
+    """The poster frame of a final film (the most representative of 90 frames taken after the first second, 640 wide), cached in *cache* (the run's build/posters/) and replaced when the film is rewritten.
+    None when it is not a final film or ffmpeg cannot extract it.
+
+    The film is what the role sessions made: ffmpeg reads it in Kiro Crew's sandbox (a crafted file can make ffmpeg
+    open others), and writes the frame to its standard output; the app writes the cache file itself, below *root*,
+    without following a link. The film must be the run's own file (its folder: ``<runs>/<rid>``)."""
     found = media_file(wt, rel)
     if found is None or found[1] != "video/mp4":
         return None
-    src = found[0]
-    st = src.stat()
+    root = Path(root) if root is not None else wt
+    cache = Path(cache) if cache is not None else wt / "build" / "posters"
+    try:
+        src = found[0].resolve(strict=True)
+        src.relative_to((wt.parents[1] if len(wt.parents) > 1 else wt).resolve())
+        st = src.stat()
+    except (OSError, ValueError):
+        return None
     key = hashlib.sha1(f"{rel}:{st.st_mtime_ns}:{st.st_size}".encode()).hexdigest()[:16]
-    out = wt / "build" / "posters" / f"{key}.jpg"
-    if out.is_file():
-        return out
-    out.parent.mkdir(parents=True, exist_ok=True)
-    tmp = out.with_suffix(".tmp.jpg")
+    out = cache / f"{key}.jpg"
+    try:
+        if safefs.kind(root, out) == "file":
+            return out
+    except OSError:
+        return None
+    env = {"PATH": os.pathsep.join([str(Path(FFMPEG).parent), "/usr/bin", "/bin"]), "HOME": os.environ.get("HOME", "/tmp"),
+           "LANG": "en_US.UTF-8"}
     for at in ("1", "0"):
         try:
-            subprocess.run([FFMPEG, "-v", "error", "-y", "-ss", at, "-i", str(src), "-vf", "thumbnail=90,scale=640:-2",
-                            "-frames:v", "1", str(tmp)], capture_output=True, timeout=60, check=False)
-        except (OSError, subprocess.TimeoutExpired):
+            done = sandbox.run_sync([FFMPEG, "-nostdin", "-v", "error", "-ss", at, "-i", str(src), "-vf", "thumbnail=90,scale=640:-2",
+                                     "-frames:v", "1", "-f", "image2pipe", "-c:v", "mjpeg", "pipe:1"], env=env, timeout=60)
+        except (sandbox.SandboxUnavailable, OSError, subprocess.SubprocessError):
             return None
-        if tmp.is_file() and tmp.stat().st_size > 0:
-            tmp.replace(out)
+        if done.returncode == 0 and done.stdout:
+            try:
+                safefs.write_bytes(root, out, done.stdout)
+            except OSError:
+                return None
             return out
     return None
 

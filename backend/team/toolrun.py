@@ -12,8 +12,9 @@ import re
 import signal
 import time
 from pathlib import Path
-from . import sandbox
 from typing import Any
+
+from . import safefs, sandbox
 
 
 
@@ -39,11 +40,11 @@ def env() -> dict[str, str]:
     return out
 
 
-def log_lines(path: Path, keep: int = 400) -> list[str]:
+def log_lines(path: Path, keep: int = 400, root: Path | None = None) -> list[str]:
     """The last *keep* non-empty lines of a log, as a terminal would show them (a ``\\r`` progress line: its last
-    state; colour codes dropped)."""
+    state; colour codes dropped). The log is opened without following a link below *root* (default: its folder)."""
     try:
-        with open(path, "rb") as fh:
+        with safefs.open_read(root if root is not None else Path(path).parent, path, "rb") as fh:
             fh.seek(0, os.SEEK_END)
             size = fh.tell()
             fh.seek(max(0, size - 256_000))
@@ -63,8 +64,11 @@ class Job:
     """One run of a tool's command: started with ``start()``, done when ``done()``; ``result()`` is
     ``{"rc": int | None, "timed_out": bool, "error": str | None}``."""
 
-    def __init__(self, n: int, command: str, cwd: Path, log: Path, timeout_s: float) -> None:
+    def __init__(self, n: int, command: str, cwd: Path, log: Path, timeout_s: float, *, log_root: Path | None = None) -> None:
+        """*log*: where the command's output goes, below *log_root* (default *cwd*): a role session can write there, so
+        the log is made new without following a link (``safefs.open_new``)."""
         self.n, self.command, self.cwd, self.log, self.timeout_s = n, command, Path(cwd), Path(log), float(timeout_s)
+        self.log_root = Path(log_root) if log_root is not None else self.cwd
         self.proc: asyncio.subprocess.Process | None = None
         self.task: asyncio.Task[dict[str, Any]] | None = None
 
@@ -85,8 +89,11 @@ class Job:
             return {"rc": None, "timed_out": False, "error": f"{type(exc).__name__}: {exc}"}
 
     async def _run(self) -> dict[str, Any]:
-        self.log.parent.mkdir(parents=True, exist_ok=True)
-        with open(self.log, "wb") as fh:
+        try:
+            fh = safefs.open_new(self.log_root, self.log)
+        except OSError as exc:
+            return {"rc": None, "timed_out": False, "error": f"not run: cannot open its log: {exc}"[:300]}
+        with fh:
             # the command renders, mixes and voices what the role sessions wrote (scenes, tools/sound.py, script.json):
             # it runs in Kiro Crew's sandbox, and not at all where there is none
             try:

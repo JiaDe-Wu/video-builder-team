@@ -1,5 +1,6 @@
-"""The four places the backend runs what a role session wrote or can change go through Kiro Crew's sandbox: git, the checks,
-the site, and the tool nodes that voice, render and deliver the film. Ported from agent-rd-team, plus the tool nodes."""
+"""The places the backend runs what a role session wrote or can change go through Kiro Crew's sandbox: git, the checks,
+the site, the tool nodes that voice, render and deliver the film, the poster frame of a film, the asset library's tools
+and thumbnails, and the version checks. Ported from agent-rd-team, plus the video steps."""
 
 import asyncio
 import os
@@ -169,12 +170,9 @@ def test_no_other_place_in_the_backend_starts_a_command():
     be able to run what a role session wrote."""
     allowed = {
         "sandbox.py": 1,    # the one asyncio.create_subprocess_exec: the prepared, wrapped argv
-        "constants.py": 1,  # `node --version` of a node binary the user's machine has
-        "site.py": 2,       # `lsof` of the site's own process: listening addresses, working directory
-        "service.py": 1,    # `open <path>` on a Mac: the film's folder or the film, in Finder or the player
-        "setup.py": 1,      # Setup's checks: `--version` of node, ffmpeg, Chrome, python3 on this machine
-        "library.py": 1,    # the asset library: the app's own tools/*.py and ffmpeg thumbnails on the app's own asset files
-        "board.py": 1,      # ffmpeg reads one frame of a rendered film for its poster (decodes media, runs nothing from it)
+        "site.py": 3,       # the system's own lsof and ps on the site's own process: listening addresses, working
+                            # directory, command line (fixed paths, never a program found on PATH)
+        "service.py": 1,    # `/usr/bin/open <path>` on a Mac: the film's folder or the film, in Finder or the player
     }
     found: dict[str, int] = {}
     for path in (ROOT / "backend").rglob("*.py"):

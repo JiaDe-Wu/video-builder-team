@@ -9,7 +9,10 @@ from pathlib import Path
 
 import pytest
 
-from backend.team import board, samples
+from backend.team import samples
+from teamkit import mod
+
+board = mod("board")  # the app's own module (the one the tests' sandbox stand-in is set on): its poster runs ffmpeg there
 
 
 def test_media_are_grouped_by_stage_and_review_sheets_are_listed(tmp_path):

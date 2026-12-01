@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.4.1
+
+Security: nothing the backend writes, copies, removes or runs depends on what the agents left where they can write.
+
+- Files the backend writes, copies or removes under the run folders (`~/workplace/video-builder-team/`), the app folder and its data folder never follow a link: every path is walked from its folder one name at a time without following links (`backend/team/safefs.py`). A file is written to a temporary file with an unguessable name and renamed into place; a link in the way is refused; a copy keeps a link only when it stays inside the copied folder and leaves out any other; a removal removes the link, not what it points to. This covers the decisions file, the review documents and `project.json` written into the run branch, the tool logs, the copies of the starter and the spec packs into a new run and of the shared folder into a branch run, the placeholder fill, the shared-folder links, the worktree folders removed before they are made again, `.git/info/exclude` and `.git/config`, the poster and thumbnail caches, the uploads, and each run's `run.json` and `events.jsonl`. The JSON files the backend reads back from a run's worktree are opened the same way.
+- `site.json` and `sessions.json` moved into `state/` in the data folder (moved once, on start). `state/`, `runs/`, `uploads/` and `library/` are declared in `agentReadOnlyDirs`, so agents can read them and write nothing there.
+- Before it stops a site left running, the app checks what the system says about that process: it leads a session of its own, its working folder is a run's worktree, and its command line ends with `node <entry>`. A `site.json` that names any other process leaves it running.
+- Also inside Kiro Crew's sandbox now: the ffmpeg call that takes a film's poster frame, the asset library's ffmpeg thumbnails and its `tools/*.py`, Setup's version checks, and the `node --version` lookup (a program on PATH or under `~/.nvm` may be one an agent put there). `lsof` and `ps` are taken only from the system's own folders.
+
 ## 0.4.0
 
 First release for Kiro Crew Discover.

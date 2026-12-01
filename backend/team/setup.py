@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 from typing import Any, Callable
 
+from . import sandbox
 from .constants import APP_NAME, APP_ROOT, GIT_BIN, NODE_BIN
 from .gateway import GatewayError
 
@@ -36,12 +37,22 @@ def _which(name: str) -> str | None:
     return shutil.which(name, path=os.pathsep.join([os.environ.get("PATH", ""), *EXTRA_PATH]))
 
 
-def _run(argv: list[str], timeout: float = 8.0) -> tuple[int, str]:
+def _run(argv: list[str], timeout: float = 20.0) -> tuple[int, str]:
+    """A check's command in Kiro Crew's sandbox: what answers to ``node`` or ``python3`` here may be a program a session
+    put on the way (``~/.local/bin``, ``~/.nvm``), so asking its version runs it there and not with the owner's rights."""
+    env = {"PATH": os.pathsep.join([os.environ.get("PATH", ""), *EXTRA_PATH]), "HOME": os.environ.get("HOME", "/tmp"),
+           "LANG": "en_US.UTF-8"}
     try:
-        r = subprocess.run(argv, capture_output=True, text=True, timeout=timeout, check=False)
+        r = sandbox.run_sync(argv, env=env, timeout=timeout)
+    except sandbox.SandboxUnavailable as exc:
+        return 126, f"not checked: {exc}"
     except (OSError, subprocess.SubprocessError) as exc:
         return 127, str(exc)
-    return r.returncode, (r.stdout or "") + (r.stderr or "")
+    return r.returncode, (r.stdout or b"").decode("utf-8", "replace") + (r.stderr or b"").decode("utf-8", "replace")
+
+
+def _missing(rc: int, text: str) -> str:
+    return text.strip()[:200] if rc == 126 else "not found"  # 126: the sandbox is not there, so nothing was asked
 
 
 def _last_line(text: str) -> str:
@@ -99,13 +110,13 @@ class Setup:
         out: list[dict[str, Any]] = []
         rc, text = self._run([NODE_BIN, "--version"])
         major = int(text.strip().lstrip("v").split(".")[0]) if rc == 0 and text.strip().lstrip("v")[:1].isdigit() else 0
-        out.append(_row("node", f"Node {MIN_NODE} or newer", major >= MIN_NODE, text.strip() if rc == 0 else "not found",
+        out.append(_row("node", f"Node {MIN_NODE} or newer", major >= MIN_NODE, text.strip() if rc == 0 else _missing(rc, text),
                         "Install Node 22+ (macOS: brew install node), then reopen Kiro Crew."))
         for tool in ("ffmpeg", "ffprobe"):
             path = self._which(tool)
             out.append(_row(tool, tool, bool(path), path or "not found", "Install ffmpeg (macOS: brew install ffmpeg)."))
         rc, text = self._run([GIT_BIN, "--version"])
-        out.append(_row("git", "git", rc == 0, text.strip() if rc == 0 else "not found", "Install git."))
+        out.append(_row("git", "git", rc == 0, text.strip() if rc == 0 else _missing(rc, text), "Install git."))
         chrome = next((p for p in CHROME_APPS if Path(p).exists()), None) or next(
             (c for c in map(self._which, CHROME_COMMANDS) if c), None)
         out.append(_row("chrome", "Google Chrome", bool(chrome), chrome or "not found",

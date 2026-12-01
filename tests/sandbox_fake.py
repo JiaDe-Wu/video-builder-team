@@ -42,6 +42,12 @@ class FakeSDK:
             raise subprocess.TimeoutExpired(argv, timeout or 0.0) from None
         return subprocess.CompletedProcess(argv, proc.returncode or 0, out, err)
 
+    def run_sandboxed(self, argv, *, mode="standard", env=None, strip_python_env=False, **run_kwargs):
+        self._admit(mode)
+        self.runs.append({"argv": list(argv), "mode": mode, "env": dict(env or {}), "cwd": run_kwargs.get("cwd"),
+                          "timeout": run_kwargs.get("timeout"), "sync": True})
+        return subprocess.run(argv, env=env, stdin=subprocess.DEVNULL, check=False, start_new_session=True, **run_kwargs)
+
     async def sandboxed_argv_async(self, argv, *, mode="standard", env=None, strip_python_env=False):
         self._admit(mode)
         fd, path = tempfile.mkstemp(prefix="fake-sandbox-")

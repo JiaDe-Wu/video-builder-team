@@ -12,6 +12,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from . import safefs
+
 KINDS = {"doc": "Document", "style": "Style reference image", "logo": "Logo", "link": "Link"}
 EXTS = {"doc": {".md", ".txt", ".pdf", ".docx", ".pptx", ".csv", ".json"},
         "style": {".png", ".jpg", ".jpeg", ".webp"},
@@ -68,18 +70,21 @@ def check(items: Any) -> list[dict[str, Any]]:
     return out
 
 
-def save(items: list[dict[str, Any]], root: Path) -> list[dict[str, str]]:
-    """Writes the checked items under *root*; the saved list ({kind, path|url, name}) is also written to inputs.json there."""
-    root.mkdir(parents=True, exist_ok=True)
+def save(items: list[dict[str, Any]], root: Path, data_dir: Path | None = None) -> list[dict[str, str]]:
+    """Writes the checked items under *root* (``<data_dir>/uploads/<run id>``); the saved list ({kind, path|url, name})
+    is also written to inputs.json there. uploads/ is an agentReadOnlyDirs folder, and a link anywhere below *data_dir*
+    on the way is refused all the same: nothing is written through it."""
+    base = Path(data_dir) if data_dir is not None else root.parent
+    safefs.make_dir(base, root)
     saved: list[dict[str, str]] = []
     for i, it in enumerate(items, 1):
         if it["kind"] == "link":
             saved.append({"kind": "link", "url": it["url"]})
             continue
         p = root / f"{it['kind']}-{i}-{it['name']}"
-        p.write_bytes(it["data"])
+        safefs.write_bytes(base, p, it["data"])
         saved.append({"kind": it["kind"], "path": str(p), "name": it["name"]})
-    (root / "inputs.json").write_text(json.dumps(saved, ensure_ascii=False, indent=1), encoding="utf-8")
+    safefs.write_text(base, root / "inputs.json", json.dumps(saved, ensure_ascii=False, indent=1))
     return saved
 
 

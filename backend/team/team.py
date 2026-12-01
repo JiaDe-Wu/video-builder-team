@@ -26,7 +26,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Awaitable, Callable
 
-from . import checks, gitwork, toolrun
+from . import checks, gitwork, safefs, toolrun
 from . import delivery as delivery_mod
 from . import standards as standards_mod
 from .constants import APP_NAME, CONTENT_ROOT, EVENTS_KEPT, TAG_PREFIX, read_team_text
@@ -304,10 +304,11 @@ def ok_glob(g: Any) -> bool:
             and g.strip("*/") != "")
 
 
-def ownership_problem(path: Path, dynamic: list[str]) -> str | None:
-    """What is wrong with the ownership file the team reads its directories from (None: it can be used)."""
+def ownership_problem(path: Path, dynamic: list[str], root: Path | None = None) -> str | None:
+    """What is wrong with the ownership file the team reads its directories from (None: it can be used). With *root*
+    the file is read without following a link below it."""
     try:
-        data = json.loads(Path(path).read_text(encoding="utf-8"))
+        data = json.loads(safefs.read_text(root, path) if root is not None else Path(path).read_text(encoding="utf-8"))
     except FileNotFoundError:
         return "the file does not exist"
     except (OSError, ValueError) as exc:
@@ -646,11 +647,12 @@ class TeamRun:
             packs = [CONTENT_ROOT / p for p in spec_packs(self.team)]  # laid into the repo where missing
             base = await gitwork.create_repo(template, Path(s["repo"]), s["requirement"], s["title"],
                                              existing=bool(source), overlay=packs or None,
-                                             keep_title=bool(starter and not source), values=self.starter_values())
-            await gitwork.add_worktree(Path(s["repo"]), Path(s["run_wt"]), s["branch"], base)
+                                             keep_title=bool(starter and not source), values=self.starter_values(),
+                                             root=self.fs_root, within=CONTENT_ROOT)
+            await gitwork.add_worktree(Path(s["repo"]), Path(s["run_wt"]), s["branch"], base, root=self.fs_root)
             shared = [p for p in (self.team.get("shared_paths") or []) if isinstance(p, str)]
             if shared:
-                gitwork.exclude_shared(Path(s["repo"]), shared)
+                gitwork.exclude_shared(Path(s["repo"]), shared, root=self.fs_root)
             self.link_shared(Path(s["run_wt"]))
         except Exception as exc:  # noqa: BLE001
             self._end("failed", f"Run failed: error creating the repository: {exc}")
@@ -716,12 +718,35 @@ class TeamRun:
     def shared_root(self) -> Path:
         return Path(self.s["repo"]).parent / "shared"
 
+    @property
+    def fs_root(self) -> Path:
+        """The app's work folder (``<work root>/runs/<rid>/repo`` → ``<work root>``): every file the app writes, copies or
+        removes for this run is below it, and is reached from it without following a link (``safefs``)."""
+        return Path(self.s["repo"]).parents[2]
+
+    def place(self, wt: Path, rel: str) -> Path:
+        """Where the file *rel* of worktree *wt* really is: in the run's shared folder when *rel* is one of the team's
+        ``shared_paths`` (the worktree has a link there, which the app writes past rather than through), else in *wt*."""
+        for p in self.team.get("shared_paths") or []:
+            top = p.rstrip("/") if isinstance(p, str) else ""
+            if top and (rel == top or (p.endswith("/") and rel.startswith(top + "/"))):
+                return self.shared_root() / rel
+        return Path(wt) / rel
+
+    def read_run_file(self, rel: str) -> str:
+        """A file of the run's integration worktree, as text, never through a link (an ``OSError`` when it is one)."""
+        return safefs.read_text(self.fs_root, self.place(Path(self.s["run_wt"]), rel))
+
+    def write_run_file(self, rel: str, text: str) -> None:
+        """A file of the run's integration worktree written whole: a link in its place is replaced, never written through."""
+        safefs.write_text(self.fs_root, self.place(Path(self.s["run_wt"]), rel), text)
+
     def link_shared(self, wt: Path) -> None:
         paths = [p for p in (self.team.get("shared_paths") or []) if isinstance(p, str)]
         if not paths:
             return
         try:
-            gitwork.link_shared(wt, self.shared_root(), paths)
+            gitwork.link_shared(wt, self.shared_root(), paths, root=self.fs_root)
         except OSError as exc:
             self.d.log.info("video-builder-team: %s cannot link shared files into %s: %s", self.rid, wt, exc)
 
@@ -807,7 +832,7 @@ class TeamRun:
             run_head = await self.run_head()
             if role["writable"]:
                 wt, branch = Path(s["repo"]).parent / "wt" / key, f"team/{self.rid}/{key}"
-                if await gitwork.add_worktree(Path(s["repo"]), wt, branch, run_head):
+                if await gitwork.add_worktree(Path(s["repo"]), wt, branch, run_head, root=self.fs_root):
                     fork = run_head
                 else:  # made before a restart: where it branched off
                     fork = await gitwork.merge_base(run_wt, branch, "HEAD")
@@ -817,7 +842,7 @@ class TeamRun:
                 # tester beside it) neither change what it reads nor count as its writes
                 await gitwork.reset_clean(run_wt)
                 wt, branch = Path(s["repo"]).parent / "wt" / key, f"team/{self.rid}/{key}"
-                if not await gitwork.add_worktree(Path(s["repo"]), wt, branch, run_head):
+                if not await gitwork.add_worktree(Path(s["repo"]), wt, branch, run_head, root=self.fs_root):
                     await gitwork.git(wt, "reset", "-q", "--hard", run_head)
                 lane.update(worktree=str(wt), branch=branch, fork=run_head, base_fork=run_head)
                 self.link_shared(wt)
@@ -1349,11 +1374,12 @@ class TeamRun:
         run_wt = Path(self.s["run_wt"])
         try:  # whatever the worktree holds beyond the run branch afterwards is the tool's doing
             await gitwork.reset_clean(run_wt)
-            gitwork.exclude_shared(Path(self.s["repo"]), [toolrun.LOG_DIR])  # its logs are never committed or cleaned
+            gitwork.exclude_shared(Path(self.s["repo"]), [toolrun.LOG_DIR], root=self.fs_root)  # its logs are never committed or cleaned
         except Exception as exc:  # noqa: BLE001
             self.d.log.info("video-builder-team: %s/%s cannot prepare the run's worktree: %s", self.rid, key, exc)
         tool = self.tool_of(key)
-        self._tools[key] = toolrun.Job(att["n"], att["task"], run_wt, run_wt / att["log"], tool["timeout_s"]).start()
+        self._tools[key] = toolrun.Job(att["n"], att["task"], run_wt, self.place(run_wt, att["log"]), tool["timeout_s"],
+                                       log_root=self.fs_root).start()
 
     async def _poll_tool(self, key: str) -> None:
         lane = self.lane(key)
@@ -1386,7 +1412,7 @@ class TeamRun:
         lane, tool, now = self.lane(key), self.tool_of(key), self.d.now()
         run_wt = Path(self.s["run_wt"])
         att["ended"] = now
-        lines = [self.d.scrub(ln) for ln in toolrun.log_lines(run_wt / att["log"])]
+        lines = [self.d.scrub(ln) for ln in toolrun.log_lines(self.place(run_wt, att["log"]), root=self.fs_root)]
         last = lines[-1].strip()[:200] if lines else ""
         att["summary"] = last or None
         att["reply"] = "```\n" + "\n".join(lines[-40:]) + "\n```" if lines else None  # the Outputs view shows the end of the log
@@ -1548,15 +1574,16 @@ class TeamRun:
         if not (isinstance(rel, str) and _app_rel(rel) and reply.strip()):
             return
         run_wt = Path(self.s["run_wt"])
-        try:
-            path = run_wt / rel
-            path.parent.mkdir(parents=True, exist_ok=True)
+        try:  # the run branch has the roles' work merged in: a link committed in the file's place is replaced, never followed
             n = len(self.lane(key)["attempts"])
             if self.roles[key].get("review_doc_mode") == "append":
-                old = path.read_text(encoding="utf-8") if path.exists() else ""
-                path.write_text(old.rstrip() + f"\n\n## {self.title(key)} (round {n}, written by the app)\n\n" + reply.strip() + "\n", encoding="utf-8")
+                try:
+                    old = self.read_run_file(rel)
+                except FileNotFoundError:
+                    old = ""
+                self.write_run_file(rel, old.rstrip() + f"\n\n## {self.title(key)} (round {n}, written by the app)\n\n" + reply.strip() + "\n")
             else:
-                path.write_text(reply.strip() + "\n", encoding="utf-8")
+                self.write_run_file(rel, reply.strip() + "\n")
             await gitwork.git(run_wt, "add", "--", rel)
             await gitwork.git(run_wt, "commit", "-q", "-m", f"[run] conclusion of {self.title(key)} (round {n})", "--", rel, ok=(0, 1))
             self._head = None
@@ -1571,12 +1598,12 @@ class TeamRun:
             return
         dynamic = [k for k in self.order if self.roles[k].get("writable_from")]
         path = Path(s["run_wt"]) / own["file"]
-        err = ownership_problem(path, dynamic)
+        err = ownership_problem(path, dynamic, root=self.fs_root)
         if err:
             s["ownership"] = {"error": err}
             await self.stop(status="failed", text=f"Run failed: the ownership file {own['file']} cannot be used: {err}")
             return
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(safefs.read_text(self.fs_root, path))
         now, assigned = self.d.now(), {}
         for k in dynamic:
             globs = [g for g in (data["roles"].get(k) or []) if ok_glob(g)]
@@ -1647,7 +1674,7 @@ class TeamRun:
         rc, text, _ = await gitwork.git(run_wt, "show", f"HEAD:{rel}", ok=None, locks=False)
         if rc != 0:  # not committed (a shared folder, a file the app writes): what the worktree has
             try:
-                text = await asyncio.to_thread((run_wt / rel).read_text, encoding="utf-8")
+                text = await asyncio.to_thread(self.read_run_file, rel)
             except FileNotFoundError:
                 raise ValueError(f"{rel} does not exist (upstream has not written it yet)") from None
             except OSError as exc:
@@ -1847,9 +1874,11 @@ class TeamRun:
         """``form`` in the run branch's project.json, committed with *message*; False when it already says so (or the
         file cannot be read as JSON: it is left as it is)."""
         run_wt = Path(self.s["run_wt"])
-        path = run_wt / "project.json"
-        try:
-            data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        try:  # read and written without following a link: the run branch has the roles' work merged in
+            try:
+                data = json.loads(self.read_run_file("project.json"))
+            except FileNotFoundError:
+                data = {}
         except (OSError, ValueError) as exc:
             self.d.log.info("video-builder-team: %s cannot read project.json to set its form: %s", self.rid, exc)
             return False
@@ -1857,7 +1886,7 @@ class TeamRun:
             return False
         data["form"] = form
         try:
-            path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            self.write_run_file("project.json", json.dumps(data, ensure_ascii=False, indent=2) + "\n")
             await gitwork.git(run_wt, "add", "--", "project.json")
             await gitwork.git(run_wt, "commit", "-q", "-m", message, "--", "project.json", ok=(0, 1))
             self._head = None
@@ -1880,9 +1909,8 @@ class TeamRun:
         branch). Lines for the team's own members are kept (40 characters at most) and become their assignments on
         the board and in their tasks once a person approves the gate; anything else is ignored. No file, or a wrong
         one: the team file's assignments stand."""
-        path = Path(self.s["run_wt"]) / rel
         try:
-            data = json.loads(path.read_text(encoding="utf-8"))
+            data = json.loads(self.read_run_file(rel))
         except (OSError, ValueError):
             self.emit("plan", f"{self.title(key)} made no ownership proposal ({rel}); the team configuration decides who does what", role=key)
             return
@@ -1901,7 +1929,7 @@ class TeamRun:
         """Delivery tag: the gated role's proposal (``{name, kind, size, line, why}``, a JSON file in the run branch), shown at
         its gate for the person to confirm. No file, or a wrong one: the team file's defaults stand."""
         try:
-            data = json.loads((Path(self.s["run_wt"]) / rel).read_text(encoding="utf-8"))
+            data = json.loads(self.read_run_file(rel))
         except (OSError, ValueError):
             data = None
         if not isinstance(data, dict):
@@ -1919,7 +1947,7 @@ class TeamRun:
         ``form`` goes into project.json there). No file, or a wrong one: none, the person writes what they decide in the
         note."""
         try:
-            data = json.loads((Path(self.s["run_wt"]) / rel).read_text(encoding="utf-8"))
+            data = json.loads(self.read_run_file(rel))
         except (OSError, ValueError):
             data = None
         rows = data.get("questions") if isinstance(data, dict) else data
@@ -2057,10 +2085,8 @@ class TeamRun:
                 lines.append(f"- Decision {a['id']} \"{a['q']}\": {pick}" + (" (differs from the recommendation)" if a["differs"] else ""))
             lines.append("")
         run_wt = Path(self.s["run_wt"])
-        try:
-            path = run_wt / self.decisions_file
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+        try:  # a link committed in the file's place is replaced in the run branch; what it points to is not touched
+            self.write_run_file(self.decisions_file, "\n".join(lines).rstrip() + "\n")
             await gitwork.git(run_wt, "add", "--", self.decisions_file)
             await gitwork.git(run_wt, "commit", "-q", "-m", "[run] decisions the person made at the gates", "--", self.decisions_file, ok=(0, 1))
             self._head = None

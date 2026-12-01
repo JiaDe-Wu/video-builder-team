@@ -8,11 +8,10 @@ from __future__ import annotations
 
 import asyncio
 import json
-import shutil
 from pathlib import Path
 from typing import Any
 
-from . import gitwork
+from . import gitwork, safefs
 from . import team as team_mod
 from .team import Deps, TeamRun
 
@@ -60,12 +59,14 @@ async def _role_tips(repo: Path, rid: str) -> dict[str, str]:
     return tips
 
 
-def _fresh(root: Path, shared_from: Path) -> None:
-    if root.exists():
-        shutil.rmtree(root)  # a half-made branch from an interrupted try
-    root.mkdir(parents=True)
-    if shared_from.is_dir():  # the big generated files (frames, renders, mix) the parent has made so far
-        shutil.copytree(shared_from, root / "shared", symlinks=True)
+def _fresh(root: Path, shared_from: Path, work_root: Path) -> None:
+    """The branch run's folder, new, with a copy of the parent's shared folder. Both are below *work_root*, which a role
+    session can write: a link there is removed or refused, never followed, and a link inside the shared folder is
+    copied as a link only when it stays inside it."""
+    safefs.remove_tree(work_root, root)  # a half-made branch from an interrupted try
+    safefs.make_dir(work_root, root)
+    if safefs.kind(work_root, shared_from) == "dir":  # the big generated files (frames, renders, mix) the parent has made so far
+        safefs.copy_tree(shared_from, work_root, root / "shared", within=shared_from.parent)
 
 
 async def make(parent: TeamRun, opt: dict[str, Any], rid: str, work_root: Path, deps: Deps) -> TeamRun:
@@ -104,14 +105,13 @@ async def make(parent: TeamRun, opt: dict[str, Any], rid: str, work_root: Path, 
             rec = a.get("recommend") or ""
             a.update(choice=opt["key"], choices=[opt["key"]], option=opt["text"], differs=bool(rec) and opt["key"] != rec)
 
-    await asyncio.to_thread(_fresh, root, Path(ps["repo"]).parent / "shared")
+    work_root = Path(work_root)
+    await asyncio.to_thread(_fresh, root, Path(ps["repo"]).parent / "shared", work_root)
     await gitwork.git(root, "clone", "-q", str(ps["repo"]), str(repo), timeout=300)
-    with open(repo / ".git" / "config", "a", encoding="utf-8") as fh:
-        fh.write(gitwork.REPO_CONFIG)
+    await asyncio.to_thread(safefs.write_text, work_root, repo / ".git" / "config", gitwork.REPO_CONFIG, append=True)
     src_exclude = Path(ps["repo"]) / ".git" / "info" / "exclude"
-    if src_exclude.is_file():
-        (repo / ".git" / "info").mkdir(exist_ok=True)
-        shutil.copyfile(src_exclude, repo / ".git" / "info" / "exclude")
+    if await asyncio.to_thread(safefs.kind, work_root, src_exclude) == "file":  # read without following a link
+        await asyncio.to_thread(safefs.copy_file, work_root, src_exclude, work_root, repo / ".git" / "info" / "exclude")
     await gitwork.git(repo, "branch", "-f", state["branch"], spec["head"])
     for _, branch, sha in worktrees:
         await gitwork.git(repo, "branch", "-f", branch, sha)

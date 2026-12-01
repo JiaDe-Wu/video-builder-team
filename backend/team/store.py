@@ -12,6 +12,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+from . import safefs
+
 RID_RE = re.compile(r"^r[0-9a-z]{4,24}$")
 
 
@@ -24,13 +26,17 @@ class Store:
         if not RID_RE.match(rid):
             raise ValueError(f"bad run id {rid!r}")
         d = self.root / rid
-        d.mkdir(parents=True, exist_ok=True)
+        # runs/ is declared in agentReadOnlyDirs, and a link in place of the run's folder, its events or its state is
+        # refused all the same, never written through
         if event_lines:
-            with (d / "events.jsonl").open("a", encoding="utf-8") as fh:
-                fh.write("".join(event_lines))
-        tmp = d / f".run.json.{os.getpid()}.tmp"
-        tmp.write_text(state_text, encoding="utf-8")
-        os.replace(tmp, d / "run.json")
+            safefs.write_text(self.root, d / "events.jsonl", "".join(event_lines), append=True)
+        safefs.write_text(self.root, d / "run.json", state_text)
+
+    def remove_events(self, rid: str) -> None:
+        """A run's events.jsonl gone (an imported run is written again from its first event): the link, if one is there."""
+        if not RID_RE.match(rid):
+            raise ValueError(f"bad run id {rid!r}")
+        safefs.unlink(self.root, self.root / rid / "events.jsonl")
 
     def load_all(self, keep: int = 200) -> list[tuple[dict[str, Any], list[dict[str, Any]]]]:
         """Every readable run with its latest *keep* events. Blocking: call it in a thread."""
@@ -38,10 +44,10 @@ class Store:
         if not self.root.is_dir():
             return out
         for d in sorted(self.root.iterdir()):
-            if not (d.is_dir() and RID_RE.match(d.name)):
+            if not RID_RE.match(d.name) or d.is_symlink() or not d.is_dir():
                 continue
             try:
-                state = json.loads((d / "run.json").read_text(encoding="utf-8"))
+                state = json.loads(safefs.read_text(self.root, d / "run.json"))
             except (OSError, ValueError):
                 continue
             if not isinstance(state, dict) or state.get("id") != d.name:
@@ -55,8 +61,9 @@ class Store:
 
 def all_events(path: Path) -> list[dict[str, Any]]:
     """Every event of a run, oldest first (a replay plays them all)."""
-    try:
-        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    try:  # <runs>/<rid>/events.jsonl, never through a link
+        with safefs.open_read(path.parent.parent, path, "rb") as fh:
+            lines = fh.read().decode("utf-8", "replace").splitlines()
     except OSError:
         return []
     out = []
@@ -75,7 +82,7 @@ def all_events(path: Path) -> list[dict[str, Any]]:
 
 def _tail_events(path: Path, keep: int) -> list[dict[str, Any]]:
     try:
-        with path.open("rb") as fh:
+        with safefs.open_read(path.parent.parent, path, "rb") as fh:
             fh.seek(0, os.SEEK_END)
             size = fh.tell()
             fh.seek(max(0, size - 2_000_000))

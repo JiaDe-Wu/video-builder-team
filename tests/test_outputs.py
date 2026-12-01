@@ -148,14 +148,15 @@ def test_a_site_on_loopback_passes_the_listen_check(tmp_path):
 def test_a_site_left_running_by_an_app_that_was_killed_is_stopped_so_the_next_deploy_gets_its_port(tmp_path):
     """An update kills the app, not its site (its own session): the next app stops that one, and only that one."""
     async def go():
-        wt = site_dir(tmp_path)
-        state = tmp_path / "data" / "site.json"
-        old = site_mod.Site(state_file=state)
+        runs = tmp_path / "work" / "runs"
+        wt = site_dir(runs / "r1" / "wt")  # <runs>/r1/wt/site: a run's worktree, where the app starts a site
+        state = tmp_path / "data" / "state" / "site.json"
+        old = site_mod.Site(state_file=state, runs_root=runs)
         st = await old.start("r1", wt)
         assert st["state"] == "running" and json.loads(state.read_text())["pid"] == old.proc.pid
         port, pid = st["port"], old.proc.pid
         old.proc = None  # the app is gone; its site is not
-        new = site_mod.Site(state_file=state)
+        new = site_mod.Site(state_file=state, runs_root=runs)
         try:
             again = await new.start("r1", wt, port=port)
             assert again["state"] == "running" and again["port"] == port and new.proc.pid != pid
@@ -165,7 +166,7 @@ def test_a_site_left_running_by_an_app_that_was_killed_is_stopped_so_the_next_de
         assert not state.exists()
         # a pid that is not that site (here: this test's own process) is left alone
         state.write_text(json.dumps({"pid": os.getpid(), "port": port, "run": "r1", "cwd": str(wt.resolve())}))
-        other = site_mod.Site(state_file=state)
+        other = site_mod.Site(state_file=state, runs_root=runs)
         try:
             assert (await other.start("r2", wt))["state"] == "running"
         finally:
