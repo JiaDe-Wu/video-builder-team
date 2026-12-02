@@ -16,7 +16,7 @@ from types import ModuleType
 # --- bootstrap (verbatim in backend/hooks.py) ------------------------------- #
 
 _BACKEND_DIR = Path(__file__).resolve().parent
-_NS = "_aidlcteam_backend"
+_NS = "_videobuilderteam_backend"  # this app's alone: another app on the same engine (agent-rd-team) never shares its modules
 _REQUIRED = ("service", "handlers")
 
 

@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 from typing import Any
 
+from . import safefs
 from .constants import CONTENT_ROOT
 
 
@@ -27,8 +28,8 @@ def load(team: dict[str, Any], app_root: Path = CONTENT_ROOT) -> list[dict[str, 
     name = team.get("standards")
     if not isinstance(name, str) or not name or name.startswith(("/", "~")) or ".." in name.split("/"):
         return []
-    try:
-        rows = json.loads((app_root / name).read_text(encoding="utf-8"))
+    try:  # from the app's folder without following a link: a role session can write it, and the rows go into every task
+        rows = json.loads(safefs.read_text(app_root, Path(app_root) / name))
     except (OSError, ValueError):
         return []
     return [r for r in rows if isinstance(r, dict) and isinstance(r.get("id"), str) and r.get("title")]

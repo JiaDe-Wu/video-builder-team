@@ -15,7 +15,7 @@ import backend.routes  # noqa: F401  (bootstraps the private namespace the app's
 
 
 def mod(name: str) -> Any:
-    return importlib.import_module(f"_aidlcteam_backend.team.{name}")
+    return importlib.import_module(f"_videobuilderteam_backend.team.{name}")
 
 
 constants, gitwork, team_mod, store_mod = mod("constants"), mod("gitwork"), mod("team"), mod("store")

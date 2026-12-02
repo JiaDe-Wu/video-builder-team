@@ -6,6 +6,7 @@ import shutil as _shutil
 import subprocess as _subprocess
 from pathlib import Path as _Path
 
+from . import safefs as _safefs
 from . import sandbox as _sandbox
 
 APP_NAME = "video-builder-team"
@@ -28,8 +29,10 @@ APP_DIR_TOKEN = "{app_dir}"  # in a team file: replaced by the folder the app is
 
 
 def read_team_text(path) -> str:
-    """A team file's text with ``{app_dir}`` replaced by this app's folder (kit, assets and knowledge live inside it)."""
-    return _Path(path).read_text(encoding="utf-8").replace(APP_DIR_TOKEN, str(APP_ROOT))
+    """A team file's text with ``{app_dir}`` replaced by this app's folder (kit, assets and knowledge live inside it).
+    Read from its own folder without following a link (a link at the file or at that folder is refused): a role session
+    can write the app's folder, and the team file goes into every run."""
+    return _safefs.read_text(_Path(path).parent, path).replace(APP_DIR_TOKEN, str(APP_ROOT))
 
 
 TICK_S = 2.0  # every active run is moved forward this often

@@ -50,6 +50,7 @@ The roles are in the top-level `roles` array, in dependency order: a role may on
 |---|---|
 | `name`, `version`, `orchestrator`, `kpi` | Shown on the board (`kpi: "film"` makes the board show the Final film card). |
 | `workspace` | Crew workspace the members live in (`video-dlc`). |
+| `needs_source` | The team works on an existing project: a run starts only when the person gives that project's folder when starting it. A team file cannot name the folder. |
 | `starter`, `starter_vars` | Template folder under the app, and the placeholder values filled in when the repository is made. `{run}`, `{repo}`, `{title}` and `{app_dir}` are substituted. |
 | `shared_paths` | Big files kept in the run's `shared/` folder and symlinked into every worktree. |
 | `knowledge` | `source` is the Crew knowledge source name, `data_dir` the folder behind it. |

@@ -474,7 +474,6 @@ export type RouteTeam = {
   official_stages: number | null // how many stages the official scope runs
   needs_source: boolean
   starter: string | null
-  source: string | null // the customer repository the team works on by default (no directory to type in)
   roles: RouteRole[]
   agents: string[] // the agent definitions its roles stand on
   stages: string[] // the official stages its roles cover that its scope has, e.g. '2.8 Interface agreement'

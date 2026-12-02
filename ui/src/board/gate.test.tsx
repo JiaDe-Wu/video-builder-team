@@ -98,7 +98,7 @@ test('the proposal at the Kickoff gate says whom it leaves out this run', () => 
 const role = (key: string, title: string, phase: string, stage: string, member: string, extra: Partial<RouteRole> = {}): RouteRole =>
   ({ key, title, phase, stage, aidlc_agent: member, member, icon: key, assignment: '', gate: false, on_crew: true, ...extra })
 const pick = (roles: RouteRole[]): RoutePick => ({
-  team: { file: 'team-video.json', name: 'Video Builder team', scope: 'video', keywords: [], priority: 50, fallback: false, official_stages: null, needs_source: false, starter: null, source: null,
+  team: { file: 'team-video.json', name: 'Video Builder team', scope: 'video', keywords: [], priority: 50, fallback: false, official_stages: null, needs_source: false, starter: null,
     roles, agents: [], stages: [], extra_stages: [], extra_note: '' },
   matched: ['short film'], why: '', others: [], roster: [], teams: [],
 })

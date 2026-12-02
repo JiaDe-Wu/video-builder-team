@@ -1,11 +1,11 @@
 {
   "name": "video-builder-team",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "displayName": "Video Builder team",
   "description": "Turn your brief and your slides into a 1-5 minute narrated explainer video. A team of Kiro Crew agents writes the story, builds the scenes as HTML animation, narrates and mixes the sound, and stops at four gates where you decide. You get an MP4 and a board that shows who is doing what, what failed a check, and what is waiting for you.",
   "author": "JiaDe-Wu",
   "license": "Apache-2.0",
-  "minKiroCrewVersion": "0.13.0",
+  "minKiroCrewVersion": "0.14.0",
   "tags": [
     "agents",
     "orchestration",

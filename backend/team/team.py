@@ -421,13 +421,16 @@ def gist(text: str) -> str | None:
 
 
 
-def title_of(requirement: str, template: Path) -> str:
-    """The first line of the requirement, else the template README's title."""
+def title_of(requirement: str, template: Path, root: Path | None = None) -> str:
+    """The first line of the requirement, else the template README's title. With *root* (the app's folder, for the demo
+    template) the README is read from it without following a link; without it (a project the person names) as given."""
     for line in (requirement or "").splitlines():
         if line.strip().lstrip("#").strip():
             return line.strip().lstrip("#").strip()[:40]
+    readme = template / "README.md"
     try:
-        heads = [ln[2:].strip() for ln in (template / "README.md").read_text(encoding="utf-8").splitlines() if ln.startswith("# ")]
+        text = safefs.read_text(root, readme) if root is not None else readme.read_text(encoding="utf-8")
+        heads = [ln[2:].strip() for ln in text.splitlines() if ln.startswith("# ")]
     except OSError:
         heads = []
     return (heads[0] if heads else "Untitled run")[:40]
@@ -451,7 +454,8 @@ def new_state(rid: str, requirement: str, team: dict[str, Any], task_template: s
               now: float, source: Path | None = None) -> dict[str, Any]:
     root = Path(work_root) / "runs" / rid
     return {
-        "version": 1, "id": rid, "title": title_of(requirement, Path(source) if source else template),
+        "version": 1, "id": rid,
+        "title": title_of(requirement, Path(source)) if source else title_of(requirement, template, root=CONTENT_ROOT),
         "requirement": requirement or "", "source": str(source) if source else None,
         "status": "starting", "started_at": now, "ended_at": None, "repo": str(root / "repo"), "base": None,
         "branch": f"team/{rid}/run", "run_wt": str(root / "wt" / "_run"), "team": team, "task_template": task_template,
@@ -1203,7 +1207,8 @@ class TeamRun:
             return
         own = self.team.get("ownership")
         if own and own.get("from") == key and lane["attempt"] < self.max_attempts(key):
-            err = ownership_problem(wt / own["file"], [k for k in self.order if self.roles[k].get("writable_from")])
+            err = ownership_problem(wt / own["file"], [k for k in self.order if self.roles[k].get("writable_from")],
+                                    root=self.fs_root)
             if err:  # the team cannot be dispatched from a wrong ownership file: it goes back before it is merged
                 self.emit("bounce", f"The ownership file is wrong; sent back to {self.title(key)}: {err}", role=key, frm="run", to=key)
                 await self._start(key, "revise", self.d.manager(), review=f"The ownership file you wrote, `{own['file']}`, cannot be used: {err}. "

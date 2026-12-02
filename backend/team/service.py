@@ -256,20 +256,19 @@ class Service:
             if src is not None and not src.is_dir():
                 raise AppError(f"The project directory to take over does not exist: {source}", "bad_source")
             team_file = TEAM_DIR / team_name if team_name else TEAM_FILE
+            # The team file and its task template are in team/, which a role session can write: both are read from their
+            # folder without following a link. The project a run copies comes only from the person (*source*), never
+            # from a team file.
             try:
                 team = await asyncio.to_thread(load_team, team_file)
                 tmpl_name = team.get("task_template")  # a team file may bring its own task template (an .md under team/)
                 if tmpl_name is not None and (not isinstance(tmpl_name, str) or not re.fullmatch(r"[\w-]+\.md", tmpl_name)):
                     raise ValueError(f"task_template must be the name of an .md file under team/: {tmpl_name}")
                 tmpl_file = TEAM_DIR / tmpl_name if tmpl_name else TASK_TEMPLATE_FILE
-                template = await asyncio.to_thread(tmpl_file.read_text, encoding="utf-8")
+                template = await asyncio.to_thread(safefs.read_text, tmpl_file.parent, tmpl_file)
                 template = strip_frontmatter(template)  # the workspace's md header is not part of the task
             except (OSError, ValueError) as exc:
                 raise AppError(f"Cannot read the team configuration: {exc}", "bad_team", 500)
-            if src is None and isinstance(team.get("source"), str):  # the team works on the customer's own repository
-                src = Path(team["source"]).expanduser()
-                if not src.is_dir():
-                    raise AppError(f"The project this team is meant to change is not on this computer: {team['source']} (the demo package does not include the IM code by default and the IM is replay-only; to run it live, first run bash v3/install-customer.sh --with-im)", "bad_source")
             if team.get("needs_source") and src is None:
                 raise AppError("This team works on an existing project: give the project directory first (source)", "needs_source")
             if model:
@@ -664,13 +663,15 @@ class Service:
         defaults), the service started on 127.0.0.1 from the run worktree, healthy only when the path answers 200."""
         cfg: dict[str, Any] = {}
         path = wt / "deploy" / "local.json"
-        if path.is_file():
-            try:
-                cfg = json.loads(await asyncio.to_thread(path.read_text, encoding="utf-8"))
-            except ValueError as exc:
-                return {"ok": False, "error": f"deploy/local.json is not valid JSON: {exc}"}
-        elif spec.get("config_required", True):
-            return {"ok": False, "error": "There is no deploy/local.json (it must give port and health)"}
+        try:  # from the app's work folder (a run's fs_root) without following a link: a role wrote it
+            cfg = json.loads(await asyncio.to_thread(safefs.read_text, self.work_root, path))
+        except FileNotFoundError:
+            if spec.get("config_required", True):
+                return {"ok": False, "error": "There is no deploy/local.json (it must give port and health)"}
+        except OSError:
+            return {"ok": False, "error": "deploy/local.json is not a plain file in the run's worktree (a link is not read)"}
+        except ValueError as exc:
+            return {"ok": False, "error": f"deploy/local.json is not valid JSON: {exc}"}
         port = cfg.get("port", spec.get("port", 8080))
         health = cfg.get("health", spec.get("health", "/"))
         if not isinstance(port, int) or not 1024 <= port <= 65535:

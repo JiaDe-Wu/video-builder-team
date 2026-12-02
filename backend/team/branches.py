@@ -66,7 +66,7 @@ def _fresh(root: Path, shared_from: Path, work_root: Path) -> None:
     safefs.remove_tree(work_root, root)  # a half-made branch from an interrupted try
     safefs.make_dir(work_root, root)
     if safefs.kind(work_root, shared_from) == "dir":  # the big generated files (frames, renders, mix) the parent has made so far
-        safefs.copy_tree(shared_from, work_root, root / "shared", within=shared_from.parent)
+        safefs.copy_tree(shared_from, work_root, root / "shared", within=work_root)
 
 
 async def make(parent: TeamRun, opt: dict[str, Any], rid: str, work_root: Path, deps: Deps) -> TeamRun:

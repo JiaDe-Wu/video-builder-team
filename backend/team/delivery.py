@@ -12,6 +12,8 @@ import zlib
 from pathlib import Path
 from typing import Any
 
+from . import safefs
+
 KINDS = ("New app", "New feature", "Fix")
 SIZES = ("Small", "Medium", "Large")
 LINES = ("E-commerce", "Mobile app", "CRM", "Supply chain", "Internal systems")
@@ -76,12 +78,12 @@ def defaults(team: dict[str, Any], title: str, *, on_source: bool = False, team_
 
 def _defaults_by_name(team_dir: Path) -> dict[str, Any]:
     """Every team file's ``delivery_defaults``, by its name (read once per change of the folder)."""
-    key = (str(team_dir), max((p.stat().st_mtime for p in team_dir.glob("team*.json")), default=0.0))
+    key = (str(team_dir), max((p.lstat().st_mtime for p in team_dir.glob("team*.json")), default=0.0))
     if _by_name.get("key") != key:
         found: dict[str, Any] = {}
         for p in team_dir.glob("team*.json"):
-            try:
-                t = json.loads(p.read_text(encoding="utf-8"))
+            try:  # never through a link: a role session can write team/
+                t = json.loads(safefs.read_text(team_dir, p))
             except (OSError, ValueError):
                 continue
             if isinstance(t, dict) and t.get("name") and isinstance(t.get("delivery_defaults"), dict):

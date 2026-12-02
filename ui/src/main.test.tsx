@@ -15,7 +15,7 @@ const NEXT = 128
 const videoPick = (): RoutePick => ({
   team: {
     file: 'team-video.json', name: 'Video Builder team', scope: 'video', keywords: ['short film'], priority: 50, fallback: false, official_stages: null,
-    needs_source: false, starter: 'starters/video', source: null, agents: ['vdlc-line-producer', 'vdlc-producer'], stages: [], extra_stages: [], extra_note: '',
+    needs_source: false, starter: 'starters/video', agents: ['vdlc-line-producer', 'vdlc-producer'], stages: [], extra_stages: [], extra_note: '',
     roles: [
       { key: 'prep', title: 'Prep', phase: 'prep', stage: '0.1 Create project', aidlc_agent: 'vdlc-line-producer', member: 'vdlc-line-producer', icon: 'prep', assignment: '', gate: false, on_crew: true },
       { key: 'g0-pack', title: 'Kickoff pack', phase: 'development', stage: 'Gate G0 Kickoff', aidlc_agent: 'vdlc-line-producer', member: 'vdlc-line-producer', icon: 'prep', assignment: '', gate: true, on_crew: true },

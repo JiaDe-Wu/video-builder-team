@@ -359,25 +359,39 @@ def copy_tree(src: Path | str, dst_root: Path | str, dst: Path | str, *, ignore:
     A link in *src* is copied as a link when it is relative and its target, read as a path, stays inside *src*; any other
     link is left out. Other special files are left out. *ignore*: names (any level) that are not copied. A file already
     at its place in *dst* is refused (``FileExistsError``): copy into a folder that is new or empty.
-    *within*: the folder *src* must be inside once resolved (a starter or a pack may not be a link that leaves the app).
+    *within*: the folder *src* is in (the app's folder, for a starter or a spec pack): *src* is then opened by walking from
+    *within* one name at a time without following a link, so a link on the way, or a path outside *within*, is refused.
+    Without it *src* is opened as given (a project the person names: the top may be a link they chose).
     Returns ``{"copied": [...], "left_out": [...]}`` (paths below *src*)."""
-    if within is not None:
-        try:
-            Path(src).resolve().relative_to(Path(within).resolve())
-        except ValueError:
-            raise Unsafe(f"{src} leaves {within}") from None
     report: dict[str, list[str]] = {"copied": [], "left_out": []}
-    try:
-        sfd = os.open(src, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | _CLOEXEC)  # the top may be a link the owner chose
-    except OSError as exc:
-        _refuse_if_link(exc, str(src))
-        raise
+    sfd = _open_src(src, within)
     try:
         with _walk(dst_root, _parts(dst_root, dst), create=True) as dfd:
             _copy_dir(sfd, dfd, "", ignore, report)
     finally:
         os.close(sfd)
     return report
+
+
+def _open_src(src: Path | str, within: Path | str | None) -> int:
+    """An open handle on the folder *src*: walked from *within* without following a link when it is given."""
+    if within is None:
+        try:
+            return os.open(src, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0) | _CLOEXEC)
+        except OSError as exc:
+            _refuse_if_link(exc, str(src))
+            raise
+    names = _parts(within, src)
+    fd = open_root(within)
+    try:
+        for name in names:
+            nxt = _open_dir(fd, name, False)
+            os.close(fd)
+            fd = nxt
+    except BaseException:
+        os.close(fd)
+        raise
+    return fd
 
 
 def _copy_dir(sfd: int, dfd: int, rel: str, ignore: tuple[str, ...], report: dict[str, list[str]]) -> None:

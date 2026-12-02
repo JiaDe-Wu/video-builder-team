@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0
+
+Security: what a new run starts from, and what the backend passes to the agents or keeps in a run, no longer depends on what the agents can change in the app's folder.
+
+- A new run copies only the project the person names when starting it, or the app's own starter and spec packs. A team file can no longer name a project folder (`source`); a team that works on an existing project keeps `needs_source` and asks the person for the folder.
+- The starter and the spec packs are opened by walking from the app's folder one name at a time without following a link, the way every other copy in `safefs` works, instead of checking the resolved path and opening it again.
+- Read without following a link and only inside their own folder: the team file (when a run starts, and when a run looks up its delivery defaults by team name), the task template, the standards and roster files, the demo template's README title, the ownership file a role commits (also before the merge now), and a run's `deploy/local.json`.
+- Requires Kiro Crew 0.14.0, which keeps role sessions from rewriting an installed app's `app.json` (and so its `agentReadOnlyDirs`).
+- The backend loads under a module name of its own (`_videobuilderteam_backend`), no longer the one agent-rd-team uses.
+
 ## 0.4.1
 
 Security: nothing the backend writes, copies, removes or runs depends on what the agents left where they can write.
